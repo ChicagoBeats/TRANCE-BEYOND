@@ -30,3 +30,7 @@ Open `trance-preview.html` in Chrome or Edge. It starts in the interface suite; 
 **Rebuild**: sources live in `web/` (core, shell, ifs1, ifs2, suite.css). After editing run `python3 tools/assemble.py` to inject them into `trance-preview.html`.
 
 **Not in this update**: Universal Skin Lab (element picker, skin save/import), animation studio/layers, audio-reactive routing editor. Interface visuals are CSS/canvas recreations, not pixel copies of the reference images. The JUCE plugin in `Source/` is unchanged.
+
+
+## PALACE bank (110,000 presets)
+Bank selector -> "PALACE", or the PALACE button (bottom right) for search/filters/favorites/preview. Rebuild with `python3 tools/assemble.py`; validate with `node tools/palace_validate.js`. See `PALACE_PLAN.md` for scope and gaps.

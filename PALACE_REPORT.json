@@ -1,0 +1,1051 @@
+{
+ "total": 110000,
+ "designed": 110000,
+ "implemented": 110000,
+ "tested": 110000,
+ "failed": 0,
+ "needAssets": 0,
+ "remaining": 0,
+ "dupNames": 0,
+ "dupParams": 0,
+ "families": [
+  {
+   "id": 0,
+   "code": "C01",
+   "name": "Lush Ambient Pads",
+   "size": 500,
+   "ok": 500,
+   "distinctSig": 392
+  },
+  {
+   "id": 1,
+   "code": "C02",
+   "name": "Dreamy Atmospheric Pads",
+   "size": 500,
+   "ok": 500,
+   "distinctSig": 460
+  },
+  {
+   "id": 2,
+   "code": "C03",
+   "name": "Celestial & Heavenly Pads",
+   "size": 500,
+   "ok": 500,
+   "distinctSig": 435
+  },
+  {
+   "id": 3,
+   "code": "C04",
+   "name": "Cinematic Synth Textures",
+   "size": 500,
+   "ok": 500,
+   "distinctSig": 485
+  },
+  {
+   "id": 4,
+   "code": "C05",
+   "name": "Warm Analog Pads",
+   "size": 500,
+   "ok": 500,
+   "distinctSig": 336
+  },
+  {
+   "id": 5,
+   "code": "C06",
+   "name": "Emotional Piano",
+   "size": 500,
+   "ok": 500,
+   "distinctSig": 315
+  },
+  {
+   "id": 6,
+   "code": "C07",
+   "name": "Ethereal Strings",
+   "size": 500,
+   "ok": 500,
+   "distinctSig": 209
+  },
+  {
+   "id": 7,
+   "code": "C08",
+   "name": "Orchestral Atmospheres",
+   "size": 500,
+   "ok": 500,
+   "distinctSig": 446
+  },
+  {
+   "id": 8,
+   "code": "C09",
+   "name": "Deep Cinematic Bass Pads",
+   "size": 500,
+   "ok": 500,
+   "distinctSig": 459
+  },
+  {
+   "id": 9,
+   "code": "C10",
+   "name": "Crystal & Glass Textures",
+   "size": 500,
+   "ok": 500,
+   "distinctSig": 414
+  },
+  {
+   "id": 10,
+   "code": "C11",
+   "name": "Soft Bells & Chimes",
+   "size": 500,
+   "ok": 500,
+   "distinctSig": 227
+  },
+  {
+   "id": 11,
+   "code": "C12",
+   "name": "Dreamy Synth Leads",
+   "size": 500,
+   "ok": 500,
+   "distinctSig": 401
+  },
+  {
+   "id": 12,
+   "code": "C13",
+   "name": "Atmospheric Melodies",
+   "size": 500,
+   "ok": 500,
+   "distinctSig": 423
+  },
+  {
+   "id": 13,
+   "code": "C14",
+   "name": "Angelic Choir & Vocal Pads",
+   "size": 500,
+   "ok": 500,
+   "distinctSig": 381
+  },
+  {
+   "id": 14,
+   "code": "C15",
+   "name": "Harp, Flute & Organic Instruments",
+   "size": 500,
+   "ok": 500,
+   "distinctSig": 369
+  },
+  {
+   "id": 15,
+   "code": "C16",
+   "name": "Magical & Fantasy Textures",
+   "size": 500,
+   "ok": 500,
+   "distinctSig": 485
+  },
+  {
+   "id": 16,
+   "code": "C17",
+   "name": "Ambient Arpeggios",
+   "size": 500,
+   "ok": 500,
+   "distinctSig": 399
+  },
+  {
+   "id": 17,
+   "code": "C18",
+   "name": "Evolving Soundscapes",
+   "size": 500,
+   "ok": 500,
+   "distinctSig": 439
+  },
+  {
+   "id": 18,
+   "code": "C19",
+   "name": "Hybrid Instrument Layers",
+   "size": 500,
+   "ok": 500,
+   "distinctSig": 491
+  },
+  {
+   "id": 19,
+   "code": "C20",
+   "name": "Complete Cinematic Atmospheres",
+   "size": 500,
+   "ok": 500,
+   "distinctSig": 474
+  },
+  {
+   "id": 20,
+   "code": "X001",
+   "name": "Aurora Cathedral Pads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 641
+  },
+  {
+   "id": 21,
+   "code": "X002",
+   "name": "Moonwell Cathedral Pads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 549
+  },
+  {
+   "id": 22,
+   "code": "X003",
+   "name": "Amberlight Cathedral Pads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 709
+  },
+  {
+   "id": 23,
+   "code": "X004",
+   "name": "Starlit Cathedral Pads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 635
+  },
+  {
+   "id": 24,
+   "code": "X005",
+   "name": "Velvet Dusk Cathedral Pads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 488
+  },
+  {
+   "id": 25,
+   "code": "X006",
+   "name": "Glacier Cathedral Pads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 639
+  },
+  {
+   "id": 26,
+   "code": "X007",
+   "name": "Eden Cathedral Pads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 516
+  },
+  {
+   "id": 27,
+   "code": "X008",
+   "name": "Reverie Cathedral Pads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 630
+  },
+  {
+   "id": 28,
+   "code": "X009",
+   "name": "Zenith Cathedral Pads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 653
+  },
+  {
+   "id": 29,
+   "code": "X010",
+   "name": "Seraphine Cathedral Pads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 569
+  },
+  {
+   "id": 30,
+   "code": "X011",
+   "name": "Aurora Glass Harmonics",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 362
+  },
+  {
+   "id": 31,
+   "code": "X012",
+   "name": "Moonwell Glass Harmonics",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 567
+  },
+  {
+   "id": 32,
+   "code": "X013",
+   "name": "Amberlight Glass Harmonics",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 612
+  },
+  {
+   "id": 33,
+   "code": "X014",
+   "name": "Starlit Glass Harmonics",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 324
+  },
+  {
+   "id": 34,
+   "code": "X015",
+   "name": "Velvet Dusk Glass Harmonics",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 665
+  },
+  {
+   "id": 35,
+   "code": "X016",
+   "name": "Glacier Glass Harmonics",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 456
+  },
+  {
+   "id": 36,
+   "code": "X017",
+   "name": "Eden Glass Harmonics",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 635
+  },
+  {
+   "id": 37,
+   "code": "X018",
+   "name": "Reverie Glass Harmonics",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 570
+  },
+  {
+   "id": 38,
+   "code": "X019",
+   "name": "Zenith Glass Harmonics",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 553
+  },
+  {
+   "id": 39,
+   "code": "X020",
+   "name": "Seraphine Glass Harmonics",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 526
+  },
+  {
+   "id": 40,
+   "code": "X021",
+   "name": "Aurora Granular Clouds",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 656
+  },
+  {
+   "id": 41,
+   "code": "X022",
+   "name": "Moonwell Granular Clouds",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 524
+  },
+  {
+   "id": 42,
+   "code": "X023",
+   "name": "Amberlight Granular Clouds",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 736
+  },
+  {
+   "id": 43,
+   "code": "X024",
+   "name": "Starlit Granular Clouds",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 658
+  },
+  {
+   "id": 44,
+   "code": "X025",
+   "name": "Velvet Dusk Granular Clouds",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 642
+  },
+  {
+   "id": 45,
+   "code": "X026",
+   "name": "Glacier Granular Clouds",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 630
+  },
+  {
+   "id": 46,
+   "code": "X027",
+   "name": "Eden Granular Clouds",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 695
+  },
+  {
+   "id": 47,
+   "code": "X028",
+   "name": "Reverie Granular Clouds",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 601
+  },
+  {
+   "id": 48,
+   "code": "X029",
+   "name": "Zenith Granular Clouds",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 634
+  },
+  {
+   "id": 49,
+   "code": "X030",
+   "name": "Seraphine Granular Clouds",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 737
+  },
+  {
+   "id": 50,
+   "code": "X031",
+   "name": "Aurora Spectral Choirs",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 518
+  },
+  {
+   "id": 51,
+   "code": "X032",
+   "name": "Moonwell Spectral Choirs",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 721
+  },
+  {
+   "id": 52,
+   "code": "X033",
+   "name": "Amberlight Spectral Choirs",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 784
+  },
+  {
+   "id": 53,
+   "code": "X034",
+   "name": "Starlit Spectral Choirs",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 496
+  },
+  {
+   "id": 54,
+   "code": "X035",
+   "name": "Velvet Dusk Spectral Choirs",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 572
+  },
+  {
+   "id": 55,
+   "code": "X036",
+   "name": "Glacier Spectral Choirs",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 680
+  },
+  {
+   "id": 56,
+   "code": "X037",
+   "name": "Eden Spectral Choirs",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 559
+  },
+  {
+   "id": 57,
+   "code": "X038",
+   "name": "Reverie Spectral Choirs",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 704
+  },
+  {
+   "id": 58,
+   "code": "X039",
+   "name": "Zenith Spectral Choirs",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 642
+  },
+  {
+   "id": 59,
+   "code": "X040",
+   "name": "Seraphine Spectral Choirs",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 538
+  },
+  {
+   "id": 60,
+   "code": "X041",
+   "name": "Aurora Pianoscapes",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 842
+  },
+  {
+   "id": 61,
+   "code": "X042",
+   "name": "Moonwell Pianoscapes",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 737
+  },
+  {
+   "id": 62,
+   "code": "X043",
+   "name": "Amberlight Pianoscapes",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 714
+  },
+  {
+   "id": 63,
+   "code": "X044",
+   "name": "Starlit Pianoscapes",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 828
+  },
+  {
+   "id": 64,
+   "code": "X045",
+   "name": "Velvet Dusk Pianoscapes",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 841
+  },
+  {
+   "id": 65,
+   "code": "X046",
+   "name": "Glacier Pianoscapes",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 828
+  },
+  {
+   "id": 66,
+   "code": "X047",
+   "name": "Eden Pianoscapes",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 782
+  },
+  {
+   "id": 67,
+   "code": "X048",
+   "name": "Reverie Pianoscapes",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 833
+  },
+  {
+   "id": 68,
+   "code": "X049",
+   "name": "Zenith Pianoscapes",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 730
+  },
+  {
+   "id": 69,
+   "code": "X050",
+   "name": "Seraphine Pianoscapes",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 878
+  },
+  {
+   "id": 70,
+   "code": "X051",
+   "name": "Aurora Harp Mist",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 433
+  },
+  {
+   "id": 71,
+   "code": "X052",
+   "name": "Moonwell Harp Mist",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 585
+  },
+  {
+   "id": 72,
+   "code": "X053",
+   "name": "Amberlight Harp Mist",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 447
+  },
+  {
+   "id": 73,
+   "code": "X054",
+   "name": "Starlit Harp Mist",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 400
+  },
+  {
+   "id": 74,
+   "code": "X055",
+   "name": "Velvet Dusk Harp Mist",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 596
+  },
+  {
+   "id": 75,
+   "code": "X056",
+   "name": "Glacier Harp Mist",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 527
+  },
+  {
+   "id": 76,
+   "code": "X057",
+   "name": "Eden Harp Mist",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 614
+  },
+  {
+   "id": 77,
+   "code": "X058",
+   "name": "Reverie Harp Mist",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 572
+  },
+  {
+   "id": 78,
+   "code": "X059",
+   "name": "Zenith Harp Mist",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 540
+  },
+  {
+   "id": 79,
+   "code": "X060",
+   "name": "Seraphine Harp Mist",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 532
+  },
+  {
+   "id": 80,
+   "code": "X061",
+   "name": "Aurora Arpeggio Gardens",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 732
+  },
+  {
+   "id": 81,
+   "code": "X062",
+   "name": "Moonwell Arpeggio Gardens",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 662
+  },
+  {
+   "id": 82,
+   "code": "X063",
+   "name": "Amberlight Arpeggio Gardens",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 468
+  },
+  {
+   "id": 83,
+   "code": "X064",
+   "name": "Starlit Arpeggio Gardens",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 703
+  },
+  {
+   "id": 84,
+   "code": "X065",
+   "name": "Velvet Dusk Arpeggio Gardens",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 776
+  },
+  {
+   "id": 85,
+   "code": "X066",
+   "name": "Glacier Arpeggio Gardens",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 691
+  },
+  {
+   "id": 86,
+   "code": "X067",
+   "name": "Eden Arpeggio Gardens",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 704
+  },
+  {
+   "id": 87,
+   "code": "X068",
+   "name": "Reverie Arpeggio Gardens",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 682
+  },
+  {
+   "id": 88,
+   "code": "X069",
+   "name": "Zenith Arpeggio Gardens",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 694
+  },
+  {
+   "id": 89,
+   "code": "X070",
+   "name": "Seraphine Arpeggio Gardens",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 827
+  },
+  {
+   "id": 90,
+   "code": "X071",
+   "name": "Aurora Halo Bass Pads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 839
+  },
+  {
+   "id": 91,
+   "code": "X072",
+   "name": "Moonwell Halo Bass Pads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 830
+  },
+  {
+   "id": 92,
+   "code": "X073",
+   "name": "Amberlight Halo Bass Pads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 836
+  },
+  {
+   "id": 93,
+   "code": "X074",
+   "name": "Starlit Halo Bass Pads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 865
+  },
+  {
+   "id": 94,
+   "code": "X075",
+   "name": "Velvet Dusk Halo Bass Pads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 832
+  },
+  {
+   "id": 95,
+   "code": "X076",
+   "name": "Glacier Halo Bass Pads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 795
+  },
+  {
+   "id": 96,
+   "code": "X077",
+   "name": "Eden Halo Bass Pads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 843
+  },
+  {
+   "id": 97,
+   "code": "X078",
+   "name": "Reverie Halo Bass Pads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 831
+  },
+  {
+   "id": 98,
+   "code": "X079",
+   "name": "Zenith Halo Bass Pads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 753
+  },
+  {
+   "id": 99,
+   "code": "X080",
+   "name": "Seraphine Halo Bass Pads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 916
+  },
+  {
+   "id": 100,
+   "code": "X081",
+   "name": "Aurora Orchestral Hybrids",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 786
+  },
+  {
+   "id": 101,
+   "code": "X082",
+   "name": "Moonwell Orchestral Hybrids",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 778
+  },
+  {
+   "id": 102,
+   "code": "X083",
+   "name": "Amberlight Orchestral Hybrids",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 763
+  },
+  {
+   "id": 103,
+   "code": "X084",
+   "name": "Starlit Orchestral Hybrids",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 759
+  },
+  {
+   "id": 104,
+   "code": "X085",
+   "name": "Velvet Dusk Orchestral Hybrids",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 664
+  },
+  {
+   "id": 105,
+   "code": "X086",
+   "name": "Glacier Orchestral Hybrids",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 749
+  },
+  {
+   "id": 106,
+   "code": "X087",
+   "name": "Eden Orchestral Hybrids",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 677
+  },
+  {
+   "id": 107,
+   "code": "X088",
+   "name": "Reverie Orchestral Hybrids",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 750
+  },
+  {
+   "id": 108,
+   "code": "X089",
+   "name": "Zenith Orchestral Hybrids",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 742
+  },
+  {
+   "id": 109,
+   "code": "X090",
+   "name": "Seraphine Orchestral Hybrids",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 672
+  },
+  {
+   "id": 110,
+   "code": "X091",
+   "name": "Aurora Fable Leads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 867
+  },
+  {
+   "id": 111,
+   "code": "X092",
+   "name": "Moonwell Fable Leads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 834
+  },
+  {
+   "id": 112,
+   "code": "X093",
+   "name": "Amberlight Fable Leads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 663
+  },
+  {
+   "id": 113,
+   "code": "X094",
+   "name": "Starlit Fable Leads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 865
+  },
+  {
+   "id": 114,
+   "code": "X095",
+   "name": "Velvet Dusk Fable Leads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 728
+  },
+  {
+   "id": 115,
+   "code": "X096",
+   "name": "Glacier Fable Leads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 834
+  },
+  {
+   "id": 116,
+   "code": "X097",
+   "name": "Eden Fable Leads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 767
+  },
+  {
+   "id": 117,
+   "code": "X098",
+   "name": "Reverie Fable Leads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 809
+  },
+  {
+   "id": 118,
+   "code": "X099",
+   "name": "Zenith Fable Leads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 820
+  },
+  {
+   "id": 119,
+   "code": "X100",
+   "name": "Seraphine Fable Leads",
+   "size": 1000,
+   "ok": 1000,
+   "distinctSig": 875
+  }
+ ],
+ "failures": [],
+ "ms": 2928,
+ "sigRatioMin": 0.324,
+ "sigRatioAvg": 0.7003833333333335,
+ "coverage": {
+  "freq": {
+   "Warm": 51252,
+   "Dark": 11150,
+   "Bright": 33929,
+   "Airy": 57308,
+   "Deep": 18519,
+   "Subby": 8788,
+   "Glassy": 16036,
+   "Crisp": 24369,
+   "Silky": 56627,
+   "Thick": 54643,
+   "Hollow": 12991,
+   "Smooth": 53696,
+   "Sparkling": 15569
+  },
+  "tex": {
+   "Lush": 8773,
+   "Rich": 9845,
+   "Creamy": 5862,
+   "Velvety": 12011,
+   "Crystalline": 14477,
+   "Dusty": 15761,
+   "Granular": 19203,
+   "Analog": 34244,
+   "Organic": 36525,
+   "Metallic": 15968,
+   "Soft": 44864
+  },
+  "mov": {
+   "Evolving": 41401,
+   "Breathing": 62102,
+   "Swelling": 50849,
+   "Floating": 69752,
+   "Pulsing": 7538,
+   "Morphing": 21034,
+   "Drifting": 18581,
+   "Sweeping": 12607,
+   "Sustained": 51056
+  },
+  "spa": {
+   "Wide": 63595,
+   "Expansive": 36495,
+   "Intimate": 10487,
+   "Distant": 22623,
+   "Immersive": 58981,
+   "Spacious": 106845,
+   "Dry": 158,
+   "Reverberant": 88837
+  },
+  "emo": {
+   "Dreamy": 18725,
+   "Romantic": 14550,
+   "Nostalgic": 10394,
+   "Melancholic": 9694,
+   "Peaceful": 22769,
+   "Heavenly": 18559,
+   "Magical": 22332,
+   "Mysterious": 23105,
+   "Hopeful": 31824,
+   "Cinematic": 14574
+  },
+  "eng": {
+   "Analog": 0,
+   "Wavetable": 0,
+   "FM": 0,
+   "Granular": 0,
+   "Sample": 0,
+   "Physical": 0,
+   "Additive": 0,
+   "Hybrid": 0
+  }
+ },
+ "searchMs": 0.55
+}
