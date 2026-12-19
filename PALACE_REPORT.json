@@ -971,7 +971,7 @@
   }
  ],
  "failures": [],
- "ms": 2928,
+ "ms": 3313,
  "sigRatioMin": 0.324,
  "sigRatioAvg": 0.7003833333333335,
  "coverage": {
@@ -1047,5 +1047,5 @@
    "Hybrid": 0
   }
  },
- "searchMs": 0.55
+ "searchMs": 0.7
 }
