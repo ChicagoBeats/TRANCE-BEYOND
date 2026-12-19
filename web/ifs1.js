@@ -51,7 +51,7 @@ TS.regIf('zen','ZENSPHERE','silver',s=>{
  KB(s,455,678,1195,208,36,35,false)});
 /* ===== 02 NEXUS 5 ===== */
 const NXC=[['Bass',1],['Lead',2],['Pad',0],['Pluck',3],['Keys',4],['Arp',9],['Sequence',3],['FX',8],['Synth',10],['User',-1]];
-let NXB=null;const nxBanks=()=>NXB||(NXB=[{b:4,t:'ORIGINAL FANTASY',n:CAT},{b:0,t:'ZENSPHERE',n:bcats(0)},{b:1,t:'TRANQUILLITY',n:bcats(1)},{b:3,t:'SPACE',n:bcats(3)}].concat(typeof PALACE!=='undefined'?[{b:5,t:'PALACE',n:PALACE.cats()}]:[]));
+let NXB=null;const nxBanks=()=>NXB||(NXB=[{b:4,t:'ORIGINAL FANTASY',n:CAT},{b:0,t:'ZENSPHERE',n:bcats(0)},{b:1,t:'TRANQUILLITY',n:bcats(1)},{b:3,t:'SPACE',n:bcats(3)}].concat(typeof PALACE!=='undefined'?[{b:5,t:'PALACE',n:PALACE.cats()}]:[]).concat(typeof TRI!=='undefined'?[{b:6,t:'TRINITY (seeds 0-24 = authored originals)',n:TRI.cats()}]:[]).concat(typeof BEAU!=='undefined'?[{b:7,t:'BEAUTIFUL (reference-designed chords)',n:BEAU.cats()}]:[]));
 const PADN=['Dream Pad','Ethereal Strings','Future Pad','Glass Heaven','Lush Ambient','Metallic Pad','Mystic Atmosphere','Neo Dream','Space Pad','Trance Pad'];
 const W1=['Neon','Glass','Cosmic','Velvet','Chrome','Lunar','Ember','Hyper','Crystal','Night'],W2=['Rush','Bite','Drive','Pulse','Voyage','Edge','Bloom','Signal','Wave','Drop'];
 const nxName=(c,i)=>c==2?PADN[i]:W1[(c*3+i)%10]+' '+NXC[c][0]+' '+W2[(i*7+c)%10];
@@ -76,7 +76,7 @@ TS.regIf('nx','NEXUS 5','neon',s=>{
   const q=el('input','sl',s);q.placeholder='Search...';Object.assign(q.style,{left:'1140px',top:'200px',width:'190px',transform:'translate(-50%,-50%)'});q.setAttribute('aria-label','Search presets');q.onkeydown=e=>e.stopPropagation();
   const st=S.nx||(S.nx={c:2,i:0});const draw=()=>{const sy=cat.scrollTop;cat.innerHTML='';NXC.forEach((c,i)=>{const p=el('p',i==st.c?'s':'',cat);p.innerHTML='&#128193; '+c[0];p.onclick=()=>{q.value='';st.c=i;st.i=0;st.br=null;draw()}});
    nxBanks().forEach(g=>{const h=el('p',0,cat);h.style.cssText='opacity:.7;font-size:13px;letter-spacing:1px;pointer-events:none';h.textContent='\u2014 '+g.t+' ('+g.n.length+') \u2014';g.n.forEach((nm,ci)=>{const p=el('p',st.br&&st.br.b==g.b&&st.br.cat==ci?'s':'',cat);p.innerHTML='&#128193; '+nm;p.onclick=()=>{q.value='';st.br={b:g.b,cat:ci,pg:0};st.c=-1;draw()}})});cat.scrollTop=sy;
-   pl.innerHTML='';if(st.br){const{b,cat:ci}=st.br,tot=b==5?PALACE.FAMS[ci].size:500000,PG=100,pages=Math.ceil(tot/PG),qn=q.value.trim(),nm=k=>b==4?nameOf(ci,k):b==5?PALACE.nameOf(PALACE.FAMS[ci],k):nxBanks().find(g=>g.b==b).n[ci]+' #'+k;
+   pl.innerHTML='';if(st.br){const{b,cat:ci}=st.br,tot=b==5?PALACE.FAMS[ci].size:b==6?TRI.SIZE:b==7?BEAU.PER:500000,PG=100,pages=Math.ceil(tot/PG),qn=q.value.trim(),nm=k=>b==4?nameOf(ci,k):b==5?PALACE.nameOf(PALACE.FAMS[ci],k):b==6?TRI.nameOf(ci,k):b==7?BEAU.nameOf(ci,k):nxBanks().find(g=>g.b==b).n[ci]+' #'+k;
     if(/^\d+$/.test(qn))st.br.pg=Math.min(pages-1,Math.floor(+qn/PG));const pg=st.br.pg;
     const nav=(t,d)=>{const p=el('p',0,pl);p.style.justifyContent='center';p.innerHTML=t;p.onclick=()=>{st.br.pg=Math.max(0,Math.min(pages-1,pg+d));draw();pl.scrollTop=0}};
     nav('&#9664; Prev 100',-1);const inf=el('p',0,pl);inf.style.cssText='font-size:13px;opacity:.7;pointer-events:none';inf.textContent='Page '+(pg+1)+' / '+pages+' \u00b7 '+tot.toLocaleString()+' presets \u00b7 type a number to jump';
