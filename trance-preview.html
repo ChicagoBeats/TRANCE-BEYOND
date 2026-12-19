@@ -117,7 +117,7 @@ canvas{width:100%;height:220px;border-radius:8px;background:#060a12;touch-action
 <div class="top"><b style="letter-spacing:.35em;color:var(--ac)">TRANCE</b>
 <button id="prev">‹</button><div id="pname">Tap a key to start</div><button id="next">›</button>
 <select id="bank"><option value="0">Zensphere · 240 categories</option><option value="1" selected>Tranquillity · 240 categories</option><option value="3">Space · 240 categories</option><option value="2">Fantasy × Tranq · blend</option><option value="4">Fantasy · original recipes</option></select>
-<select id="fcat"></select><input id="seed" type="number" min="0" value="1" style="width:100px"><button id="rnd">🎲</button>
+<select id="fcat"></select><input id="seed" type="number" min="0" value="1" style="width:100px"><label title="Enhanced = upgraded version of the original recipe (same id). Untick to hear the untouched original." style="font-size:11px;margin:0 6px;white-space:nowrap"><input type="checkbox" id="enh" checked> Enhanced</label><button id="rnd">🎲</button>
 <select id="tier" title="CPU tier. Latency mode applies on first note after page load."><option value="0">ECO · 25% CPU</option><option value="1" selected>LOW · 50%</option><option value="2">BALANCED · 75%</option><option value="3">ULTRA · 100%</option></select><small id="cpu"></small><button id="mut">🎛 Mutate</button><button id="trans" class="on">TRANS</button> <span>Zoom</span><input type="range" id="zm" min="30" max="200" value="100" style="width:90px"><b id="zl">100%</b>
 </div>
 
@@ -171,9 +171,18 @@ function fillCat(b){const e=$('fcat');if(e.dataset.b==b)return;e.dataset.b=b;e.i
 function catbias(b,c,r){const a=AR[c%20],j=()=>(r()-.5)*.2;P.a=cl(a[1]+j());P.r=cl(a[2]+j());P.s=cl(a[3]+j());P.cut=cl(a[4]+j());P.sub=cl(a[5]+j()*.5);
 P.o.forEach((o,i)=>{o.oct=Math.max(-2,Math.min(1,a[6]+(i==2?1:0)));if(a[7]){o.t=i==1?'triangle':'sine'}});
 FV[(c/20)|0](r);if(b==0){P.rev=Math.max(P.rev,.35);P.res*=.6}if(b==1){P.ld=Math.max(P.ld,r()*.3)}if(b==3){P.a=Math.max(P.a,.4);P.r=Math.max(P.r,.6);P.rev=Math.max(P.rev,.7)}}
+function enhRole(bank,cat){if(bank==2||bank==4){const bc=cat<8?cat:FAMS[cat-8][2];return['pluck','bass','lead','pad','pluck','pad','lead','pad'][bc]||'pad'}const n=ARN[cat%20];return/Bass|Drone/.test(n)?'bass':/Lead|Brass|Wind|Sweep/.test(n)?'lead':/Pluck|Bell|Arp|Mallet|Stab|Keys/.test(n)?'pluck':'pad'}
+function enhance(bank,cat){if(bank==5||!P||!P.o)return;const role=enhRole(bank,cat),mx=(k,v,on)=>{P.on[k]=on!==false;P.mix[k]=v},c1=v=>Math.max(0,Math.min(1,v));
+P.res=Math.min(P.res,.7);
+if(role=='pad'){P.uv=Math.max(P.uv,4);P.ud=Math.max(P.ud||0,12);P.o.forEach((o,i)=>{o.det=(o.det||0)*1.25+(i?3:0)});P.sub=Math.max(P.sub,.2);P.a=Math.max(P.a,.22);P.r=Math.max(P.r,.5);P.lfo=Math.min(P.lfo,.5);P.ld=Math.max(P.ld||0,.25);P.rev=Math.max(P.rev,.45);mx('Chorus',.35);mx('Reverb',Math.max(P.mix.Reverb||0,.4));P.fe=Math.max(P.fe,.3)}
+else if(role=='bass'){P.sub=Math.max(P.sub,.6);P.uv=1;P.ud=0;P.o.forEach((o,i)=>{if(i)o.det=Math.min(o.det||0,6)});P.o[0].oct=Math.min(P.o[0].oct,0);P.res=Math.min(P.res,.5);P.cut=c1(Math.max(P.cut,.3));P.rev=Math.min(P.rev,.12);P.on.Reverb=P.rev>.06;P.on.Chorus=false;P.fe=Math.max(P.fe,.35)}
+else if(role=='lead'){P.uv=Math.max(P.uv,3);P.ud=Math.max(P.ud||0,8);P.sub=Math.max(P.sub,.1);P.cut=c1(Math.max(P.cut,.4));P.rev=Math.min(Math.max(P.rev,.2),.35);mx('Delay',Math.min(P.mix.Delay||.2,.3));mx('Chorus',.2)}
+else{P.uv=Math.max(P.uv,2);P.ud=Math.max(P.ud||0,6);P.a=Math.min(P.a,.03);P.fe=Math.max(P.fe,.5);P.sub=Math.max(P.sub,.1);P.rev=Math.min(Math.max(P.rev,.2),.4);mx('Chorus',.22)}
+P.name+=' \u2726'}
 function gen(){const bank=+$('bank').value,seed=+$('seed').value;fillCat(bank);if(bank==5&&typeof PALACE!=='undefined'){const pv=P&&P.vol;P=PALACE.apply(+$('fcat').value||0,seed);P.vol=pv||.5;$('pname').textContent=P.name;syncUI();hx=P.home[0];hy=P.home[1];field();draw();Object.keys(HS).forEach(k=>delete HS[k]);fxui();return}const cat=(+$('fcat').value)||0,r=rng(seed*7919+bank*104729+1+((bank==2||bank==4)?0:cat*1299709));const T=['sawtooth','square','triangle','sine'];const deep=bank!=0;
 P={name:W1[(r()*12)|0]+' '+W2[(r()*12)|0]+' '+seed,o:[0,1,2].map((i)=>({t:T[(r()*4)|0],oct:((r()*3)|0)-1+(i==0?0:0),det:(r()-.5)*(deep?40:14),l:i<1?.5:r()*.5*(deep?1:.6)})),sub:r()*.5,
 cut:.2+r()*.7,res:r()*(deep?.8:.4),a:r()*(deep?.9:.5),r:.1+r()*.8,rev:r()*.6,del:r()*.4,fb:r()*.6,lfo:.05+r()*4,home:[r(),r()],seed:r()*1e3,on:{},mix:{},s:.5+r()*.5,d:.2+r()*.6,fe:r()*.7,ftype:'lowpass',ld:0,lt:'cut',uv:1+((r()*2)|0),ud:r()*20,vol:(P&&P.vol)||.5};FXL.forEach(k=>{P.on[k]=(k=='Delay'||k=='Reverb')?true:(r()<(deep?.35:.15)&&FXL.indexOf(k)<5);P.mix[k]=.2+r()*.6});P.fp={};FXL.forEach(k=>{P.fp[k]={};(FXS[k]||[]).forEach(a=>P.fp[k][a[0]]=a[5])});if(bank==3){P.name='Cosmic '+P.name;P.rev=.7+r()*.3;P.a=.5+r()*.5;P.r=.6+r()*.4;P.sub=.4+r()*.4;P.cut=.1+r()*.5;P.on.Reverb=true;P.o.forEach(o=>{o.det*=2.5;o.t=r()<.5?'sawtooth':'triangle'})};if(bank==2||bank==4)fant(bank,cat,seed%500000,r);else catbias(bank,cat,r);
+if($('enh')&&$('enh').checked)enhance(bank,cat);
 $('pname').textContent=P.name;syncUI();
 hx=P.home[0];hy=P.home[1];field();draw();Object.keys(HS).forEach(k=>delete HS[k]);fxui()}
 const FXL=['Phaser','Flanger','Chorus','Ring','Crush','Distortion','Tremolo','AutoPan','Wah','Comb','EQ','MBComp','SigFilter','TapeEcho','Parallax Well','Airglow','Texture Loom','S1GNAL B1OME','Delay','Reverb'];let fxin,an,fxs={},tl,rl,lastN=60,PERF=1,reg=null,lfoO,lfoC,lfoP,lfoA,revOn=false,dlyOn=false,AD8,mt=0;const allV=[];const TIER=[{v:4,u:1,gi:200,fps:10,fx:2,ir:.8,ag:1,rel:.35,lat:'playback'},{v:8,u:2,gi:120,fps:20,fx:4,ir:1.5,ag:2,rel:.6,lat:'balanced'},{v:12,u:4,gi:80,fps:30,fx:8,ir:3,ag:4,rel:1,lat:'interactive'},{v:32,u:7,gi:60,fps:60,fx:20,ir:4,ag:5,rel:1,lat:'interactive'}];const H={'Parallax Well':'Granular reverb. Freeze holds the tail as a frozen texture.','Airglow':'Glow reverb with glassy overtones.','Texture Loom':'Grain cloud from your loaded sample (OSC 2). Load one in the browser first.','S1GNAL B1OME':'Each note adds its own breathing drone Tone Cells.'};
@@ -269,7 +278,7 @@ setInterval(()=>{if(wan){tt+=.02;hx=.5+.45*Math.sin(tt*.7+P.seed);hy=.5+.45*Math
 $('trans').onclick=e=>{const o=e.target.classList.toggle('on');$('tv').classList.toggle('hide',!o);0};
 
 const step=d=>{$('seed').value=Math.max(0,+$('seed').value+d);gen()};
-$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('rnd').onclick=()=>{$('seed').value=(Math.random()*5e5)|0;gen()};$('seed').onchange=gen;$('bank').onchange=gen;
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('rnd').onclick=()=>{$('seed').value=(Math.random()*5e5)|0;gen()};$('seed').onchange=gen;$('enh').onchange=gen;$('bank').onchange=gen;
 // browser
 const folders={};let cur=null;
 function addFiles(list){for(const f of list){if(!/\.(wav|ogg|mp3)$/i.test(f.name))continue;const p=(f.webkitRelativePath||'Dropped').split('/'),d=p.length>1?p.slice(0,-1).join('/'):'Dropped';(folders[d]=folders[d]||[]).push(f)}showF()}
@@ -670,6 +679,7 @@ TS.regIf('zen','ZENSPHERE','silver',s=>{
  KB(s,455,678,1195,208,36,35,false)});
 /* ===== 02 NEXUS 5 ===== */
 const NXC=[['Bass',1],['Lead',2],['Pad',0],['Pluck',3],['Keys',4],['Arp',9],['Sequence',3],['FX',8],['Synth',10],['User',-1]];
+let NXB=null;const nxBanks=()=>NXB||(NXB=[{b:4,t:'ORIGINAL FANTASY',n:CAT},{b:0,t:'ZENSPHERE',n:bcats(0)},{b:1,t:'TRANQUILLITY',n:bcats(1)},{b:3,t:'SPACE',n:bcats(3)}].concat(typeof PALACE!=='undefined'?[{b:5,t:'PALACE',n:PALACE.cats()}]:[]));
 const PADN=['Dream Pad','Ethereal Strings','Future Pad','Glass Heaven','Lush Ambient','Metallic Pad','Mystic Atmosphere','Neo Dream','Space Pad','Trance Pad'];
 const W1=['Neon','Glass','Cosmic','Velvet','Chrome','Lunar','Ember','Hyper','Crystal','Night'],W2=['Rush','Bite','Drive','Pulse','Voyage','Edge','Bloom','Signal','Wave','Drop'];
 const nxName=(c,i)=>c==2?PADN[i]:W1[(c*3+i)%10]+' '+NXC[c][0]+' '+W2[(i*7+c)%10];
@@ -692,8 +702,14 @@ TS.regIf('nx','NEXUS 5','neon',s=>{
   const cat=el('div','ls',s);Object.assign(cat.style,{left:'430px',top:'225px',width:'275px',height:'365px'});const pl=el('div','ls',s);Object.assign(pl.style,{left:'745px',top:'225px',width:'485px',height:'365px'});
   const hd=(x,w,t)=>{const h=el('div','lcd',s);Object.assign(h.style,{left:x+'px',top:'183px',width:w+'px',height:'34px',fontSize:'18px',fontStyle:'normal',justifyContent:'flex-start',padding:'0 16px',letterSpacing:'0'});h.textContent=t};hd(430,275,'Category');hd(745,285,'Preset');
   const q=el('input','sl',s);q.placeholder='Search...';Object.assign(q.style,{left:'1140px',top:'200px',width:'190px',transform:'translate(-50%,-50%)'});q.setAttribute('aria-label','Search presets');q.onkeydown=e=>e.stopPropagation();
-  const st=S.nx||(S.nx={c:2,i:0});const draw=()=>{cat.innerHTML='';NXC.forEach((c,i)=>{const p=el('p',i==st.c?'s':'',cat);p.innerHTML='&#128193; '+c[0];p.onclick=()=>{st.c=i;st.i=0;draw()}});
-   pl.innerHTML='';if(NXC[st.c][1]<0){const u=JSON.parse(localStorage['trance.presets']||'{}');Object.keys(u).forEach(k=>{const p=el('p',0,pl);p.innerHTML='&#128193; '+k.replace(/</g,'&lt;');p.onclick=()=>{P=Object.assign(JSON.parse(JSON.stringify(P)),u[k]);syncUI();fx();TS.paintAll();TS.syncNames();say('Loaded '+k)}});if(!Object.keys(u).length)pl.innerHTML='<p style="opacity:.6">No user presets yet. Save one in PRESETS.</p>'}
+  const st=S.nx||(S.nx={c:2,i:0});const draw=()=>{const sy=cat.scrollTop;cat.innerHTML='';NXC.forEach((c,i)=>{const p=el('p',i==st.c?'s':'',cat);p.innerHTML='&#128193; '+c[0];p.onclick=()=>{q.value='';st.c=i;st.i=0;st.br=null;draw()}});
+   nxBanks().forEach(g=>{const h=el('p',0,cat);h.style.cssText='opacity:.7;font-size:13px;letter-spacing:1px;pointer-events:none';h.textContent='\u2014 '+g.t+' ('+g.n.length+') \u2014';g.n.forEach((nm,ci)=>{const p=el('p',st.br&&st.br.b==g.b&&st.br.cat==ci?'s':'',cat);p.innerHTML='&#128193; '+nm;p.onclick=()=>{q.value='';st.br={b:g.b,cat:ci,pg:0};st.c=-1;draw()}})});cat.scrollTop=sy;
+   pl.innerHTML='';if(st.br){const{b,cat:ci}=st.br,tot=b==5?PALACE.FAMS[ci].size:500000,PG=100,pages=Math.ceil(tot/PG),qn=q.value.trim(),nm=k=>b==4?nameOf(ci,k):b==5?PALACE.nameOf(PALACE.FAMS[ci],k):nxBanks().find(g=>g.b==b).n[ci]+' #'+k;
+    if(/^\d+$/.test(qn))st.br.pg=Math.min(pages-1,Math.floor(+qn/PG));const pg=st.br.pg;
+    const nav=(t,d)=>{const p=el('p',0,pl);p.style.justifyContent='center';p.innerHTML=t;p.onclick=()=>{st.br.pg=Math.max(0,Math.min(pages-1,pg+d));draw();pl.scrollTop=0}};
+    nav('&#9664; Prev 100',-1);const inf=el('p',0,pl);inf.style.cssText='font-size:13px;opacity:.7;pointer-events:none';inf.textContent='Page '+(pg+1)+' / '+pages+' \u00b7 '+tot.toLocaleString()+' presets \u00b7 type a number to jump';
+    for(let k=pg*PG;k<Math.min(tot,pg*PG+PG);k++){const n=nm(k);if(qn&&!/^\d+$/.test(qn)&&!n.toLowerCase().includes(qn.toLowerCase()))continue;const p=el('p',st.br.sel==k?'s':'',pl);p.innerHTML='&#128193; '+n;p.onclick=()=>{$('bank').value=b;fillCat(b);$('fcat').value=String(ci);$('seed').value=k;st.br.sel=k;gen()}}
+    nav('Next 100 &#9654;',1)}else if(NXC[st.c][1]<0){const u=JSON.parse(localStorage['trance.presets']||'{}');Object.keys(u).forEach(k=>{const p=el('p',0,pl);p.innerHTML='&#128193; '+k.replace(/</g,'&lt;');p.onclick=()=>{P=Object.assign(JSON.parse(JSON.stringify(P)),u[k]);syncUI();fx();TS.paintAll();TS.syncNames();say('Loaded '+k)}});if(!Object.keys(u).length)pl.innerHTML='<p style="opacity:.6">No user presets yet. Save one in PRESETS.</p>'}
    else for(let i=0;i<10;i++){const n=nxName(st.c,i);if(q.value&&!n.toLowerCase().includes(q.value.toLowerCase()))continue;const p=el('p',i==st.i&&P.name==n?'s':'',pl);p.innerHTML='&#128193; '+n;p.onclick=()=>{nxLoad(st.c,i);draw()}}};q.oninput=draw;draw();
   const ft=el('div','lcd',s);Object.assign(ft.style,{left:'430px',top:'596px',width:'800px',height:'40px',fontSize:'18px',fontStyle:'normal',justifyContent:'space-between',padding:'0 16px',letterSpacing:'0'});ft.innerHTML='<span></span><span><span id="nxc">CPU</span> &nbsp; <span id="nxv"></span></span>';TS.NAMES.push(ft.firstChild);
   TS.DR.push(()=>{const a=Object.keys(voices).length;$('nxv')&&($('nxv').textContent='Voices: '+a)});S.afterGen=()=>draw();

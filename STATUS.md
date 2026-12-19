@@ -25,3 +25,15 @@ and spectral movement > 8% over 12 s. Pluck: peak < 30 ms, >12 dB decay by 1 s.
 Status: 48 renders, 0 failures on 4 reference patches (Pad, Lead, Bass, Pluck). These metrics detect defects; they do not prove a sound is good. No human listening yet.
 Engine additions: sub oscillator, noise, shared LFO -> cutoff, output soft-limiter `SynthCore::finalize`.
 Not yet done: oversampled nonlinear stages, wavetable/FM/additive/granular/physical engines, effects, reference-audio analysis, any preset (the 4 patches are tests, not factory presets).
+
+## Original banks: Enhanced toggle (preview only)
+All original banks (Zensphere, Tranquillity, Space, Fantasy x Tranq, Fantasy original recipes) are intact. PALACE is untouched.
+New `Enhanced` checkbox next to the seed box (default ON) applies a deterministic, role-based upgrade (pad / bass / lead / pluck) to the same preset id:
+more unison + detune, sub, gentle chorus, role-appropriate reverb, bass kept tight/mono-ish, resonance capped. Untick it to hear the untouched original.
+Status: script syntax-checked only. NOT yet auditioned or run in a browser by me. The C++ plugin does not have this yet.
+
+## Nexus BROWSER now reaches the whole library (preview)
+Cause of "missing presets": Nexus BROWSER was hard-coded to 9 categories x 10 names (+User) and never listed the other banks.
+Fix (web/ifs1.js, additive): below the original 10 categories it now lists ORIGINAL FANTASY (198 cats), ZENSPHERE (240), TRANQUILLITY (240), SPACE (240), PALACE (120),
+each with paged lists (100 per page, Prev/Next, type a number in Search to jump). Original quick categories are unchanged.
+Tested in headless Chromium: 1,053 category rows, clicking Fantasy/PALACE/Zensphere presets loads them, no page errors. Not tested by ear.
