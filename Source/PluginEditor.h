@@ -12,9 +12,11 @@ public:
 class ArtKeyboard : public juce::Component, private juce::MidiKeyboardStateListener, private juce::AsyncUpdater
 {
 public:
-    explicit ArtKeyboard (juce::MidiKeyboardState& s) : state (s) { state.addListener (this); setOpaque (false); }
+    explicit ArtKeyboard (juce::MidiKeyboardState& s) : state (s) { setOpaque (false); }   // not listening until setLive (true)
     ~ArtKeyboard() override { state.removeListener (this); cancelPendingUpdate(); }
     void paint (juce::Graphics&) override;
+    // live = glow follows incoming MIDI (an animation, off by default). Mouse presses always show.
+    void setLive (bool on) { if (on == live) return; live = on; if (on) state.addListener (this); else { state.removeListener (this); cancelPendingUpdate(); } repaint(); }
     void mouseDown (const juce::MouseEvent& e) override { press (e); }
     void mouseDrag (const juce::MouseEvent& e) override { press (e); }
     void mouseUp (const juce::MouseEvent&) override { release(); repaint(); }
@@ -31,6 +33,7 @@ private:
     void handleAsyncUpdate() override { repaint(); }
     juce::MidiKeyboardState& state;
     int down = -1;
+    bool live = false;
 };
 
 class ArtKnob : public juce::Slider
@@ -53,7 +56,9 @@ public:
     void mouseDown (const juce::MouseEvent&) override { if (onClick) onClick(); }
 };
 
-class TranceEditor : public juce::AudioProcessorEditor, private juce::Timer
+constexpr int kNumAnimations = 2;
+
+class TranceEditor : public juce::AudioProcessorEditor, private juce::Timer, private juce::ChangeListener
 {
 public:
     explicit TranceEditor (TranceProcessor&);
@@ -61,12 +66,21 @@ public:
     void paint (juce::Graphics&) override;
     void resized() override;
     void mouseDown (const juce::MouseEvent&) override;
+    void visibilityChanged() override { updateAnimations(); }
+    void parentHierarchyChanged() override { updateAnimations(); }
 
 private:
     struct KnobSpec { const char* id; float cx, cy, r; };
     struct ToggleSpec { const char* id; float cx, cy, r; };
 
     void timerCallback() override;
+    void changeListenerCallback (juce::ChangeBroadcaster*) override;
+    void loadAnimationFlags();
+    void setAnimation (int index, bool on);
+    bool animationRunning (int index) const;
+    void updateAnimations();
+    void onQualityChanged();
+    juce::Rectangle<int> barArea() const;
     void showOptionsMenu();
     void showQualityMenu();
     void showZoomMenu();
@@ -80,7 +94,9 @@ private:
     ArtLookAndFeel lnf;
     juce::Image skin, bg;
     int zoomPct = 60;
-    int lastQuality = -1, lastProgram = -1;
+    int activeTab = 0;                       // only the active tab's animations may run
+    bool animOn[kNumAnimations] {};          // all off by default
+    std::unique_ptr<juce::ParameterAttachment> qualityAtt;
 
     juce::OwnedArray<ArtKnob> knobs;
     juce::OwnedArray<juce::SliderParameterAttachment> knobAtt;

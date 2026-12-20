@@ -21,6 +21,14 @@ const K kKnobs[] = {
 };
 const K kToggles[] = { { "subOn", 45, 526, 15 }, { "f1On", 45, 635, 15 }, { "f2On", 746, 635, 15 } };
 const int kZooms[] = { 40, 50, 60, 75, 100, 125, 150 };
+
+// Custom animations: everything here is OFF until the user switches it on in Options > Custom Animations.
+enum Tab { kTabMotion = 0 };
+struct AnimSpec { const char* key; const char* label; int tab; };
+const AnimSpec kAnims[kNumAnimations] = {
+    { "animReadout", "Live Voices / CPU readout",   kTabMotion },
+    { "animKeys",    "Keyboard glow from MIDI",     kTabMotion },
+};
 }
 
 // ---------------------------------------------------------------- look and feel
@@ -72,7 +80,7 @@ void ArtKeyboard::release()
 void ArtKeyboard::paint (juce::Graphics& g)
 {
     for (int n = firstNote; n <= lastNote; ++n)
-        if (state.isNoteOnForChannels (0xffff, n))
+        if (live ? state.isNoteOnForChannels (0xffff, n) : n == down)
         {
             g.setColour (isBlack (n) ? violet.withAlpha (0.7f) : cyan.withAlpha (0.45f));
             g.fillRect (keyRect (n));
@@ -127,10 +135,67 @@ TranceEditor::TranceEditor (TranceProcessor& p)
     zoomPct = jlimit (40, 150, (int) proc.apvts.state.getProperty ("zoom", 60));
     setResizable (false, false);
     setSize (roundToInt (DW * zoomPct / 100.f), roundToInt ((DH + BAR) * zoomPct / 100.f));
-    startTimerHz (tr::qualityFor ((int) proc.apvts.getRawParameterValue ("quality")->load()).uiFps);
+
+    loadAnimationFlags();
+    proc.presetBroadcaster.addChangeListener (this);
+    qualityAtt = std::make_unique<ParameterAttachment> (*proc.apvts.getParameter ("quality"), [this] (float) { onQualityChanged(); }, nullptr);
+    qualityAtt->sendInitialUpdate();
+    updateAnimations();          // nothing is running unless the user switched something on
 }
 
-TranceEditor::~TranceEditor() { stopTimer(); setLookAndFeel (nullptr); }
+TranceEditor::~TranceEditor()
+{
+    stopTimer();
+    proc.presetBroadcaster.removeChangeListener (this);
+    qualityAtt.reset();
+    setLookAndFeel (nullptr);
+}
+
+Rectangle<int> TranceEditor::barArea() const { return { 0, 0, getWidth(), roundToInt (BAR * (float) getWidth() / DW) }; }
+
+void TranceEditor::loadAnimationFlags()
+{
+    for (int i = 0; i < kNumAnimations; ++i)
+        animOn[i] = (bool) proc.apvts.state.getProperty (kAnims[i].key, false);
+}
+
+bool TranceEditor::animationRunning (int i) const { return animOn[i] && kAnims[i].tab == activeTab && isShowing(); }
+
+void TranceEditor::setAnimation (int i, bool on)
+{
+    animOn[i] = on;
+    proc.apvts.state.setProperty (kAnims[i].key, on, nullptr);
+    updateAnimations();
+}
+
+// The single place that decides what moves. When nothing is enabled there is no timer and no MIDI listener at all.
+void TranceEditor::updateAnimations()
+{
+    if (animationRunning (0))
+    {
+        const int hz = jmin (10, tr::qualityFor ((int) proc.apvts.getRawParameterValue ("quality")->load()).uiFps);
+        if (! isTimerRunning() || getTimerInterval() != 1000 / hz) startTimerHz (hz);
+    }
+    else
+    {
+        stopTimer();
+        if (readout.isNotEmpty()) { readout = {}; repaint (barArea()); }
+    }
+    keyboard.setLive (animationRunning (1));
+}
+
+void TranceEditor::onQualityChanged()
+{
+    repaint (barArea());
+    updateAnimations();
+}
+
+void TranceEditor::changeListenerCallback (ChangeBroadcaster*)
+{
+    loadAnimationFlags();
+    repaint (scaled (120, 24, 265, 50));       // preset name only
+    updateAnimations();
+}
 
 Rectangle<int> TranceEditor::scaled (float x, float y, float w, float h) const
 {
@@ -179,8 +244,8 @@ void TranceEditor::paintBar (Graphics& g)
     button (qualityRect, "Quality: " + TranceProcessor::qualityNames()[q] + "  " + String (CharPointer_UTF8 ("\xE2\x96\xBE")));
     button (zoomRect,    "Size " + String (zoomPct) + "%  " + String (CharPointer_UTF8 ("\xE2\x96\xBE")));
 
-    g.setColour (Colour (0xff9fb8d0)); g.setFont (Font (jmax (10.f, 15.f * s)));
-    g.drawText (readout, Rectangle<int> (zoomRect.getRight() + 10, 0, getWidth() - zoomRect.getRight() - 20, bh), Justification::centredRight);
+    g.setColour (readout.isNotEmpty() ? Colour (0xff9fb8d0) : Colour (0xff4f6078)); g.setFont (Font (jmax (10.f, 15.f * s)));
+    g.drawText (readout.isNotEmpty() ? readout : String ("Live readout off"), Rectangle<int> (zoomRect.getRight() + 10, 0, getWidth() - zoomRect.getRight() - 20, bh), Justification::centredRight);
 }
 
 void TranceEditor::paint (Graphics& g)
@@ -231,7 +296,6 @@ void TranceEditor::stepPreset (int dir)
 {
     const int n = proc.getNumPrograms();
     proc.setCurrentProgram ((proc.getCurrentProgram() + dir + n) % n);
-    repaint();
 }
 
 void TranceEditor::showQualityMenu()
@@ -263,6 +327,12 @@ void TranceEditor::showOptionsMenu()
     const char* wn[] = { "Saw", "Square", "Triangle", "Sine" };
     for (int i = 0; i < 4; ++i) w.addItem (300 + i, wn[i], true, cw == i);
     m.addSubMenu ("Oscillator Wave", w);
+    PopupMenu a;
+    a.addSectionHeader ("Everything starts OFF");
+    for (int i = 0; i < kNumAnimations; ++i) a.addItem (500 + i, kAnims[i].label, true, animOn[i]);
+    a.addSeparator();
+    a.addItem (510, "Turn all animations off");
+    m.addSubMenu ("Custom Animations", a);
     m.addSeparator();
     m.addItem (400, "Panic (all notes off)");
     m.addItem (401, "Reset preset");
@@ -271,6 +341,8 @@ void TranceEditor::showOptionsMenu()
         if (r >= 100 && r < 104)      setQuality (r - 100);
         else if (r >= 240 && r < 360) setZoom (r - 200);
         else if (r >= 300 && r < 304) { if (auto* p = proc.apvts.getParameter ("wave")) p->setValueNotifyingHost (p->convertTo0to1 ((float) (r - 300))); }
+        else if (r >= 500 && r < 500 + kNumAnimations) setAnimation (r - 500, ! animOn[r - 500]);
+        else if (r == 510)            { for (int i = 0; i < kNumAnimations; ++i) setAnimation (i, false); }
         else if (r == 400)            proc.keyboardState.allNotesOff (0);
         else if (r == 401)            proc.setCurrentProgram (proc.getCurrentProgram());
     });
@@ -278,15 +350,11 @@ void TranceEditor::showOptionsMenu()
 
 void TranceEditor::timerCallback()
 {
-    const int q = (int) proc.apvts.getRawParameterValue ("quality")->load();
-    if (q != lastQuality) { lastQuality = q; startTimerHz (tr::qualityFor (q).uiFps); repaint(); }
-    if (proc.getCurrentProgram() != lastProgram) { lastProgram = proc.getCurrentProgram(); repaint(); }
-
+    // Only ever running while "Live Voices / CPU readout" is on and the editor is visible.
     const String r = "Voices " + String (proc.activeVoices.load()) + "   CPU " + String (roundToInt (proc.cpuLoad.load() * 100.f)) + "%";
     if (r != readout)
     {
         readout = r;
-        const float s = (float) getWidth() / DW;
-        repaint (0, 0, getWidth(), roundToInt (BAR * s));      // only the strip, never the whole window
+        repaint (barArea());        // only the strip, never the whole window
     }
 }
