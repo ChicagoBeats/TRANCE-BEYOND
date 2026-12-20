@@ -10,3 +10,14 @@ Quality:  Low = 4 voices, 2 unison, reverb off, UI redraws 4x/sec
 Quality is saved with your project and is not changed by presets.
 
 engine test (any PC with g++):  g++ -O2 -std=c++17 tools/engine_test.cpp -o engine_test && ./engine_test
+
+Custom animations (Options > Custom Animations): EVERYTHING IS OFF by default, so nothing moves on boot and the
+editor runs no timer at all. Switch on only what you want:
+  - Live Voices / CPU readout   (updates max 10x/sec, only the top strip repaints)
+  - Keyboard glow from MIDI     (mouse-clicked keys always show; MIDI glow is opt-in)
+Animations only run while the editor window is visible and only for the active tab's screen.
+The choice is saved with the project.
+
+Presets: all presets live in Source/Presets.h. tools/preset_test.cpp checks every preset (ids, ranges, audio at all
+4 qualities / 3 sample rates / 5 block sizes) plus 400 random fuzz sets. GitHub runs it before every Windows build.
+  g++ -O2 -std=c++17 tools/preset_test.cpp -o preset_test && ./preset_test

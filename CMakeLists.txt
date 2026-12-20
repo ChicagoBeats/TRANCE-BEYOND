@@ -25,7 +25,8 @@ juce_add_plugin(Trance
 
 target_sources(Trance PRIVATE
     Source/PluginProcessor.cpp
-    Source/PluginEditor.cpp)
+    Source/PluginEditor.cpp
+    Source/Presets.h)
 
 # JUCE_WEB_BROWSER=0 : no WebView2, no browser, ever.
 target_compile_definitions(Trance PUBLIC
