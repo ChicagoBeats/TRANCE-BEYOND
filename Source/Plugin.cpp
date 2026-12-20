@@ -7,6 +7,9 @@
 #include <map>
 #include <cmath>
 #include <memory>
+#include <functional>
+#include <vector>
+#include <atomic>
 #include <windows.h>
 #include <wrl.h>
 #include "WebView2.h"
@@ -16,12 +19,46 @@ using Microsoft::WRL::ComPtr; using Microsoft::WRL::Callback; using Microsoft::W
 using trance::Engine; using trance::Kind; using trance::Spec; using trance::kNumParams;
 using trance::specs; using trance::programs; using trance::programValues;
 
+// ---- interface window: fixed 16:9-ish canvas, scaled with a zoom factor ----
+static constexpr int   kBaseW = 1280, kBaseH = 742;   // interface size at 100% zoom (includes the 22px zoom bar)
+static constexpr float kMinZoom = 0.30f, kMaxZoom = 2.00f;
+static constexpr float kBootZoom = 0.60f;             // opens at 60% = 30% of the 0-200% zoom range (set 0.30f for a literal 30%)
+
+// ---- one shared Edge WebView2 environment per process (created early, reused by every editor) ----
+struct WvEnv {
+  ComPtr<ICoreWebView2Environment> env;
+  bool started = false, failed = false;
+  HRESULT hr = S_OK;
+  std::vector<std::function<void()>> waiters;
+  void flush() { auto w = std::move(waiters); waiters.clear(); for (auto& f : w) f(); }
+  void start() {
+    if (started) return;
+    started = true;
+    CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
+    auto opts = Make<CoreWebView2EnvironmentOptions>();
+    opts->put_AdditionalBrowserArguments(L"--disable-background-networking --disable-component-update --disable-sync --no-first-run");
+    const juce::String udf = juce::File::getSpecialLocation(juce::File::tempDirectory).getChildFile("TranceWebView2").getFullPathName();
+    HRESULT h = CreateCoreWebView2EnvironmentWithOptions(nullptr, udf.toWideCharPointer(), opts.Get(),
+      Callback<ICoreWebView2CreateCoreWebView2EnvironmentCompletedHandler>(
+        [this](HRESULT r, ICoreWebView2Environment* e) -> HRESULT {
+          if (SUCCEEDED(r) && e) env = e; else { failed = true; hr = r; }
+          flush(); return S_OK; }).Get());
+    if (FAILED(h)) { failed = true; hr = h; flush(); }
+  }
+  void whenReady(std::function<void()> f) {
+    if (env || failed) { f(); return; }
+    waiters.push_back(std::move(f)); start();
+  }
+};
+static WvEnv& wvEnv() { static WvEnv* e = new WvEnv(); return *e; }   // intentionally never destroyed (safe at DLL unload)
+
 class TranceProcessor : public juce::AudioProcessor {
 public:
   TranceProcessor()
     : AudioProcessor(BusesProperties().withOutput("Out", juce::AudioChannelSet::stereo(), true)),
       apvts(*this, nullptr, "TRANCE", createLayout()) {
     for (int i = 0; i < kNumParams; ++i) raw[i] = apvts.getRawParameterValue(specs()[i].id);
+    juce::Timer::callAfterDelay(300, [] { wvEnv().start(); });   // pre-warm Edge so the editor opens fast
   }
 
   static juce::AudioProcessorValueTreeState::ParameterLayout createLayout() {
@@ -96,17 +133,18 @@ public:
   void changeProgramName(int, const juce::String&) override {}
 
   void getStateInformation(juce::MemoryBlock& dest) override {
-    auto state = apvts.copyState(); state.setProperty("program", currentProgram, nullptr);
+    auto state = apvts.copyState(); state.setProperty("program", currentProgram, nullptr); state.setProperty("zoom", (double) zoom.load(), nullptr);
     if (auto xml = state.createXml()) copyXmlToBinary(*xml, dest);
   }
   void setStateInformation(const void* data, int size) override {
     restored = true;
     if (auto xml = getXmlFromBinary(data, size))
-      if (xml->hasTagName(apvts.state.getType())) { auto s = juce::ValueTree::fromXml(*xml); currentProgram = (int)s.getProperty("program", 0); apvts.replaceState(s); }
+      if (xml->hasTagName(apvts.state.getType())) { auto s = juce::ValueTree::fromXml(*xml); currentProgram = (int)s.getProperty("program", 0); zoom = juce::jlimit(kMinZoom, kMaxZoom, (float)(double)s.getProperty("zoom", (double)kBootZoom)); apvts.replaceState(s); }
   }
 
   juce::MidiKeyboardState keyState;
-  bool restored = false;
+  bool restored = false, fullApplied = false;
+  std::atomic<float> zoom { kBootZoom };
   void fromUi(const juce::String& id, double v);   // interface -> engine parameter bridge
 private:
   std::map<juce::String, double> ui;
@@ -156,19 +194,34 @@ void TranceProcessor::fromUi(const juce::String& id, double v) {
 }
 
 // ---- editor: the Trance HTML interface inside a Microsoft Edge WebView2 child window ----
-class TranceEditor : public juce::AudioProcessorEditor {
+// Notes played on the interface keys travel page -> shim.js -> handle() -> keyState -> processBlock (real engine sound).
+// Window size = kBaseW x kBaseH * zoom. Zoom comes from the bar at the top of the page, the grip at the bottom right,
+// or the host dragging the window edge (all keep the aspect ratio).
+class TranceEditor : public juce::AudioProcessorEditor, private juce::Timer {
 public:
   explicit TranceEditor(TranceProcessor& p) : AudioProcessorEditor(&p), proc(p), alive(std::make_shared<bool>(true)) {
-    setResizable(true, true); setResizeLimits(800, 450, 3840, 2160); setSize(1280, 720);
+    constrainer.setFixedAspectRatio((double) kBaseW / kBaseH);
+    constrainer.setSizeLimits(juce::roundToInt(kBaseW * kMinZoom), juce::roundToInt(kBaseH * kMinZoom),
+                              juce::roundToInt(kBaseW * kMaxZoom), juce::roundToInt(kBaseH * kMaxZoom));
+    setConstrainer(&constrainer);
+    setResizable(true, false);
+    setZoomSize(proc.zoom.load());
   }
   ~TranceEditor() override {
     *alive = false;
+    stopTimer();
+    proc.keyState.allNotesOff(1);
     if (ctrl) ctrl->Close();
     ctrl = nullptr; wv = nullptr;
     if (child) DestroyWindow(child);
   }
   void paint(juce::Graphics& g) override {
-    g.fillAll(juce::Colours::black);
+    g.fillAll(juce::Colour(0xff07061a));
+    if (!shown && !failed) {
+      g.setColour(juce::Colour(0xff9d86ff));
+      g.setFont(juce::Font((float) getHeight() * 0.14f, juce::Font::bold | juce::Font::italic));
+      g.drawText("TRANCE", getLocalBounds(), juce::Justification::centred);
+    }
     if (failed) { g.setColour(juce::Colours::white);
       g.drawFittedText("Trance needs the Microsoft Edge WebView2 Runtime (version 109 works on Windows 7/8). Please install it and reopen the plugin. (error 0x" + juce::String::toHexString((int) failHr) + ")", getLocalBounds().reduced(24), juce::Justification::centred, 4); }
   }
@@ -178,26 +231,65 @@ public:
 private:
   TranceProcessor& proc;
   std::shared_ptr<bool> alive;
+  juce::ComponentBoundsConstrainer constrainer;
   HWND child = nullptr;
   ComPtr<ICoreWebView2Controller> ctrl;
   ComPtr<ICoreWebView2> wv;
-  bool failed = false;
+  bool failed = false, shown = false, pageReady = false;
   HRESULT failHr = S_OK;
+  juce::Point<int> rsStartMouse; int rsStartW = 0;
 
   HWND parentHwnd() { auto* pr = getPeer(); return pr ? (HWND)pr->getNativeHandle() : nullptr; }
+
+  void setZoomSize(float z) {
+    z = juce::jlimit(kMinZoom, kMaxZoom, z);
+    setSize(juce::roundToInt(kBaseW * z), juce::roundToInt(kBaseH * z));
+  }
+  void pushZoom() {
+    if (!wv || !pageReady) return;
+    const juce::String js = "window.__zoomUI&&window.__zoomUI(" + juce::String((double) proc.zoom.load(), 3) + ")";
+    wv->ExecuteScript(js.toWideCharPointer(), nullptr);
+  }
   void fit() {
+    proc.zoom = juce::jlimit(kMinZoom, kMaxZoom, (float) getWidth() / (float) kBaseW);
     HWND par = parentHwnd(); if (!child || !par) return;
     RECT r; GetClientRect(par, &r);
-    SetWindowPos(child, HWND_TOP, 0, 0, r.right - r.left, r.bottom - r.top, SWP_NOACTIVATE);
-    if (ctrl) { RECT c; GetClientRect(child, &c); ctrl->put_Bounds(c); }
+    const int w = r.right - r.left, h = r.bottom - r.top;
+    SetWindowPos(child, HWND_TOP, 0, 0, w, h, SWP_NOACTIVATE);
+    if (ctrl) {
+      RECT c; GetClientRect(child, &c); ctrl->put_Bounds(c);
+      double scale = 1.0; ComPtr<ICoreWebView2Controller3> c3;
+      if (SUCCEEDED(ctrl.As(&c3)) && c3) c3->get_RasterizationScale(&scale);
+      if (scale < 0.1) scale = 1.0;
+      ctrl->put_ZoomFactor(juce::jlimit(0.2, 3.0, (double) w / ((double) kBaseW * scale)));   // page layout stays kBaseW CSS px wide
+    }
+    pushZoom();
+  }
+  void showPage() {
+    if (shown) return;
+    shown = true;
+    if (child) ShowWindow(child, SW_SHOWNA);
+    if (ctrl) ctrl->put_IsVisible(TRUE);
+    fit(); repaint();
   }
   void createChild() {
     HWND par = parentHwnd(); if (!par) return;
-    child = CreateWindowExW(0, L"STATIC", nullptr, WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN | WS_CLIPSIBLINGS, 0, 0, 10, 10, par, nullptr, GetModuleHandleW(nullptr), nullptr);
+    child = CreateWindowExW(0, L"STATIC", nullptr, WS_CHILD | WS_CLIPCHILDREN | WS_CLIPSIBLINGS, 0, 0, 10, 10, par, nullptr, GetModuleHandleW(nullptr), nullptr);   // hidden until the page is ready
     fit();
     startWebView();
   }
   void fail(HRESULT hr = E_FAIL) { failed = true; failHr = hr; repaint(); }
+
+  // drag-resize from the grip in the page: follow the mouse while the left button is down
+  void startResize() { rsStartMouse = juce::Desktop::getInstance().getMousePosition(); rsStartW = getWidth(); startTimerHz(60); }
+  void timerCallback() override {
+    if (!juce::ModifierKeys::getCurrentModifiersRealtime().isLeftButtonDown()) { stopTimer(); return; }
+    const auto m = juce::Desktop::getInstance().getMousePosition();
+    const double aspect = (double) kBaseW / kBaseH;
+    const double dx = m.x - rsStartMouse.x, dy = m.y - rsStartMouse.y;
+    const int w = juce::jlimit(juce::roundToInt(kBaseW * kMinZoom), juce::roundToInt(kBaseW * kMaxZoom), rsStartW + juce::roundToInt((dx + dy * aspect) * 0.5));
+    if (w != getWidth()) setSize(w, juce::roundToInt(w / aspect));
+  }
 
   void handle(const juce::String& js) {
     auto v = juce::JSON::parse(js);
@@ -206,46 +298,62 @@ private:
     if (t == "on") proc.keyState.noteOn(1, (int)o->getProperty("n"), 0.8f);
     else if (t == "off") proc.keyState.noteOff(1, (int)o->getProperty("n"), 0.f);
     else if (t == "p") proc.fromUi(o->getProperty("id").toString(), (double)o->getProperty("v"));
-    else if (t == "full" && !proc.restored) {
+    else if (t == "full" && !proc.restored && !proc.fullApplied) {
+      proc.fullApplied = true;
       if (auto* vals = o->getProperty("vals").getDynamicObject())
         for (auto& nv : vals->getProperties()) proc.fromUi(nv.name.toString(), (double)nv.value);
     }
+    else if (t == "zoom") setZoomSize((float)(double)o->getProperty("z"));
+    else if (t == "zoomReset") setZoomSize(kBootZoom);
+    else if (t == "rsStart") startResize();
+    else if (t == "rsEnd") stopTimer();
+    else if (t == "ready") { pageReady = true; pushZoom(); }
   }
 
   void startWebView() {
-    CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
-    auto opts = Make<CoreWebView2EnvironmentOptions>();
-    opts->put_AdditionalBrowserArguments(L"--autoplay-policy=no-user-gesture-required");
-    const juce::String udf = juce::File::getSpecialLocation(juce::File::tempDirectory).getChildFile("TranceWebView2").getFullPathName();
     auto a = alive;
-    HRESULT hr = CreateCoreWebView2EnvironmentWithOptions(nullptr, udf.toWideCharPointer(), opts.Get(),
-      Callback<ICoreWebView2CreateCoreWebView2EnvironmentCompletedHandler>(
-        [this, a](HRESULT r, ICoreWebView2Environment* env) -> HRESULT {
+    wvEnv().whenReady([this, a] {
+      if (!*a) return;
+      auto& e = wvEnv();
+      if (e.failed || !e.env) { fail(e.hr); return; }
+      HRESULT h0 = e.env->CreateCoreWebView2Controller(child, Callback<ICoreWebView2CreateCoreWebView2ControllerCompletedHandler>(
+        [this, a](HRESULT r2, ICoreWebView2Controller* c) -> HRESULT {
           if (!*a) return S_OK;
-          if (FAILED(r) || !env) { fail(r); return S_OK; }
-          env->CreateCoreWebView2Controller(child, Callback<ICoreWebView2CreateCoreWebView2ControllerCompletedHandler>(
-            [this, a](HRESULT r2, ICoreWebView2Controller* c) -> HRESULT {
+          if (FAILED(r2) || !c) { fail(r2); return S_OK; }
+          ctrl = c; ctrl->get_CoreWebView2(&wv);
+          ctrl->put_IsVisible(FALSE);
+          ComPtr<ICoreWebView2Controller2> c2;
+          if (SUCCEEDED(ctrl.As(&c2)) && c2) { COREWEBVIEW2_COLOR col = { 255, 7, 6, 26 }; c2->put_DefaultBackgroundColor(col); }
+          ComPtr<ICoreWebView2Settings> st;
+          if (SUCCEEDED(wv->get_Settings(&st)) && st) {
+            st->put_AreDefaultContextMenusEnabled(FALSE); st->put_AreDevToolsEnabled(FALSE);
+            st->put_IsStatusBarEnabled(FALSE); st->put_IsZoomControlEnabled(FALSE); st->put_IsBuiltInErrorPageEnabled(FALSE);
+          }
+          fit();
+          EventRegistrationToken tk, tk2;
+          wv->add_WebMessageReceived(Callback<ICoreWebView2WebMessageReceivedEventHandler>(
+            [this, a](ICoreWebView2*, ICoreWebView2WebMessageReceivedEventArgs* args) -> HRESULT {
               if (!*a) return S_OK;
-              if (FAILED(r2) || !c) { fail(r2); return S_OK; }
-              ctrl = c; ctrl->get_CoreWebView2(&wv); fit();
-              EventRegistrationToken tk;
-              wv->add_WebMessageReceived(Callback<ICoreWebView2WebMessageReceivedEventHandler>(
-                [this, a](ICoreWebView2*, ICoreWebView2WebMessageReceivedEventArgs* args) -> HRESULT {
-                  if (!*a) return S_OK;
-                  LPWSTR s = nullptr;
-                  if (SUCCEEDED(args->TryGetWebMessageAsString(&s)) && s) { juce::String js(s); CoTaskMemFree(s); handle(js); }
-                  return S_OK; }).Get(), &tk);
-              const juce::String shim = juce::String::fromUTF8(BinaryData::shim_js, BinaryData::shim_jsSize);
-              wv->AddScriptToExecuteOnDocumentCreated(shim.toWideCharPointer(),
-                Callback<ICoreWebView2AddScriptToExecuteOnDocumentCreatedCompletedHandler>(
-                  [this, a](HRESULT, PCWSTR) -> HRESULT {
-                    if (!*a) return S_OK;
-                    const juce::String html = juce::String::fromUTF8(BinaryData::ui_html, BinaryData::ui_htmlSize);
-                    wv->NavigateToString(html.toWideCharPointer());
-                    return S_OK; }).Get());
-              return S_OK; }).Get());
+              LPWSTR s = nullptr;
+              if (SUCCEEDED(args->TryGetWebMessageAsString(&s)) && s) { juce::String js(s); CoTaskMemFree(s); handle(js); }
+              return S_OK; }).Get(), &tk);
+          wv->add_NavigationCompleted(Callback<ICoreWebView2NavigationCompletedEventHandler>(
+            [this, a](ICoreWebView2*, ICoreWebView2NavigationCompletedEventArgs*) -> HRESULT {
+              if (*a) showPage();
+              return S_OK; }).Get(), &tk2);
+          const juce::String shim = juce::String::fromUTF8(BinaryData::shim_js, BinaryData::shim_jsSize);
+          wv->AddScriptToExecuteOnDocumentCreated(shim.toWideCharPointer(),
+            Callback<ICoreWebView2AddScriptToExecuteOnDocumentCreatedCompletedHandler>(
+              [this, a](HRESULT, PCWSTR) -> HRESULT {
+                if (!*a) return S_OK;
+                const juce::String html = juce::String::fromUTF8(BinaryData::ui_html, BinaryData::ui_htmlSize);
+                wv->NavigateToString(html.toWideCharPointer());
+                return S_OK; }).Get());
+          juce::Timer::callAfterDelay(2500, [this, a] { if (*a) showPage(); });   // never stay hidden
           return S_OK; }).Get());
-    if (FAILED(hr)) fail(hr);
+      if (FAILED(h0)) fail(h0);
+    });
+    juce::Timer::callAfterDelay(10000, [this, a] { if (*a && !ctrl && !failed) fail(HRESULT_FROM_WIN32(ERROR_TIMEOUT)); });
   }
   JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(TranceEditor)
 };
