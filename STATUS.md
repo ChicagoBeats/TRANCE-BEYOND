@@ -51,35 +51,3 @@ Engine additions (additive; defaults off so no existing preset changes): `P.sp` 
 Generator: web/beautiful.js, 6 families x 500,000 ids (3,000,000 ids), parameter ranges taken from the measurements.
 Closed-loop test through the real engine (tools/reference/*): tuned seeds 114/120 = 95% of descriptor measurements inside the reference range (+15% tolerance); UNTUNED holdout seeds 113/120 = 94%.
 Known issues: decay is shorter than the shortest reference in 5 of 12 holdout renders; AM depth too high in 2; low band is as wide as the references (mono-compat risk); no drum/snare synthesis in the engine so the snare reference is not reproduced; descriptor match is NOT proof it sounds like the references; ids are not distinct sounds (distinctness of this bank not yet measured); not auditioned; not in the VST3.
-
-## TRUE R&B bank (bank 8) - reference-driven, additive
-Source: 3 demo videos + 2 images supplied (R_B_STUFF.rar). Audio extracted and measured over ~1,650 detected notes (data/rnb/refs.json): attack bimodal (plucks/keys 40-80 ms, pads 360-520 ms), median centroid ~230-650 Hz, slow-to-medium decays, Serum banks wide (L/R corr 0.2-0.3), synth-leads demo mostly mono-centred. The leads image is a preset LIST (Classic R&B Lead, Neo-Soul Lead, G-Funk Lead, West Coast, Funky Spectrum, Talk Box...), used to choose the 15 families.
-Generator: web/rnb.js, 15 families x 1,000,000 ids = 15,000,000 IDS. Tested (tools/rnb_test.js): 0 invalid, deterministic, no duplicate names; ~58% of sampled ids are mutually distinct at 0.05 normalised parameter distance. IDS ARE NOT A COUNT OF AUDIBLY DISTINCT SOUNDS. Loads in headless Chromium via the real gen() path, no page errors.
-NOT DONE / NOT TRUE: not auditioned; "100% exactly like the demos" is NOT achieved or measurable here (engine has no FM/EP model, no glide, no wavetables; Serum presets themselves were never available, only audio of them); descriptor ranges only, no per-preset matching; not in the VST3.
-
-## Warm Soul Lead flagship + ATMOS bank (bank 9)
-RNB family 16 'Warm Soul Lead' (appended, index 15; existing families/ids unchanged - distinctness test reproduces identical counts for 0-14). Seeds 0-9 are 10 authored sounds following the supplied spec mapped to engine units (A 35ms->a=.015, D 650ms->.2, S 82%, R 850ms->.2, LP ~3kHz->cut .75, vibrato 4-5Hz ~6-10 cents via pitch LFO, saw+triangle ~6 cents). Seeds >=10 are generic family variants, NOT hand-designed.
-Gaps vs spec: engine has NO delayed vibrato onset, aftertouch/MPE, glide/legato portamento, additive/wavetable layer, saturation stage. Vibrato is immediate.
-ATMOS (web/atmos.js): 10 departments x 1,000,000 ids = 10,000,000 IDS (Ambient Universe, Cinematic, Dreamscape, Emotional Melodies, Celestial, Organic Textures, Infinite Motion, Analog Dreams, Deep Space, Hybrid Layers). Uses existing FX (Parallax Well, Airglow, Texture Loom, S1GNAL B1OME, etc). Structural test: 0 invalid, ~81% of sampled ids distinct at 0.05 param distance. Granular/spectral/vector/physical-model engines are NOT implemented; 'Organic' and 'Hybrid' are 3-oscillator approximations. Not auditioned.
-
-## C++ core update: Warm Soul Lead gaps closed + effects core (this update)
-All numbers below were measured by tests in this repo (`tests/*.cpp`, JUCE-free, `g++ -O2 -std=c++17`). Nothing here has been auditioned by ear.
-**SynthCore.h (additive; defaults neutral, existing dsp_tests + quality_audit still pass: 0 failures):**
-second oscillator per unison voice (`wave2/osc2Level/osc2Cents`), per-voice vibrato with onset delay + fade-in (`vibRateHz/vibCents/vibDelaySec/vibFadeSec`),
-channel aftertouch -> extra vibrato cents and cutoff (`setAftertouch`, `atVibCents`, `atCutOct`), mono voice mode with legato (no envelope retrigger),
-portamento (`glideSec`, 99% time), note-stack fall-back to the previously held key. Controller smoothing/LFO now run on an absolute 16-sample grid, so output is identical for any host block size (tested 64 vs 480, 0.0 diff).
-Not done: MPE (per-note pitch bend/slide/pressure), poly aftertouch, glide in poly mode, sustain pedal in mono mode.
-**Fx.h (new):** 2x oversampler (31-tap half-band, latency 15 smp), tube/tape saturator (unity small-signal gain, parallel mix phase-aligned), chorus/ensemble (1-6 voices, wet high-passed 4-pole-ish so bass stays mono),
-tape delay (wow/flutter, in-loop tone LP + saturation + DC block, feedback hard-capped at 0.92), 8-line Hadamard FDN reverb (pre-delay, HF damping, modulation), M/S imager (side high-passed 4th order = mono bass), serial `FxChain` with bit-exact bypass.
-Measured (tests/fx_tests.cpp, 19 checks): oversampling cuts tube alias energy -21.2 -> -39.4 dB at 24 dB drive; reverb RT60 set 1/2.5/5 s -> measured 0.83/2.07/4.15 s (about 17% short, consistent; not yet calibrated);
-tape-delay first echo within 0.1 ms of setting; all effects bounded at extreme parameters (30 s RT60, feedback request 9.0, width 2); 80 Hz stays mono through chorus (L/R corr > .97) and imager (side -25 dB or better); full chain ~2.3% of one core at 48 kHz.
-Not done: shimmer/convolution/spring/cathedral reverbs, granular/spectral FX, harmonic exciter, multiband EQ/compression, transient shaper, phaser/flanger/rotary, effect routing matrix, intelligent effect assignment, intensity levels, A/B. None of these are in the VST3 yet; Plugin.cpp is still the 35-line skeleton and this core has never been compiled against JUCE.
-**Warm Soul Lead (C++ patch in tests/lead_tests.cpp):** saw + triangle (+6 ct), 2 unison, LP 2.6 kHz, A 35 ms / D 650 ms / S 82% / R 850 ms, 4.8 Hz vibrato 9 ct delayed 450 ms, aftertouch, legato + 60 ms glide.
-Verified numerically: vibrato deviation 0.01 ct before the delay vs 17.5 ct after (set 20, 60 ms measurement window), aftertouch 0 -> 17.3 ct, legato level change -0.04 dB, glide pitch path, fall-back note. Demo WAVs (dry / processed, loudness-matched, same phrase) rendered; processed gain -1.15 dB to match RMS.
-Still a single patch, not ten distinct variations in C++; the browser bank still has the older Warm Soul Lead seeds without delayed vibrato/glide/saturation.
-**data/universe/taxonomy.json:** three-axis classification (48 sound-design worlds x 26 instrument identities x 33 characters). Status per world measured against this repo: 5 partial, 43 planned. No preset is tagged with it yet.
-Build/run: `g++ -O2 -std=c++17 tests/fx_tests.cpp -o fx_tests && ./fx_tests` (same for lead_tests, dsp_tests, quality_audit).
-
-## Reference material added (docs only, nothing executed)
-`docs/knowledge/` (17 files), `data/rnb_reference/` (TRUE R&B master reference), `docs/README.md` (index + briefs list), `data/dna/warm_soul_lead.dna.json` (first Sound DNA record, status "rendered", listening "not-auditioned").
-The two new briefs (Hybrid Sound Fusion + Sound DNA; Universal Sound Design Intelligence System) are NOT implemented. Fusion engine, DNA-driven generator, SPACE intensity levels (Touch/Depth/Bloom/Infinite) and formant/vocal engine do not exist yet; only the DNA schema file and the reference docs were added.

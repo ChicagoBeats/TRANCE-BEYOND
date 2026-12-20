@@ -1,0 +1,36 @@
+# Trance (S1gns Of L1fe)
+JUCE VST3 synth project. **Current status: build skeleton only** (16-voice saw synth, generic editor).
+The full Trance sound/FX/preset system is in trance-preview.html (browser prototype) and still has to be ported to C++.
+Source/Presets.h = Fantasy preset recipe (to be reused by the plugin).
+
+## Build the Windows VST3 on GitHub (no local setup)
+1. Create a new GitHub repository.
+2. Upload everything in this folder (keep the .github/workflows folder).
+3. Open the repo's Actions tab, run "Build VST3" (or it runs on push). Wait ~10-15 min.
+4. Open the finished run, download the artifact "Trance-VST3" (a zip containing Trance.vst3).
+5. Copy Trance.vst3 to C:\Program Files\Common Files\VST3\ and rescan plugins in your DAW.
+
+## Windows 7/8
+Pinned to JUCE 6.1.6 with a static runtime. Not tested on Windows 7/8. If the plugin fails to load there, send me the error.
+
+---
+
+## TRANCE interface suite (browser build)
+
+Open `trance-preview.html` in Chrome or Edge. It starts in the interface suite; the original raw engine page is still there (**Engine view** button).
+
+**Interfaces** (top bar, or `Alt+1` to `Alt+5`): 01 Zensphere, 02 Nexus 5, 03 Custom Tone (button **Skin A/B** switches the two looks), 04 Tranquility, 05 Traveler. The nav bar, Oct -/+, Hold, Panic and the proto-dot toggle are not part of the reference art; they were added so every interface can be reached and played.
+
+**Playing**: every interface has a clickable/touch keyboard with glissando. Computer keys `A W S E D F T G Y H U J K O L P`, `Z`/`X` for octave, MIDI keyboards (Chrome/Edge), Pitch wheel (springs back, range set by Bend), Mod wheel (opens the filter), Hold (sustain latch), Mono legato, arpeggiator (Zensphere right panel, Nexus ARPEGGIO tab), 16-step sequencer (Nexus SEQUENCER, Tranquility SEQUENCE). `Esc` or Panic stops everything.
+
+**Orange dots mark prototype controls** that are visible in the reference art but not yet connected to the sound engine (e.g. sidechain, random modulators, ENV 2-4, LFO 2-4, filter routing chips, layers, noise, glide, velocity curve, mod matrix). Everything else is wired to the real Web Audio engine. Toggle the dots with "Proto dots".
+
+**Presets / samples**: Library (Sound banks, My presets with save/export/import JSON, Samples: load file, link folder, drag and drop). Custom Tone can also record the master output into the sample slot and mute the other oscillators (SAMPLE ONLY).
+
+**Rebuild**: sources live in `web/` (core, shell, ifs1, ifs2, suite.css). After editing run `python3 tools/assemble.py` to inject them into `trance-preview.html`.
+
+**Not in this update**: Universal Skin Lab (element picker, skin save/import), animation studio/layers, audio-reactive routing editor. Interface visuals are CSS/canvas recreations, not pixel copies of the reference images. The JUCE plugin in `Source/` is unchanged.
+
+
+## PALACE bank (110,000 presets)
+Bank selector -> "PALACE", or the PALACE button (bottom right) for search/filters/favorites/preview. Rebuild with `python3 tools/assemble.py`; validate with `node tools/palace_validate.js`. See `PALACE_PLAN.md` for scope and gaps.
