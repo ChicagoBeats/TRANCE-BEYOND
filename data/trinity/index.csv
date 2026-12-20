@@ -1,0 +1,501 @@
+id,category,name,behavior,tags
+TRI-PIANO_ELECTRIC_KEYS-001,Piano & Electric Keys: Felt,Amber Felt Bloom,playable,felt;amber;bloom;playable;low-pass;saw;sine
+TRI-PIANO_ELECTRIC_KEYS-002,Piano & Electric Keys: Grand,Midnight Grand Halo,playable,grand;midnight;halo;playable;high-pass;sine;triangle
+TRI-PIANO_ELECTRIC_KEYS-003,Piano & Electric Keys: Electric,Glass Electric Voice,playable,electric;glass;voice;playable;band-pass;square;triangle;spacious;reverberant
+TRI-PIANO_ELECTRIC_KEYS-004,Piano & Electric Keys: Fm,Velvet Fm Drift,playable,FM;velvet;drift;playable;low-pass;saw;triangle;plucked;decaying;vibrato;moving
+TRI-PIANO_ELECTRIC_KEYS-005,Piano & Electric Keys: Prepared,Hollow Prepared Signal,playable,prepared;hollow;signal;playable;band-pass;triangle;sine;vibrato;moving;echoing
+TRI-PIANO_ELECTRIC_KEYS-006,Piano & Electric Keys: Dream,Golden Dream Orbit,playable,dream;golden;orbit;playable;low-pass;saw;vibrato;moving;spacious;reverberant;echoing
+TRI-PIANO_ELECTRIC_KEYS-007,Piano & Electric Keys: Soul,Frozen Soul Trace,playable,soul;frozen;trace;playable;low-pass;sine;saw;deep;dark
+TRI-PIANO_ELECTRIC_KEYS-008,Piano & Electric Keys: Crystal,Liquid Crystal Mirage,playable,crystal;liquid;mirage;playable;band-pass;organ;sine
+TRI-PIANO_ELECTRIC_KEYS-009,Piano & Electric Keys: Muted,Astral Muted Arc,playable,muted;astral;arc;playable;low-pass;saw;square;deep;dark;spacious;reverberant
+TRI-PIANO_ELECTRIC_KEYS-010,Piano & Electric Keys: Hybrid,Deep Hybrid Current,playable,hybrid;deep;current;playable;low-pass;noise;sine;vibrato;moving
+TRI-PIANO_ELECTRIC_KEYS-011,Piano & Electric Keys: Felt,Silver Felt Field,playable,felt;silver;field;playable;band-pass;triangle;noise;deep;low-pass;dark;vibrato;moving;echoing
+TRI-PIANO_ELECTRIC_KEYS-012,Piano & Electric Keys: Grand,Soft Grand Chamber,playable,grand;soft;chamber;playable;low-pass;square;saw;plucked;decaying;vibrato;moving;spacious;reverberant;echoing
+TRI-PIANO_ELECTRIC_KEYS-013,Piano & Electric Keys: Electric,Fractured Electric Horizon,playable,electric;fractured;horizon;playable;high-pass;triangle;saw;slow-attack;sustained
+TRI-PIANO_ELECTRIC_KEYS-014,Piano & Electric Keys: Fm,Luminous Fm Veil,playable,FM;luminous;veil;playable;band-pass;saw;noise
+TRI-PIANO_ELECTRIC_KEYS-015,Piano & Electric Keys: Prepared,Shadow Prepared Vessel,playable,prepared;shadow;vessel;playable;high-pass;noise;square;spacious;reverberant
+TRI-PIANO_ELECTRIC_KEYS-016,Piano & Electric Keys: Dream,Organic Dream Contour,playable,dream;organic;contour;playable;low-pass;organ;triangle;vibrato;moving
+TRI-PIANO_ELECTRIC_KEYS-017,Piano & Electric Keys: Soul,Magnetic Soul Presence,playable,soul;magnetic;presence;playable;low-pass;organ;saw;deep;dark;vibrato;moving;echoing
+TRI-PIANO_ELECTRIC_KEYS-018,Piano & Electric Keys: Crystal,Ethereal Crystal Resonance,playable,crystal;ethereal;resonance;playable;low-pass;square;sine;vibrato;moving;spacious;reverberant;echoing
+TRI-PIANO_ELECTRIC_KEYS-019,Piano & Electric Keys: Muted,Granular Muted Memory,playable,muted;granular;memory;playable;low-pass;sine;organ
+TRI-PIANO_ELECTRIC_KEYS-020,Piano & Electric Keys: Hybrid,Radiant Hybrid Motion,playable,hybrid;radiant;motion;playable;band-pass;square;organ;plucked;decaying
+TRI-PIANO_ELECTRIC_KEYS-021,Piano & Electric Keys: Felt,Obsidian Felt Pulse,playable,felt;obsidian;pulse;playable;low-pass;triangle;organ;plucked;decaying;spacious;reverberant
+TRI-PIANO_ELECTRIC_KEYS-022,Piano & Electric Keys: Grand,Breathlike Grand Cascade,playable,grand;breathlike;cascade;playable;low-pass;sine;organ;deep;dark;slow-attack;sustained;vibrato;moving
+TRI-PIANO_ELECTRIC_KEYS-023,Piano & Electric Keys: Electric,Prismatic Electric Tide,playable,electric;prismatic;tide;playable;band-pass;noise;saw;vibrato;moving;echoing
+TRI-PIANO_ELECTRIC_KEYS-024,Piano & Electric Keys: Fm,Subterranean Fm Reverie,playable,FM;subterranean;reverie;playable;high-pass;sine;square;vibrato;moving;spacious;reverberant;echoing
+TRI-PIANO_ELECTRIC_KEYS-025,Piano & Electric Keys: Prepared,Weightless Prepared Lattice,playable,prepared;weightless;lattice;playable;high-pass;organ;square
+TRI-ORGANS-001,Organs: Tonewheel,Glass Tonewheel Resonance,playable,tonewheel;glass;resonance;playable;band-pass;triangle;sine
+TRI-ORGANS-002,Organs: Cathedral,Velvet Cathedral Memory,playable,cathedral;velvet;memory;playable;low-pass;saw
+TRI-ORGANS-003,Organs: Drawbar,Hollow Drawbar Motion,playable,drawbar;hollow;motion;playable;low-pass;sine;saw;deep;dark;vibrato;moving;spacious;reverberant
+TRI-ORGANS-004,Organs: Hollow,Golden Hollow Pulse,playable,hollow;golden;pulse;playable;band-pass;organ;sine;vibrato;moving;echoing
+TRI-ORGANS-005,Organs: Reed,Frozen Reed Cascade,playable,reed;frozen;cascade;playable;low-pass;saw;square;deep;dark;vibrato;moving;echoing
+TRI-ORGANS-006,Organs: Glass,Liquid Glass Tide,playable,glass;liquid;tide;playable;low-pass;noise;sine;spacious;reverberant
+TRI-ORGANS-007,Organs: Dark,Astral Dark Reverie,playable,dark;astral;reverie;playable;band-pass;triangle;noise;deep;low-pass
+TRI-ORGANS-008,Organs: Vintage,Deep Vintage Lattice,playable,vintage;deep;lattice;playable;low-pass;square;saw
+TRI-ORGANS-009,Organs: Drone,Silver Drone Bloom,playable,drone;silver;bloom;playable;high-pass;triangle;saw;vibrato;moving;spacious;reverberant
+TRI-ORGANS-010,Organs: Ensemble,Soft Ensemble Halo,playable,ensemble;soft;halo;playable;band-pass;saw;noise;vibrato;moving;echoing
+TRI-ORGANS-011,Organs: Tonewheel,Fractured Tonewheel Voice,playable,tonewheel;fractured;voice;playable;high-pass;noise;square;vibrato;moving;echoing
+TRI-ORGANS-012,Organs: Cathedral,Luminous Cathedral Drift,playable,cathedral;luminous;drift;playable;low-pass;organ;triangle;spacious;reverberant
+TRI-ORGANS-013,Organs: Drawbar,Shadow Drawbar Signal,playable,drawbar;shadow;signal;playable;low-pass;organ;saw;deep;dark
+TRI-ORGANS-014,Organs: Hollow,Organic Hollow Orbit,playable,hollow;organic;orbit;playable;low-pass;square;sine
+TRI-ORGANS-015,Organs: Reed,Magnetic Reed Trace,playable,reed;magnetic;trace;playable;low-pass;sine;organ;vibrato;moving;spacious;reverberant
+TRI-ORGANS-016,Organs: Glass,Ethereal Glass Mirage,playable,glass;ethereal;mirage;playable;band-pass;square;organ;vibrato;moving;echoing
+TRI-ORGANS-017,Organs: Dark,Granular Dark Arc,playable,dark;granular;arc;playable;low-pass;triangle;organ;vibrato;moving;echoing
+TRI-ORGANS-018,Organs: Vintage,Radiant Vintage Current,playable,vintage;radiant;current;playable;low-pass;sine;organ;deep;dark;spacious;reverberant
+TRI-ORGANS-019,Organs: Drone,Obsidian Drone Field,playable,drone;obsidian;field;playable;band-pass;noise;saw
+TRI-ORGANS-020,Organs: Ensemble,Breathlike Ensemble Chamber,playable,ensemble;breathlike;chamber;playable;high-pass;sine;square
+TRI-ORGANS-021,Organs: Tonewheel,Prismatic Tonewheel Horizon,playable,tonewheel;prismatic;horizon;playable;high-pass;organ;square;vibrato;moving;spacious;reverberant
+TRI-ORGANS-022,Organs: Cathedral,Subterranean Cathedral Veil,playable,cathedral;subterranean;veil;playable;low-pass;saw;sine;vibrato;moving;echoing
+TRI-ORGANS-023,Organs: Drawbar,Weightless Drawbar Vessel,playable,drawbar;weightless;vessel;playable;high-pass;sine;triangle;vibrato;moving;echoing
+TRI-ORGANS-024,Organs: Hollow,Amber Hollow Contour,playable,hollow;amber;contour;playable;band-pass;square;triangle;spacious;reverberant
+TRI-ORGANS-025,Organs: Reed,Midnight Reed Presence,playable,reed;midnight;presence;playable;low-pass;saw;triangle
+TRI-SYNTH_LEADS-001,Synth Leads: Analog,Hollow Analog Current,playable,analog;hollow;current;playable;low-pass;saw;square;deep;dark
+TRI-SYNTH_LEADS-002,Synth Leads: Velvet,Golden Velvet Field,playable,velvet;golden;field;playable;low-pass;noise;sine;vibrato;moving;spacious;reverberant
+TRI-SYNTH_LEADS-003,Synth Leads: Needle,Frozen Needle Chamber,playable,needle;frozen;chamber;playable;band-pass;triangle;noise;deep;low-pass;dark;vibrato;moving;echoing
+TRI-SYNTH_LEADS-004,Synth Leads: Liquid,Liquid Liquid Horizon,playable,liquid;horizon;playable;low-pass;square;saw;plucked;decaying;vibrato;moving;echoing
+TRI-SYNTH_LEADS-005,Synth Leads: Formant,Astral Formant Veil,playable,formant;astral;veil;playable;high-pass;triangle;saw;slow-attack;sustained;spacious;reverberant
+TRI-SYNTH_LEADS-006,Synth Leads: Solar,Deep Solar Vessel,playable,solar;deep;vessel;playable;band-pass;saw;noise
+TRI-SYNTH_LEADS-007,Synth Leads: Sync-Like,Silver Sync-Like Contour,playable,sync-like;silver;contour;playable;high-pass;noise;square
+TRI-SYNTH_LEADS-008,Synth Leads: Hollow,Soft Hollow Presence,playable,hollow;soft;presence;playable;low-pass;organ;triangle;vibrato;moving;spacious;reverberant
+TRI-SYNTH_LEADS-009,Synth Leads: Acidic,Fractured Acidic Resonance,playable,acidic;fractured;resonance;playable;low-pass;organ;saw;deep;dark;vibrato;moving;echoing
+TRI-SYNTH_LEADS-010,Synth Leads: Digital,Luminous Digital Memory,playable,digital;luminous;memory;playable;low-pass;square;sine;vibrato;moving;echoing
+TRI-SYNTH_LEADS-011,Synth Leads: Analog,Shadow Analog Motion,playable,analog;shadow;motion;playable;low-pass;sine;organ;spacious;reverberant
+TRI-SYNTH_LEADS-012,Synth Leads: Velvet,Organic Velvet Pulse,playable,velvet;organic;pulse;playable;band-pass;square;organ;plucked;decaying
+TRI-SYNTH_LEADS-013,Synth Leads: Needle,Magnetic Needle Cascade,playable,needle;magnetic;cascade;playable;low-pass;triangle;organ;plucked;decaying
+TRI-SYNTH_LEADS-014,Synth Leads: Liquid,Ethereal Liquid Tide,playable,liquid;ethereal;tide;playable;low-pass;sine;organ;deep;dark;slow-attack;sustained;vibrato;moving;spacious;reverberant
+TRI-SYNTH_LEADS-015,Synth Leads: Formant,Granular Formant Reverie,playable,formant;granular;reverie;playable;band-pass;noise;saw;vibrato;moving;echoing
+TRI-SYNTH_LEADS-016,Synth Leads: Solar,Radiant Solar Lattice,playable,solar;radiant;lattice;playable;high-pass;sine;square;vibrato;moving;echoing
+TRI-SYNTH_LEADS-017,Synth Leads: Sync-Like,Obsidian Sync-Like Bloom,playable,sync-like;obsidian;bloom;playable;high-pass;organ;square;spacious;reverberant
+TRI-SYNTH_LEADS-018,Synth Leads: Hollow,Breathlike Hollow Halo,playable,hollow;breathlike;halo;playable;low-pass;saw;sine
+TRI-SYNTH_LEADS-019,Synth Leads: Acidic,Prismatic Acidic Voice,playable,acidic;prismatic;voice;playable;high-pass;sine;triangle
+TRI-SYNTH_LEADS-020,Synth Leads: Digital,Subterranean Digital Drift,playable,digital;subterranean;drift;playable;band-pass;square;triangle;vibrato;moving;spacious;reverberant
+TRI-SYNTH_LEADS-021,Synth Leads: Analog,Weightless Analog Signal,playable,analog;weightless;signal;playable;low-pass;saw;triangle;plucked;decaying;vibrato;moving;echoing
+TRI-SYNTH_LEADS-022,Synth Leads: Velvet,Amber Velvet Orbit,playable,velvet;amber;orbit;playable;band-pass;triangle;sine;vibrato;moving;echoing
+TRI-SYNTH_LEADS-023,Synth Leads: Needle,Midnight Needle Trace,playable,needle;midnight;trace;playable;low-pass;saw;spacious;reverberant
+TRI-SYNTH_LEADS-024,Synth Leads: Liquid,Glass Liquid Mirage,playable,liquid;glass;mirage;playable;low-pass;sine;saw;deep;dark
+TRI-SYNTH_LEADS-025,Synth Leads: Formant,Velvet Formant Arc,playable,formant;velvet;arc;playable;band-pass;organ;sine
+TRI-PLUCKS_BELLS_MALLETS-001,"Plucks, Bells & Mallets: Crystal",Frozen Crystal Halo,playable,crystal;frozen;halo;playable;high-pass;triangle;saw;plucked;decaying;vibrato;moving
+TRI-PLUCKS_BELLS_MALLETS-002,"Plucks, Bells & Mallets: Metal",Liquid Metal Voice,playable,metal;liquid;voice;playable;band-pass;saw;noise;plucked;decaying;vibrato;moving;spacious;reverberant;echoing
+TRI-PLUCKS_BELLS_MALLETS-003,"Plucks, Bells & Mallets: Wood",Astral Wood Drift,playable,wood;astral;drift;playable;high-pass;noise;square;plucked;decaying;vibrato;moving;echoing
+TRI-PLUCKS_BELLS_MALLETS-004,"Plucks, Bells & Mallets: Fm",Deep Fm Signal,playable,FM;deep;signal;playable;low-pass;organ;triangle;plucked;decaying
+TRI-PLUCKS_BELLS_MALLETS-005,"Plucks, Bells & Mallets: Soft",Silver Soft Orbit,playable,soft;silver;orbit;playable;low-pass;organ;saw;deep;dark;plucked;decaying;spacious;reverberant
+TRI-PLUCKS_BELLS_MALLETS-006,"Plucks, Bells & Mallets: Bright",Soft Bright Trace,playable,bright;soft;trace;playable;low-pass;square;sine;plucked;decaying
+TRI-PLUCKS_BELLS_MALLETS-007,"Plucks, Bells & Mallets: Hollow",Fractured Hollow Mirage,playable,hollow;fractured;mirage;playable;low-pass;sine;organ;plucked;decaying;vibrato;moving
+TRI-PLUCKS_BELLS_MALLETS-008,"Plucks, Bells & Mallets: Shimmer",Luminous Shimmer Arc,playable,shimmer;luminous;arc;playable;band-pass;square;organ;plucked;decaying;vibrato;moving;spacious;reverberant;echoing
+TRI-PLUCKS_BELLS_MALLETS-009,"Plucks, Bells & Mallets: Low",Shadow Low Current,playable,low;shadow;current;playable;low-pass;triangle;organ;plucked;decaying;vibrato;moving;echoing
+TRI-PLUCKS_BELLS_MALLETS-010,"Plucks, Bells & Mallets: Hybrid",Organic Hybrid Field,playable,hybrid;organic;field;playable;low-pass;sine;organ;deep;dark;plucked;decaying
+TRI-PLUCKS_BELLS_MALLETS-011,"Plucks, Bells & Mallets: Crystal",Magnetic Crystal Chamber,playable,crystal;magnetic;chamber;playable;band-pass;noise;saw;plucked;decaying;spacious;reverberant
+TRI-PLUCKS_BELLS_MALLETS-012,"Plucks, Bells & Mallets: Metal",Ethereal Metal Horizon,playable,metal;ethereal;horizon;playable;high-pass;sine;square;plucked;decaying
+TRI-PLUCKS_BELLS_MALLETS-013,"Plucks, Bells & Mallets: Wood",Granular Wood Veil,playable,wood;granular;veil;playable;high-pass;organ;square;plucked;decaying;vibrato;moving
+TRI-PLUCKS_BELLS_MALLETS-014,"Plucks, Bells & Mallets: Fm",Radiant Fm Vessel,playable,FM;radiant;vessel;playable;low-pass;saw;sine;plucked;decaying;vibrato;moving;spacious;reverberant;echoing
+TRI-PLUCKS_BELLS_MALLETS-015,"Plucks, Bells & Mallets: Soft",Obsidian Soft Contour,playable,soft;obsidian;contour;playable;high-pass;sine;triangle;plucked;decaying;vibrato;moving;echoing
+TRI-PLUCKS_BELLS_MALLETS-016,"Plucks, Bells & Mallets: Bright",Breathlike Bright Presence,playable,bright;breathlike;presence;playable;band-pass;square;triangle;plucked;decaying
+TRI-PLUCKS_BELLS_MALLETS-017,"Plucks, Bells & Mallets: Hollow",Prismatic Hollow Resonance,playable,hollow;prismatic;resonance;playable;low-pass;saw;triangle;plucked;decaying;spacious;reverberant
+TRI-PLUCKS_BELLS_MALLETS-018,"Plucks, Bells & Mallets: Shimmer",Subterranean Shimmer Memory,playable,shimmer;subterranean;memory;playable;band-pass;triangle;sine;plucked;decaying
+TRI-PLUCKS_BELLS_MALLETS-019,"Plucks, Bells & Mallets: Low",Weightless Low Motion,playable,low;weightless;motion;playable;low-pass;saw;plucked;decaying;vibrato;moving
+TRI-PLUCKS_BELLS_MALLETS-020,"Plucks, Bells & Mallets: Hybrid",Amber Hybrid Pulse,playable,hybrid;amber;pulse;playable;low-pass;sine;saw;deep;dark;plucked;decaying;vibrato;moving;spacious;reverberant;echoing
+TRI-PLUCKS_BELLS_MALLETS-021,"Plucks, Bells & Mallets: Crystal",Midnight Crystal Cascade,playable,crystal;midnight;cascade;playable;band-pass;organ;sine;plucked;decaying;vibrato;moving;echoing
+TRI-PLUCKS_BELLS_MALLETS-022,"Plucks, Bells & Mallets: Metal",Glass Metal Tide,playable,metal;glass;tide;playable;low-pass;saw;square;deep;dark;plucked;decaying
+TRI-PLUCKS_BELLS_MALLETS-023,"Plucks, Bells & Mallets: Wood",Velvet Wood Reverie,playable,wood;velvet;reverie;playable;low-pass;noise;sine;plucked;decaying;spacious;reverberant
+TRI-PLUCKS_BELLS_MALLETS-024,"Plucks, Bells & Mallets: Fm",Hollow Fm Lattice,playable,FM;hollow;lattice;playable;band-pass;triangle;noise;deep;low-pass;dark;plucked;decaying
+TRI-PLUCKS_BELLS_MALLETS-025,"Plucks, Bells & Mallets: Soft",Golden Soft Bloom,playable,soft;golden;bloom;playable;low-pass;square;saw;plucked;decaying;vibrato;moving
+TRI-STRINGS-001,Strings: Legato,Astral Legato Memory,playable,legato;astral;memory;playable;low-pass;organ;saw;deep;dark;vibrato;moving;spacious;reverberant;echoing
+TRI-STRINGS-002,Strings: Cello,Deep Cello Motion,playable,cello;deep;motion;playable;low-pass;square;sine;vibrato;moving;echoing
+TRI-STRINGS-003,Strings: Ensemble,Silver Ensemble Pulse,playable,ensemble;silver;pulse;playable;low-pass;sine;organ
+TRI-STRINGS-004,Strings: Harmonic,Soft Harmonic Cascade,playable,harmonic;soft;cascade;playable;band-pass;square;organ;slow-attack;sustained;spacious;reverberant
+TRI-STRINGS-005,Strings: Trembling,Fractured Trembling Tide,playable,trembling;fractured;tide;playable;low-pass;triangle;organ;slow-attack;sustained
+TRI-STRINGS-006,Strings: Dark,Luminous Dark Reverie,playable,dark;luminous;reverie;playable;low-pass;sine;organ;deep;vibrato;moving
+TRI-STRINGS-007,Strings: Golden,Shadow Golden Lattice,playable,golden;shadow;lattice;playable;band-pass;noise;saw;vibrato;moving;spacious;reverberant;echoing
+TRI-STRINGS-008,Strings: Pizzicato-Like,Organic Pizzicato-Like Bloom,playable,pizzicato-like;organic;bloom;playable;high-pass;sine;square;vibrato;moving;echoing
+TRI-STRINGS-009,Strings: Ambient,Magnetic Ambient Halo,playable,ambient;magnetic;halo;playable;high-pass;organ;square;slow-attack;sustained
+TRI-STRINGS-010,Strings: Hybrid,Ethereal Hybrid Voice,playable,hybrid;ethereal;voice;playable;low-pass;saw;sine;slow-attack;sustained;spacious;reverberant
+TRI-STRINGS-011,Strings: Legato,Granular Legato Drift,playable,legato;granular;drift;playable;high-pass;sine;triangle
+TRI-STRINGS-012,Strings: Cello,Radiant Cello Signal,playable,cello;radiant;signal;playable;band-pass;square;triangle;vibrato;moving
+TRI-STRINGS-013,Strings: Ensemble,Obsidian Ensemble Orbit,playable,ensemble;obsidian;orbit;playable;low-pass;saw;triangle;vibrato;moving;spacious;reverberant;echoing
+TRI-STRINGS-014,Strings: Harmonic,Breathlike Harmonic Trace,playable,harmonic;breathlike;trace;playable;band-pass;triangle;sine;slow-attack;sustained;vibrato;moving;echoing
+TRI-STRINGS-015,Strings: Trembling,Prismatic Trembling Mirage,playable,trembling;prismatic;mirage;playable;low-pass;saw;slow-attack;sustained
+TRI-STRINGS-016,Strings: Dark,Subterranean Dark Arc,playable,dark;subterranean;arc;playable;low-pass;sine;saw;deep;spacious;reverberant
+TRI-STRINGS-017,Strings: Golden,Weightless Golden Current,playable,golden;weightless;current;playable;band-pass;organ;sine
+TRI-STRINGS-018,Strings: Pizzicato-Like,Amber Pizzicato-Like Field,playable,pizzicato-like;amber;field;playable;low-pass;saw;square;deep;dark;vibrato;moving
+TRI-STRINGS-019,Strings: Ambient,Midnight Ambient Chamber,playable,ambient;midnight;chamber;playable;low-pass;noise;sine;slow-attack;sustained;vibrato;moving;spacious;reverberant;echoing
+TRI-STRINGS-020,Strings: Hybrid,Glass Hybrid Horizon,playable,hybrid;glass;horizon;playable;band-pass;triangle;noise;deep;low-pass;dark;slow-attack;sustained;vibrato;moving;echoing
+TRI-STRINGS-021,Strings: Legato,Velvet Legato Veil,playable,legato;velvet;veil;playable;low-pass;square;saw
+TRI-STRINGS-022,Strings: Cello,Hollow Cello Vessel,playable,cello;hollow;vessel;playable;high-pass;triangle;saw;spacious;reverberant
+TRI-STRINGS-023,Strings: Ensemble,Golden Ensemble Contour,playable,ensemble;golden;contour;playable;band-pass;saw;noise
+TRI-STRINGS-024,Strings: Harmonic,Frozen Harmonic Presence,playable,harmonic;frozen;presence;playable;high-pass;noise;square;slow-attack;sustained;vibrato;moving
+TRI-STRINGS-025,Strings: Trembling,Liquid Trembling Resonance,playable,trembling;liquid;resonance;playable;low-pass;organ;triangle;slow-attack;sustained;vibrato;moving;spacious;reverberant;echoing
+TRI-BRASS_WINDS-001,Brass & Winds: Horn,Silver Horn Field,playable,horn;silver;field;playable;low-pass;triangle;organ;vibrato;moving;spacious;reverberant;echoing
+TRI-BRASS_WINDS-002,Brass & Winds: Muted,Soft Muted Chamber,playable,muted;soft;chamber;playable;low-pass;sine;organ;deep;dark
+TRI-BRASS_WINDS-003,Brass & Winds: Brass,Fractured Brass Horizon,playable,brass;fractured;horizon;playable;band-pass;noise;saw
+TRI-BRASS_WINDS-004,Brass & Winds: Flute,Luminous Flute Veil,playable,flute;luminous;veil;playable;high-pass;sine;square;slow-attack;sustained;spacious;reverberant
+TRI-BRASS_WINDS-005,Brass & Winds: Reed,Shadow Reed Vessel,playable,reed;shadow;vessel;playable;high-pass;organ;square;slow-attack;sustained;vibrato;moving
+TRI-BRASS_WINDS-006,Brass & Winds: Bassoon,Organic Bassoon Contour,playable,bassoon;organic;contour;playable;low-pass;saw;sine;vibrato;moving;echoing
+TRI-BRASS_WINDS-007,Brass & Winds: Breath,Magnetic Breath Presence,playable,breath;magnetic;presence;playable;high-pass;sine;triangle;vibrato;moving;spacious;reverberant;echoing
+TRI-BRASS_WINDS-008,Brass & Winds: Ensemble,Ethereal Ensemble Resonance,playable,ensemble;ethereal;resonance;playable;band-pass;square;triangle
+TRI-BRASS_WINDS-009,Brass & Winds: Bright,Granular Bright Memory,playable,bright;granular;memory;playable;low-pass;saw;triangle;slow-attack;sustained
+TRI-BRASS_WINDS-010,Brass & Winds: Dark,Radiant Dark Motion,playable,dark;radiant;motion;playable;band-pass;triangle;sine;slow-attack;sustained;spacious;reverberant
+TRI-BRASS_WINDS-011,Brass & Winds: Horn,Obsidian Horn Pulse,playable,horn;obsidian;pulse;playable;low-pass;saw;vibrato;moving
+TRI-BRASS_WINDS-012,Brass & Winds: Muted,Breathlike Muted Cascade,playable,muted;breathlike;cascade;playable;low-pass;sine;saw;deep;dark;vibrato;moving;echoing
+TRI-BRASS_WINDS-013,Brass & Winds: Brass,Prismatic Brass Tide,playable,brass;prismatic;tide;playable;band-pass;organ;sine;vibrato;moving;spacious;reverberant;echoing
+TRI-BRASS_WINDS-014,Brass & Winds: Flute,Subterranean Flute Reverie,playable,flute;subterranean;reverie;playable;low-pass;saw;square;deep;dark;slow-attack;sustained
+TRI-BRASS_WINDS-015,Brass & Winds: Reed,Weightless Reed Lattice,playable,reed;weightless;lattice;playable;low-pass;noise;sine;slow-attack;sustained
+TRI-BRASS_WINDS-016,Brass & Winds: Bassoon,Amber Bassoon Bloom,playable,bassoon;amber;bloom;playable;band-pass;triangle;noise;deep;low-pass;dark;spacious;reverberant
+TRI-BRASS_WINDS-017,Brass & Winds: Breath,Midnight Breath Halo,playable,breath;midnight;halo;playable;low-pass;square;saw;vibrato;moving
+TRI-BRASS_WINDS-018,Brass & Winds: Ensemble,Glass Ensemble Voice,playable,ensemble;glass;voice;playable;high-pass;triangle;saw;vibrato;moving;echoing
+TRI-BRASS_WINDS-019,Brass & Winds: Bright,Velvet Bright Drift,playable,bright;velvet;drift;playable;band-pass;saw;noise;slow-attack;sustained;vibrato;moving;spacious;reverberant;echoing
+TRI-BRASS_WINDS-020,Brass & Winds: Dark,Hollow Dark Signal,playable,dark;hollow;signal;playable;high-pass;noise;square;slow-attack;sustained
+TRI-BRASS_WINDS-021,Brass & Winds: Horn,Golden Horn Orbit,playable,horn;golden;orbit;playable;low-pass;organ;triangle
+TRI-BRASS_WINDS-022,Brass & Winds: Muted,Frozen Muted Trace,playable,muted;frozen;trace;playable;low-pass;organ;saw;deep;dark;spacious;reverberant
+TRI-BRASS_WINDS-023,Brass & Winds: Brass,Liquid Brass Mirage,playable,brass;liquid;mirage;playable;low-pass;square;sine;vibrato;moving
+TRI-BRASS_WINDS-024,Brass & Winds: Flute,Astral Flute Arc,playable,flute;astral;arc;playable;low-pass;sine;organ;slow-attack;sustained;vibrato;moving;echoing
+TRI-BRASS_WINDS-025,Brass & Winds: Reed,Deep Reed Current,playable,reed;deep;current;playable;band-pass;square;organ;slow-attack;sustained;vibrato;moving;spacious;reverberant;echoing
+TRI-GUITARS_PLUCKED_STRINGS-001,Guitars & Plucked Strings: Nylon,Fractured Nylon Voice,playable,nylon;fractured;voice;playable;high-pass;organ;square;plucked;decaying
+TRI-GUITARS_PLUCKED_STRINGS-002,Guitars & Plucked Strings: Acoustic,Luminous Acoustic Drift,playable,acoustic;luminous;drift;playable;low-pass;saw;sine;plucked;decaying
+TRI-GUITARS_PLUCKED_STRINGS-003,Guitars & Plucked Strings: Electric,Shadow Electric Signal,playable,electric;shadow;signal;playable;high-pass;sine;triangle;plucked;decaying;spacious;reverberant
+TRI-GUITARS_PLUCKED_STRINGS-004,Guitars & Plucked Strings: Muted,Organic Muted Orbit,playable,muted;organic;orbit;playable;band-pass;square;triangle;plucked;decaying;vibrato;moving
+TRI-GUITARS_PLUCKED_STRINGS-005,Guitars & Plucked Strings: Slide,Magnetic Slide Trace,playable,slide;magnetic;trace;playable;low-pass;saw;triangle;plucked;decaying;vibrato;moving;echoing
+TRI-GUITARS_PLUCKED_STRINGS-006,Guitars & Plucked Strings: Chorused,Ethereal Chorused Mirage,playable,chorused;ethereal;mirage;playable;band-pass;triangle;sine;plucked;decaying;vibrato;moving;spacious;reverberant;echoing
+TRI-GUITARS_PLUCKED_STRINGS-007,Guitars & Plucked Strings: Ambient,Granular Ambient Arc,playable,ambient;granular;arc;playable;low-pass;saw;plucked;decaying
+TRI-GUITARS_PLUCKED_STRINGS-008,Guitars & Plucked Strings: Metallic,Radiant Metallic Current,playable,metallic;radiant;current;playable;low-pass;sine;saw;deep;dark;plucked;decaying
+TRI-GUITARS_PLUCKED_STRINGS-009,Guitars & Plucked Strings: Warm,Obsidian Warm Field,playable,warm;obsidian;field;playable;band-pass;organ;sine;plucked;decaying;spacious;reverberant
+TRI-GUITARS_PLUCKED_STRINGS-010,Guitars & Plucked Strings: Prepared,Breathlike Prepared Chamber,playable,prepared;breathlike;chamber;playable;low-pass;saw;square;deep;dark;plucked;decaying;vibrato;moving
+TRI-GUITARS_PLUCKED_STRINGS-011,Guitars & Plucked Strings: Nylon,Prismatic Nylon Horizon,playable,nylon;prismatic;horizon;playable;low-pass;noise;sine;plucked;decaying;vibrato;moving;echoing
+TRI-GUITARS_PLUCKED_STRINGS-012,Guitars & Plucked Strings: Acoustic,Subterranean Acoustic Veil,playable,acoustic;subterranean;veil;playable;band-pass;triangle;noise;deep;low-pass;dark;plucked;decaying;vibrato;moving;spacious;reverberant;echoing
+TRI-GUITARS_PLUCKED_STRINGS-013,Guitars & Plucked Strings: Electric,Weightless Electric Vessel,playable,electric;weightless;vessel;playable;low-pass;square;saw;plucked;decaying
+TRI-GUITARS_PLUCKED_STRINGS-014,Guitars & Plucked Strings: Muted,Amber Muted Contour,playable,muted;amber;contour;playable;high-pass;triangle;saw;plucked;decaying
+TRI-GUITARS_PLUCKED_STRINGS-015,Guitars & Plucked Strings: Slide,Midnight Slide Presence,playable,slide;midnight;presence;playable;band-pass;saw;noise;plucked;decaying;spacious;reverberant
+TRI-GUITARS_PLUCKED_STRINGS-016,Guitars & Plucked Strings: Chorused,Glass Chorused Resonance,playable,chorused;glass;resonance;playable;high-pass;noise;square;plucked;decaying;vibrato;moving
+TRI-GUITARS_PLUCKED_STRINGS-017,Guitars & Plucked Strings: Ambient,Velvet Ambient Memory,playable,ambient;velvet;memory;playable;low-pass;organ;triangle;plucked;decaying;vibrato;moving;echoing
+TRI-GUITARS_PLUCKED_STRINGS-018,Guitars & Plucked Strings: Metallic,Hollow Metallic Motion,playable,metallic;hollow;motion;playable;low-pass;organ;saw;deep;dark;plucked;decaying;vibrato;moving;spacious;reverberant;echoing
+TRI-GUITARS_PLUCKED_STRINGS-019,Guitars & Plucked Strings: Warm,Golden Warm Pulse,playable,warm;golden;pulse;playable;low-pass;square;sine;plucked;decaying
+TRI-GUITARS_PLUCKED_STRINGS-020,Guitars & Plucked Strings: Prepared,Frozen Prepared Cascade,playable,prepared;frozen;cascade;playable;low-pass;sine;organ;plucked;decaying
+TRI-GUITARS_PLUCKED_STRINGS-021,Guitars & Plucked Strings: Nylon,Liquid Nylon Tide,playable,nylon;liquid;tide;playable;band-pass;square;organ;plucked;decaying;spacious;reverberant
+TRI-GUITARS_PLUCKED_STRINGS-022,Guitars & Plucked Strings: Acoustic,Astral Acoustic Reverie,playable,acoustic;astral;reverie;playable;low-pass;triangle;organ;plucked;decaying;vibrato;moving
+TRI-GUITARS_PLUCKED_STRINGS-023,Guitars & Plucked Strings: Electric,Deep Electric Lattice,playable,electric;deep;lattice;playable;low-pass;sine;organ;dark;plucked;decaying;vibrato;moving;echoing
+TRI-GUITARS_PLUCKED_STRINGS-024,Guitars & Plucked Strings: Muted,Silver Muted Bloom,playable,muted;silver;bloom;playable;band-pass;noise;saw;plucked;decaying;vibrato;moving;spacious;reverberant;echoing
+TRI-GUITARS_PLUCKED_STRINGS-025,Guitars & Plucked Strings: Slide,Soft Slide Halo,playable,slide;soft;halo;playable;high-pass;sine;square;plucked;decaying
+TRI-VOCALS_CHOIRS-001,Vocals & Choirs: Choir,Shadow Choir Motion,playable,choir;shadow;motion;playable;low-pass;saw;triangle
+TRI-VOCALS_CHOIRS-002,Vocals & Choirs: Vowel,Organic Vowel Pulse,playable,vowel;organic;pulse;playable;band-pass;triangle;sine
+TRI-VOCALS_CHOIRS-003,Vocals & Choirs: Whisper,Magnetic Whisper Cascade,playable,whisper;magnetic;cascade;playable;low-pass;saw;vibrato;moving;spacious;reverberant
+TRI-VOCALS_CHOIRS-004,Vocals & Choirs: Breath,Ethereal Breath Tide,playable,breath;ethereal;tide;playable;low-pass;sine;saw;deep;dark;slow-attack;sustained;vibrato;moving;echoing
+TRI-VOCALS_CHOIRS-005,Vocals & Choirs: Angelic,Granular Angelic Reverie,playable,angelic;granular;reverie;playable;band-pass;organ;sine;slow-attack;sustained;vibrato;moving;echoing
+TRI-VOCALS_CHOIRS-006,Vocals & Choirs: Dark,Radiant Dark Lattice,playable,dark;radiant;lattice;playable;low-pass;saw;square;deep;spacious;reverberant
+TRI-VOCALS_CHOIRS-007,Vocals & Choirs: Formant,Obsidian Formant Bloom,playable,formant;obsidian;bloom;playable;low-pass;noise;sine
+TRI-VOCALS_CHOIRS-008,Vocals & Choirs: Vocoder-Like,Breathlike Vocoder-Like Halo,playable,vocoder-like;breathlike;halo;playable;band-pass;triangle;noise;deep;low-pass;dark
+TRI-VOCALS_CHOIRS-009,Vocals & Choirs: Ensemble,Prismatic Ensemble Voice,playable,ensemble;prismatic;voice;playable;low-pass;square;saw;slow-attack;sustained;vibrato;moving;spacious;reverberant
+TRI-VOCALS_CHOIRS-010,Vocals & Choirs: Alien,Subterranean Alien Drift,playable,alien;subterranean;drift;playable;high-pass;triangle;saw;slow-attack;sustained;vibrato;moving;echoing
+TRI-VOCALS_CHOIRS-011,Vocals & Choirs: Choir,Weightless Choir Signal,playable,choir;weightless;signal;playable;band-pass;saw;noise;vibrato;moving;echoing
+TRI-VOCALS_CHOIRS-012,Vocals & Choirs: Vowel,Amber Vowel Orbit,playable,vowel;amber;orbit;playable;high-pass;noise;square;spacious;reverberant
+TRI-VOCALS_CHOIRS-013,Vocals & Choirs: Whisper,Midnight Whisper Trace,playable,whisper;midnight;trace;playable;low-pass;organ;triangle
+TRI-VOCALS_CHOIRS-014,Vocals & Choirs: Breath,Glass Breath Mirage,playable,breath;glass;mirage;playable;low-pass;organ;saw;deep;dark;slow-attack;sustained
+TRI-VOCALS_CHOIRS-015,Vocals & Choirs: Angelic,Velvet Angelic Arc,playable,angelic;velvet;arc;playable;low-pass;square;sine;slow-attack;sustained;vibrato;moving;spacious;reverberant
+TRI-VOCALS_CHOIRS-016,Vocals & Choirs: Dark,Hollow Dark Current,playable,dark;hollow;current;playable;low-pass;sine;organ;vibrato;moving;echoing
+TRI-VOCALS_CHOIRS-017,Vocals & Choirs: Formant,Golden Formant Field,playable,formant;golden;field;playable;band-pass;square;organ;vibrato;moving;echoing
+TRI-VOCALS_CHOIRS-018,Vocals & Choirs: Vocoder-Like,Frozen Vocoder-Like Chamber,playable,vocoder-like;frozen;chamber;playable;low-pass;triangle;organ;spacious;reverberant
+TRI-VOCALS_CHOIRS-019,Vocals & Choirs: Ensemble,Liquid Ensemble Horizon,playable,ensemble;liquid;horizon;playable;low-pass;sine;organ;deep;dark;slow-attack;sustained
+TRI-VOCALS_CHOIRS-020,Vocals & Choirs: Alien,Astral Alien Veil,playable,alien;astral;veil;playable;band-pass;noise;saw;slow-attack;sustained
+TRI-VOCALS_CHOIRS-021,Vocals & Choirs: Choir,Deep Choir Vessel,playable,choir;deep;vessel;playable;high-pass;sine;square;vibrato;moving;spacious;reverberant
+TRI-VOCALS_CHOIRS-022,Vocals & Choirs: Vowel,Silver Vowel Contour,playable,vowel;silver;contour;playable;high-pass;organ;square;vibrato;moving;echoing
+TRI-VOCALS_CHOIRS-023,Vocals & Choirs: Whisper,Soft Whisper Presence,playable,whisper;soft;presence;playable;low-pass;saw;sine;vibrato;moving;echoing
+TRI-VOCALS_CHOIRS-024,Vocals & Choirs: Breath,Fractured Breath Resonance,playable,breath;fractured;resonance;playable;high-pass;sine;triangle;slow-attack;sustained;spacious;reverberant
+TRI-VOCALS_CHOIRS-025,Vocals & Choirs: Angelic,Luminous Angelic Memory,playable,angelic;luminous;memory;playable;band-pass;square;triangle;slow-attack;sustained
+TRI-BASSES-001,Basses: Sub,Magnetic Sub Chamber,playable,sub;magnetic;chamber;playable;low-pass;organ;sine;deep;dark;plucked;decaying
+TRI-BASSES-002,Basses: Analog,Ethereal Analog Horizon,playable,analog;ethereal;horizon;playable;low-pass;saw;square;deep;dark;vibrato;moving;spacious;reverberant
+TRI-BASSES-003,Basses: Reese,Granular Reese Veil,playable,reese;granular;veil;playable;low-pass;noise;sine;deep;dark;vibrato;moving;echoing
+TRI-BASSES-004,Basses: Electric,Radiant Electric Vessel,playable,electric;radiant;vessel;playable;low-pass;triangle;noise;deep;dark;vibrato;moving;echoing
+TRI-BASSES-005,Basses: Upright,Obsidian Upright Contour,playable,upright;obsidian;contour;playable;low-pass;square;saw;deep;dark;plucked;decaying;spacious;reverberant
+TRI-BASSES-006,Basses: Cinematic,Breathlike Cinematic Presence,playable,cinematic;breathlike;presence;playable;low-pass;triangle;saw
+TRI-BASSES-007,Basses: Drone,Prismatic Drone Resonance,playable,drone;prismatic;resonance;playable;low-pass;saw;noise
+TRI-BASSES-008,Basses: Growl,Subterranean Growl Memory,playable,growl;subterranean;memory;playable;low-pass;noise;square;deep;dark;vibrato;moving;spacious;reverberant
+TRI-BASSES-009,Basses: Pluck,Weightless Pluck Motion,playable,pluck;weightless;motion;playable;low-pass;organ;triangle;deep;dark;plucked;decaying;vibrato;moving;echoing
+TRI-BASSES-010,Basses: Warm,Amber Warm Pulse,playable,warm;amber;pulse;playable;low-pass;organ;saw;deep;dark;vibrato;moving;echoing
+TRI-BASSES-011,Basses: Sub,Midnight Sub Cascade,playable,sub;midnight;cascade;playable;low-pass;square;sine;deep;dark;spacious;reverberant
+TRI-BASSES-012,Basses: Analog,Glass Analog Tide,playable,analog;glass;tide;playable;low-pass;sine;organ;deep;dark
+TRI-BASSES-013,Basses: Reese,Velvet Reese Reverie,playable,reese;velvet;reverie;playable;low-pass;square;organ;plucked;decaying
+TRI-BASSES-014,Basses: Electric,Hollow Electric Lattice,playable,electric;hollow;lattice;playable;low-pass;triangle;organ;vibrato;moving;spacious;reverberant
+TRI-BASSES-015,Basses: Upright,Golden Upright Bloom,playable,upright;golden;bloom;playable;low-pass;sine;organ;deep;dark;vibrato;moving;echoing
+TRI-BASSES-016,Basses: Cinematic,Frozen Cinematic Halo,playable,cinematic;frozen;halo;playable;low-pass;noise;saw;deep;dark;vibrato;moving;echoing
+TRI-BASSES-017,Basses: Drone,Liquid Drone Voice,playable,drone;liquid;voice;playable;low-pass;sine;square;deep;dark;plucked;decaying;spacious;reverberant
+TRI-BASSES-018,Basses: Growl,Astral Growl Drift,playable,growl;astral;drift;playable;low-pass;organ;square;deep;dark
+TRI-BASSES-019,Basses: Pluck,Deep Pluck Signal,playable,pluck;deep;signal;playable;low-pass;saw;sine;dark
+TRI-BASSES-020,Basses: Warm,Silver Warm Orbit,playable,warm;silver;orbit;playable;low-pass;sine;triangle;vibrato;moving;spacious;reverberant
+TRI-BASSES-021,Basses: Sub,Soft Sub Trace,playable,sub;soft;trace;playable;low-pass;square;triangle;plucked;decaying;vibrato;moving;echoing
+TRI-BASSES-022,Basses: Analog,Fractured Analog Mirage,playable,analog;fractured;mirage;playable;low-pass;saw;triangle;deep;dark;vibrato;moving;echoing
+TRI-BASSES-023,Basses: Reese,Luminous Reese Arc,playable,reese;luminous;arc;playable;low-pass;triangle;sine;deep;dark;spacious;reverberant
+TRI-BASSES-024,Basses: Electric,Shadow Electric Current,playable,electric;shadow;current;playable;low-pass;saw;deep;dark
+TRI-BASSES-025,Basses: Upright,Organic Upright Field,playable,upright;organic;field;playable;low-pass;sine;saw;deep;dark;plucked;decaying
+TRI-PADS_ATMOSPHERES-001,Pads & Atmospheres: Dream,Granular Dream Drift,pad,dream;granular;drift;playable;low-pass;square;saw;slow-attack;sustained;vibrato;moving
+TRI-PADS_ATMOSPHERES-002,Pads & Atmospheres: Dark,Radiant Dark Signal,pad,dark;radiant;signal;playable;band-pass;triangle;saw;slow-attack;sustained;vibrato;moving;spacious;reverberant;echoing
+TRI-PADS_ATMOSPHERES-003,Pads & Atmospheres: Warm,Obsidian Warm Orbit,pad,warm;obsidian;orbit;playable;band-pass;saw;noise;slow-attack;sustained;vibrato;moving;echoing
+TRI-PADS_ATMOSPHERES-004,Pads & Atmospheres: Celestial,Breathlike Celestial Trace,pad,celestial;breathlike;trace;playable;band-pass;noise;square;slow-attack;sustained
+TRI-PADS_ATMOSPHERES-005,Pads & Atmospheres: Nature,Prismatic Nature Mirage,pad,nature;prismatic;mirage;playable;low-pass;organ;triangle;slow-attack;sustained;spacious;reverberant
+TRI-PADS_ATMOSPHERES-006,Pads & Atmospheres: Underwater,Subterranean Underwater Arc,pad,underwater;subterranean;arc;playable;low-pass;organ;saw;deep;dark;slow-attack;sustained
+TRI-PADS_ATMOSPHERES-007,Pads & Atmospheres: Frozen,Weightless Frozen Current,pad,frozen;weightless;current;playable;low-pass;square;sine;slow-attack;sustained;vibrato;moving
+TRI-PADS_ATMOSPHERES-008,Pads & Atmospheres: Lush,Amber Lush Field,pad,lush;amber;field;playable;low-pass;sine;organ;slow-attack;sustained;vibrato;moving;spacious;reverberant;echoing
+TRI-PADS_ATMOSPHERES-009,Pads & Atmospheres: Weightless,Midnight Weightless Chamber,pad,weightless;midnight;chamber;playable;band-pass;square;organ;slow-attack;sustained;vibrato;moving;echoing
+TRI-PADS_ATMOSPHERES-010,Pads & Atmospheres: Memory,Glass Memory Horizon,pad,memory;glass;horizon;playable;low-pass;triangle;organ;slow-attack;sustained
+TRI-PADS_ATMOSPHERES-011,Pads & Atmospheres: Dream,Velvet Dream Veil,pad,dream;velvet;veil;playable;low-pass;sine;organ;deep;dark;slow-attack;sustained;spacious;reverberant
+TRI-PADS_ATMOSPHERES-012,Pads & Atmospheres: Dark,Hollow Dark Vessel,pad,dark;hollow;vessel;playable;band-pass;noise;saw;slow-attack;sustained
+TRI-PADS_ATMOSPHERES-013,Pads & Atmospheres: Warm,Golden Warm Contour,pad,warm;golden;contour;playable;low-pass;sine;square;slow-attack;sustained;vibrato;moving
+TRI-PADS_ATMOSPHERES-014,Pads & Atmospheres: Celestial,Frozen Celestial Presence,pad,celestial;frozen;presence;playable;band-pass;organ;square;slow-attack;sustained;vibrato;moving;spacious;reverberant;echoing
+TRI-PADS_ATMOSPHERES-015,Pads & Atmospheres: Nature,Liquid Nature Resonance,pad,nature;liquid;resonance;playable;low-pass;saw;sine;slow-attack;sustained;vibrato;moving;echoing
+TRI-PADS_ATMOSPHERES-016,Pads & Atmospheres: Underwater,Astral Underwater Memory,pad,underwater;astral;memory;playable;band-pass;sine;triangle;slow-attack;sustained
+TRI-PADS_ATMOSPHERES-017,Pads & Atmospheres: Frozen,Deep Frozen Motion,pad,frozen;deep;motion;playable;band-pass;square;triangle;slow-attack;sustained;spacious;reverberant
+TRI-PADS_ATMOSPHERES-018,Pads & Atmospheres: Lush,Silver Lush Pulse,pad,lush;silver;pulse;playable;low-pass;saw;triangle;slow-attack;sustained
+TRI-PADS_ATMOSPHERES-019,Pads & Atmospheres: Weightless,Soft Weightless Cascade,pad,weightless;soft;cascade;playable;band-pass;triangle;sine;slow-attack;sustained;vibrato;moving
+TRI-PADS_ATMOSPHERES-020,Pads & Atmospheres: Memory,Fractured Memory Tide,pad,memory;fractured;tide;playable;low-pass;saw;slow-attack;sustained;vibrato;moving;spacious;reverberant;echoing
+TRI-PADS_ATMOSPHERES-021,Pads & Atmospheres: Dream,Luminous Dream Reverie,pad,dream;luminous;reverie;playable;low-pass;sine;saw;deep;dark;slow-attack;sustained;vibrato;moving;echoing
+TRI-PADS_ATMOSPHERES-022,Pads & Atmospheres: Dark,Shadow Dark Lattice,pad,dark;shadow;lattice;playable;band-pass;organ;sine;slow-attack;sustained
+TRI-PADS_ATMOSPHERES-023,Pads & Atmospheres: Warm,Organic Warm Bloom,pad,warm;organic;bloom;playable;low-pass;saw;square;deep;dark;slow-attack;sustained;spacious;reverberant
+TRI-PADS_ATMOSPHERES-024,Pads & Atmospheres: Celestial,Magnetic Celestial Halo,pad,celestial;magnetic;halo;playable;low-pass;noise;sine;slow-attack;sustained
+TRI-PADS_ATMOSPHERES-025,Pads & Atmospheres: Nature,Ethereal Nature Voice,pad,nature;ethereal;voice;playable;band-pass;triangle;noise;deep;low-pass;dark;slow-attack;sustained;vibrato;moving
+TRI-SPACE_SCIFI-001,Space & Sci-Fi: Monolith,Obsidian Monolith Pulse,drone,monolith;obsidian;pulse;playable;low-pass;organ;triangle;plucked;decaying;vibrato;moving;spacious;reverberant;echoing
+TRI-SPACE_SCIFI-002,Space & Sci-Fi: Nebula,Breathlike Nebula Cascade,playable,nebula;breathlike;cascade;playable;low-pass;organ;saw;deep;dark;vibrato;moving;echoing
+TRI-SPACE_SCIFI-003,Space & Sci-Fi: Gravity,Prismatic Gravity Tide,playable,gravity;prismatic;tide;playable;low-pass;square;sine
+TRI-SPACE_SCIFI-004,Space & Sci-Fi: Warp,Subterranean Warp Reverie,drone,warp;subterranean;reverie;playable;low-pass;sine;organ;spacious;reverberant
+TRI-SPACE_SCIFI-005,Space & Sci-Fi: Signal,Weightless Signal Lattice,playable,signal;weightless;lattice;playable;band-pass;square;organ;plucked;decaying
+TRI-SPACE_SCIFI-006,Space & Sci-Fi: Alien,Amber Alien Bloom,playable,alien;amber;bloom;playable;low-pass;triangle;organ;vibrato;moving
+TRI-SPACE_SCIFI-007,Space & Sci-Fi: Portal,Midnight Portal Halo,drone,portal;midnight;halo;playable;low-pass;sine;organ;deep;dark;vibrato;moving;spacious;reverberant;echoing
+TRI-SPACE_SCIFI-008,Space & Sci-Fi: Starfield,Glass Starfield Voice,playable,starfield;glass;voice;playable;band-pass;noise;saw;vibrato;moving;echoing
+TRI-SPACE_SCIFI-009,Space & Sci-Fi: Quantum,Velvet Quantum Drift,playable,quantum;velvet;drift;playable;low-pass;sine;square;plucked;decaying
+TRI-SPACE_SCIFI-010,Space & Sci-Fi: Deep Space,Hollow Deep Space Signal,drone,deep space;hollow;signal;playable;band-pass;organ;square;spacious;reverberant
+TRI-SPACE_SCIFI-011,Space & Sci-Fi: Monolith,Golden Monolith Orbit,playable,monolith;golden;orbit;playable;low-pass;saw;sine
+TRI-SPACE_SCIFI-012,Space & Sci-Fi: Nebula,Frozen Nebula Trace,playable,nebula;frozen;trace;playable;band-pass;sine;triangle;vibrato;moving
+TRI-SPACE_SCIFI-013,Space & Sci-Fi: Gravity,Liquid Gravity Mirage,drone,gravity;liquid;mirage;playable;band-pass;square;triangle;plucked;decaying;vibrato;moving;spacious;reverberant;echoing
+TRI-SPACE_SCIFI-014,Space & Sci-Fi: Warp,Astral Warp Arc,playable,warp;astral;arc;playable;low-pass;saw;triangle;vibrato;moving;echoing
+TRI-SPACE_SCIFI-015,Space & Sci-Fi: Signal,Deep Signal Current,playable,signal;deep;current;playable;band-pass;triangle;sine
+TRI-SPACE_SCIFI-016,Space & Sci-Fi: Alien,Silver Alien Field,drone,alien;silver;field;playable;low-pass;saw;spacious;reverberant
+TRI-SPACE_SCIFI-017,Space & Sci-Fi: Portal,Soft Portal Chamber,playable,portal;soft;chamber;playable;low-pass;sine;saw;deep;dark;plucked;decaying
+TRI-SPACE_SCIFI-018,Space & Sci-Fi: Starfield,Fractured Starfield Horizon,playable,starfield;fractured;horizon;playable;band-pass;organ;sine;vibrato;moving
+TRI-SPACE_SCIFI-019,Space & Sci-Fi: Quantum,Luminous Quantum Veil,drone,quantum;luminous;veil;playable;low-pass;saw;square;deep;dark;vibrato;moving;spacious;reverberant;echoing
+TRI-SPACE_SCIFI-020,Space & Sci-Fi: Deep Space,Shadow Deep Space Vessel,playable,deep space;shadow;vessel;playable;low-pass;noise;sine;vibrato;moving;echoing
+TRI-SPACE_SCIFI-021,Space & Sci-Fi: Monolith,Organic Monolith Contour,playable,monolith;organic;contour;playable;band-pass;triangle;noise;deep;low-pass;dark;plucked;decaying
+TRI-SPACE_SCIFI-022,Space & Sci-Fi: Nebula,Magnetic Nebula Presence,drone,nebula;magnetic;presence;playable;low-pass;square;saw;spacious;reverberant
+TRI-SPACE_SCIFI-023,Space & Sci-Fi: Gravity,Ethereal Gravity Resonance,playable,gravity;ethereal;resonance;playable;low-pass;triangle;saw
+TRI-SPACE_SCIFI-024,Space & Sci-Fi: Warp,Granular Warp Memory,playable,warp;granular;memory;playable;band-pass;saw;noise;vibrato;moving
+TRI-SPACE_SCIFI-025,Space & Sci-Fi: Signal,Radiant Signal Motion,drone,signal;radiant;motion;playable;low-pass;noise;square;plucked;decaying;vibrato;moving;spacious;reverberant;echoing
+TRI-SYNTHETIC_ENERGY_EFFECTS-001,Synthetic Energy Effects: Dark Pulse,Prismatic Dark Pulse Horizon,one-shot,dark pulse;prismatic;horizon;playable;band-pass;square;organ;plucked;decaying;vibrato;moving;spacious;reverberant;echoing
+TRI-SYNTHETIC_ENERGY_EFFECTS-002,Synthetic Energy Effects: Plasma,Subterranean Plasma Veil,playable,plasma;subterranean;veil;playable;low-pass;triangle;organ
+TRI-SYNTHETIC_ENERGY_EFFECTS-003,Synthetic Energy Effects: Beam,Weightless Beam Vessel,playable,beam;weightless;vessel;playable;low-pass;sine;organ;deep;dark
+TRI-SYNTHETIC_ENERGY_EFFECTS-004,Synthetic Energy Effects: Magnetic,Amber Magnetic Contour,one-shot,magnetic;amber;contour;playable;band-pass;noise;saw;spacious;reverberant
+TRI-SYNTHETIC_ENERGY_EFFECTS-005,Synthetic Energy Effects: Frequency,Midnight Frequency Presence,playable,frequency;midnight;presence;playable;high-pass;sine;square;plucked;decaying;vibrato;moving
+TRI-SYNTHETIC_ENERGY_EFFECTS-006,Synthetic Energy Effects: Charge,Glass Charge Resonance,playable,charge;glass;resonance;playable;high-pass;organ;square;vibrato;moving;echoing
+TRI-SYNTHETIC_ENERGY_EFFECTS-007,Synthetic Energy Effects: Overload,Velvet Overload Memory,one-shot,overload;velvet;memory;playable;low-pass;saw;sine;vibrato;moving;spacious;reverberant;echoing
+TRI-SYNTHETIC_ENERGY_EFFECTS-008,Synthetic Energy Effects: Liquid Energy,Hollow Liquid Energy Motion,playable,liquid energy;hollow;motion;playable;high-pass;sine;triangle
+TRI-SYNTHETIC_ENERGY_EFFECTS-009,Synthetic Energy Effects: Crystal Energy,Golden Crystal Energy Pulse,playable,crystal energy;golden;pulse;playable;band-pass;square;triangle;plucked;decaying
+TRI-SYNTHETIC_ENERGY_EFFECTS-010,Synthetic Energy Effects: Shutdown,Frozen Shutdown Cascade,one-shot,shutdown;frozen;cascade;playable;low-pass;saw;triangle;spacious;reverberant
+TRI-SYNTHETIC_ENERGY_EFFECTS-011,Synthetic Energy Effects: Dark Pulse,Liquid Dark Pulse Tide,playable,dark pulse;liquid;tide;playable;band-pass;triangle;sine;vibrato;moving
+TRI-SYNTHETIC_ENERGY_EFFECTS-012,Synthetic Energy Effects: Plasma,Astral Plasma Reverie,playable,plasma;astral;reverie;playable;low-pass;saw;vibrato;moving;echoing
+TRI-SYNTHETIC_ENERGY_EFFECTS-013,Synthetic Energy Effects: Beam,Deep Beam Lattice,one-shot,beam;deep;lattice;playable;low-pass;sine;saw;dark;plucked;decaying;vibrato;moving;spacious;reverberant;echoing
+TRI-SYNTHETIC_ENERGY_EFFECTS-014,Synthetic Energy Effects: Magnetic,Silver Magnetic Bloom,playable,magnetic;silver;bloom;playable;band-pass;organ;sine
+TRI-SYNTHETIC_ENERGY_EFFECTS-015,Synthetic Energy Effects: Frequency,Soft Frequency Halo,playable,frequency;soft;halo;playable;low-pass;saw;square;deep;dark
+TRI-SYNTHETIC_ENERGY_EFFECTS-016,Synthetic Energy Effects: Charge,Fractured Charge Voice,one-shot,charge;fractured;voice;playable;low-pass;noise;sine;spacious;reverberant
+TRI-SYNTHETIC_ENERGY_EFFECTS-017,Synthetic Energy Effects: Overload,Luminous Overload Drift,playable,overload;luminous;drift;playable;band-pass;triangle;noise;deep;low-pass;dark;plucked;decaying;vibrato;moving
+TRI-SYNTHETIC_ENERGY_EFFECTS-018,Synthetic Energy Effects: Liquid Energy,Shadow Liquid Energy Signal,playable,liquid energy;shadow;signal;playable;low-pass;square;saw;vibrato;moving;echoing
+TRI-SYNTHETIC_ENERGY_EFFECTS-019,Synthetic Energy Effects: Crystal Energy,Organic Crystal Energy Orbit,one-shot,crystal energy;organic;orbit;playable;high-pass;triangle;saw;vibrato;moving;spacious;reverberant;echoing
+TRI-SYNTHETIC_ENERGY_EFFECTS-020,Synthetic Energy Effects: Shutdown,Magnetic Shutdown Trace,playable,shutdown;magnetic;trace;playable;band-pass;saw;noise
+TRI-SYNTHETIC_ENERGY_EFFECTS-021,Synthetic Energy Effects: Dark Pulse,Ethereal Dark Pulse Mirage,playable,dark pulse;ethereal;mirage;playable;high-pass;noise;square;plucked;decaying
+TRI-SYNTHETIC_ENERGY_EFFECTS-022,Synthetic Energy Effects: Plasma,Granular Plasma Arc,one-shot,plasma;granular;arc;playable;low-pass;organ;triangle;spacious;reverberant
+TRI-SYNTHETIC_ENERGY_EFFECTS-023,Synthetic Energy Effects: Beam,Radiant Beam Current,playable,beam;radiant;current;playable;low-pass;organ;saw;deep;dark;vibrato;moving
+TRI-SYNTHETIC_ENERGY_EFFECTS-024,Synthetic Energy Effects: Magnetic,Obsidian Magnetic Field,playable,magnetic;obsidian;field;playable;low-pass;square;sine;vibrato;moving;echoing
+TRI-SYNTHETIC_ENERGY_EFFECTS-025,Synthetic Energy Effects: Frequency,Breathlike Frequency Chamber,one-shot,frequency;breathlike;chamber;playable;low-pass;sine;organ;plucked;decaying;vibrato;moving;spacious;reverberant;echoing
+TRI-MOTION_TEXTURE-001,Motion & Texture: Flutter,Weightless Flutter Signal,evolving,flutter;weightless;signal;playable;high-pass;sine;square
+TRI-MOTION_TEXTURE-002,Motion & Texture: Quiver,Amber Quiver Orbit,playable,quiver;amber;orbit;playable;high-pass;organ;square
+TRI-MOTION_TEXTURE-003,Motion & Texture: Ripple,Midnight Ripple Trace,evolving,ripple;midnight;trace;playable;low-pass;saw;sine;spacious;reverberant
+TRI-MOTION_TEXTURE-004,Motion & Texture: Breath,Glass Breath Mirage,playable,breath;glass;mirage;playable;high-pass;sine;triangle;vibrato;moving
+TRI-MOTION_TEXTURE-005,Motion & Texture: Rotation,Velvet Rotation Arc,evolving,rotation;velvet;arc;playable;band-pass;square;triangle;vibrato;moving;echoing
+TRI-MOTION_TEXTURE-006,Motion & Texture: Stutter,Hollow Stutter Current,playable,stutter;hollow;current;playable;low-pass;saw;triangle;plucked;decaying;vibrato;moving;spacious;reverberant;echoing
+TRI-MOTION_TEXTURE-007,Motion & Texture: Fracture,Golden Fracture Field,evolving,fracture;golden;field;playable;band-pass;triangle;sine
+TRI-MOTION_TEXTURE-008,Motion & Texture: Grain,Frozen Grain Chamber,playable,grain;frozen;chamber;playable;low-pass;saw
+TRI-MOTION_TEXTURE-009,Motion & Texture: Swirl,Liquid Swirl Horizon,evolving,swirl;liquid;horizon;playable;low-pass;sine;saw;deep;dark;spacious;reverberant
+TRI-MOTION_TEXTURE-010,Motion & Texture: Drift,Astral Drift Veil,playable,drift;astral;veil;playable;band-pass;organ;sine;vibrato;moving
+TRI-MOTION_TEXTURE-011,Motion & Texture: Flutter,Deep Flutter Vessel,evolving,flutter;deep;vessel;playable;low-pass;saw;square;dark;vibrato;moving;echoing
+TRI-MOTION_TEXTURE-012,Motion & Texture: Quiver,Silver Quiver Contour,playable,quiver;silver;contour;playable;low-pass;noise;sine;vibrato;moving;spacious;reverberant;echoing
+TRI-MOTION_TEXTURE-013,Motion & Texture: Ripple,Soft Ripple Presence,evolving,ripple;soft;presence;playable;band-pass;triangle;noise;deep;low-pass;dark
+TRI-MOTION_TEXTURE-014,Motion & Texture: Breath,Fractured Breath Resonance,playable,breath;fractured;resonance;playable;low-pass;square;saw;plucked;decaying
+TRI-MOTION_TEXTURE-015,Motion & Texture: Rotation,Luminous Rotation Memory,evolving,rotation;luminous;memory;playable;high-pass;triangle;saw;slow-attack;sustained;spacious;reverberant
+TRI-MOTION_TEXTURE-016,Motion & Texture: Stutter,Shadow Stutter Motion,playable,stutter;shadow;motion;playable;band-pass;saw;noise;vibrato;moving
+TRI-MOTION_TEXTURE-017,Motion & Texture: Fracture,Organic Fracture Pulse,evolving,fracture;organic;pulse;playable;high-pass;noise;square;vibrato;moving;echoing
+TRI-MOTION_TEXTURE-018,Motion & Texture: Grain,Magnetic Grain Cascade,playable,grain;magnetic;cascade;playable;low-pass;organ;triangle;vibrato;moving;spacious;reverberant;echoing
+TRI-MOTION_TEXTURE-019,Motion & Texture: Swirl,Ethereal Swirl Tide,evolving,swirl;ethereal;tide;playable;low-pass;organ;saw;deep;dark
+TRI-MOTION_TEXTURE-020,Motion & Texture: Drift,Granular Drift Reverie,playable,drift;granular;reverie;playable;low-pass;square;sine
+TRI-MOTION_TEXTURE-021,Motion & Texture: Flutter,Radiant Flutter Lattice,evolving,flutter;radiant;lattice;playable;low-pass;sine;organ;spacious;reverberant
+TRI-MOTION_TEXTURE-022,Motion & Texture: Quiver,Obsidian Quiver Bloom,playable,quiver;obsidian;bloom;playable;band-pass;square;organ;plucked;decaying;vibrato;moving
+TRI-MOTION_TEXTURE-023,Motion & Texture: Ripple,Breathlike Ripple Halo,evolving,ripple;breathlike;halo;playable;low-pass;triangle;organ;plucked;decaying;vibrato;moving;echoing
+TRI-MOTION_TEXTURE-024,Motion & Texture: Breath,Prismatic Breath Voice,playable,breath;prismatic;voice;playable;low-pass;sine;organ;deep;dark;slow-attack;sustained;vibrato;moving;spacious;reverberant;echoing
+TRI-MOTION_TEXTURE-025,Motion & Texture: Rotation,Subterranean Rotation Drift,evolving,rotation;subterranean;drift;playable;band-pass;noise;saw
+TRI-EXPERIMENTAL-001,Experimental: Inharmonic,Midnight Inharmonic Cascade,evolving,inharmonic;midnight;cascade;playable;band-pass;square;triangle
+TRI-EXPERIMENTAL-002,Experimental: Chaotic,Glass Chaotic Tide,playable,chaotic;glass;tide;playable;low-pass;saw;triangle;plucked;decaying
+TRI-EXPERIMENTAL-003,Experimental: Microtonal,Velvet Microtonal Reverie,evolving,microtonal;velvet;reverie;playable;band-pass;triangle;sine;vibrato;moving;spacious;reverberant
+TRI-EXPERIMENTAL-004,Experimental: Folded,Hollow Folded Lattice,playable,folded;hollow;lattice;playable;low-pass;saw;vibrato;moving;echoing
+TRI-EXPERIMENTAL-005,Experimental: Noise-Tone,Golden Noise-Tone Bloom,evolving,noise-tone;golden;bloom;playable;low-pass;sine;saw;deep;dark;vibrato;moving;echoing
+TRI-EXPERIMENTAL-006,Experimental: Metallic,Frozen Metallic Halo,playable,metallic;frozen;halo;playable;band-pass;organ;sine;spacious;reverberant
+TRI-EXPERIMENTAL-007,Experimental: Phasey,Liquid Phasey Voice,evolving,phasey;liquid;voice;playable;low-pass;saw;square;deep;dark
+TRI-EXPERIMENTAL-008,Experimental: Stochastic,Astral Stochastic Drift,playable,stochastic;astral;drift;playable;low-pass;noise;sine
+TRI-EXPERIMENTAL-009,Experimental: Formant,Deep Formant Signal,evolving,formant;deep;signal;playable;band-pass;triangle;noise;low-pass;dark;vibrato;moving;spacious;reverberant
+TRI-EXPERIMENTAL-010,Experimental: Hybrid,Silver Hybrid Orbit,playable,hybrid;silver;orbit;playable;low-pass;square;saw;plucked;decaying;vibrato;moving;echoing
+TRI-EXPERIMENTAL-011,Experimental: Inharmonic,Soft Inharmonic Trace,evolving,inharmonic;soft;trace;playable;high-pass;triangle;saw;slow-attack;sustained;vibrato;moving;echoing
+TRI-EXPERIMENTAL-012,Experimental: Chaotic,Fractured Chaotic Mirage,playable,chaotic;fractured;mirage;playable;band-pass;saw;noise;spacious;reverberant
+TRI-EXPERIMENTAL-013,Experimental: Microtonal,Luminous Microtonal Arc,evolving,microtonal;luminous;arc;playable;high-pass;noise;square
+TRI-EXPERIMENTAL-014,Experimental: Folded,Shadow Folded Current,playable,folded;shadow;current;playable;low-pass;organ;triangle
+TRI-EXPERIMENTAL-015,Experimental: Noise-Tone,Organic Noise-Tone Field,evolving,noise-tone;organic;field;playable;low-pass;organ;saw;deep;dark;vibrato;moving;spacious;reverberant
+TRI-EXPERIMENTAL-016,Experimental: Metallic,Magnetic Metallic Chamber,playable,metallic;magnetic;chamber;playable;low-pass;square;sine;vibrato;moving;echoing
+TRI-EXPERIMENTAL-017,Experimental: Phasey,Ethereal Phasey Horizon,evolving,phasey;ethereal;horizon;playable;low-pass;sine;organ;vibrato;moving;echoing
+TRI-EXPERIMENTAL-018,Experimental: Stochastic,Granular Stochastic Veil,playable,stochastic;granular;veil;playable;band-pass;square;organ;plucked;decaying;spacious;reverberant
+TRI-EXPERIMENTAL-019,Experimental: Formant,Radiant Formant Vessel,evolving,formant;radiant;vessel;playable;low-pass;triangle;organ;plucked;decaying
+TRI-EXPERIMENTAL-020,Experimental: Hybrid,Obsidian Hybrid Contour,playable,hybrid;obsidian;contour;playable;low-pass;sine;organ;deep;dark;slow-attack;sustained
+TRI-EXPERIMENTAL-021,Experimental: Inharmonic,Breathlike Inharmonic Presence,evolving,inharmonic;breathlike;presence;playable;band-pass;noise;saw;vibrato;moving;spacious;reverberant
+TRI-EXPERIMENTAL-022,Experimental: Chaotic,Prismatic Chaotic Resonance,playable,chaotic;prismatic;resonance;playable;high-pass;sine;square;vibrato;moving;echoing
+TRI-EXPERIMENTAL-023,Experimental: Microtonal,Subterranean Microtonal Memory,evolving,microtonal;subterranean;memory;playable;high-pass;organ;square;vibrato;moving;echoing
+TRI-EXPERIMENTAL-024,Experimental: Folded,Weightless Folded Motion,playable,folded;weightless;motion;playable;low-pass;saw;sine;spacious;reverberant
+TRI-EXPERIMENTAL-025,Experimental: Noise-Tone,Amber Noise-Tone Pulse,evolving,noise-tone;amber;pulse;playable;high-pass;sine;triangle
+TRI-CINEMATIC_TRANSITIONS-001,Cinematic & Transitions: Rise,Velvet Rise Veil,one-shot,rise;velvet;veil;playable;low-pass;sine;saw;deep;dark;plucked;decaying
+TRI-CINEMATIC_TRANSITIONS-002,Cinematic & Transitions: Downer,Hollow Downer Vessel,playable,downer;hollow;vessel;playable;band-pass;organ;sine;vibrato;moving;spacious;reverberant
+TRI-CINEMATIC_TRANSITIONS-003,Cinematic & Transitions: Reveal,Golden Reveal Contour,playable,reveal;golden;contour;playable;low-pass;saw;square;deep;dark;vibrato;moving;echoing
+TRI-CINEMATIC_TRANSITIONS-004,Cinematic & Transitions: Suspense,Frozen Suspense Presence,one-shot,suspense;frozen;presence;playable;low-pass;noise;sine;vibrato;moving;echoing
+TRI-CINEMATIC_TRANSITIONS-005,Cinematic & Transitions: Heroic,Liquid Heroic Resonance,playable,heroic;liquid;resonance;playable;band-pass;triangle;noise;deep;low-pass;dark;plucked;decaying;spacious;reverberant
+TRI-CINEMATIC_TRANSITIONS-006,Cinematic & Transitions: Tragic,Astral Tragic Memory,playable,tragic;astral;memory;playable;low-pass;square;saw
+TRI-CINEMATIC_TRANSITIONS-007,Cinematic & Transitions: Passby,Deep Passby Motion,one-shot,passby;deep;motion;playable;high-pass;triangle;saw
+TRI-CINEMATIC_TRANSITIONS-008,Cinematic & Transitions: Reverse-Like,Silver Reverse-Like Pulse,playable,reverse-like;silver;pulse;playable;band-pass;saw;noise;vibrato;moving;spacious;reverberant
+TRI-CINEMATIC_TRANSITIONS-009,Cinematic & Transitions: Impact Bloom,Soft Impact Bloom Cascade,playable,impact bloom;soft;cascade;playable;high-pass;noise;square;plucked;decaying;vibrato;moving;echoing
+TRI-CINEMATIC_TRANSITIONS-010,Cinematic & Transitions: Finale,Fractured Finale Tide,one-shot,finale;fractured;tide;playable;low-pass;organ;triangle;vibrato;moving;echoing
+TRI-CINEMATIC_TRANSITIONS-011,Cinematic & Transitions: Rise,Luminous Rise Reverie,playable,rise;luminous;reverie;playable;low-pass;organ;saw;deep;dark;spacious;reverberant
+TRI-CINEMATIC_TRANSITIONS-012,Cinematic & Transitions: Downer,Shadow Downer Lattice,playable,downer;shadow;lattice;playable;low-pass;square;sine
+TRI-CINEMATIC_TRANSITIONS-013,Cinematic & Transitions: Reveal,Organic Reveal Bloom,one-shot,reveal;organic;bloom;playable;low-pass;sine;organ;plucked;decaying
+TRI-CINEMATIC_TRANSITIONS-014,Cinematic & Transitions: Suspense,Magnetic Suspense Halo,playable,suspense;magnetic;halo;playable;band-pass;square;organ;vibrato;moving;spacious;reverberant
+TRI-CINEMATIC_TRANSITIONS-015,Cinematic & Transitions: Heroic,Ethereal Heroic Voice,playable,heroic;ethereal;voice;playable;low-pass;triangle;organ;vibrato;moving;echoing
+TRI-CINEMATIC_TRANSITIONS-016,Cinematic & Transitions: Tragic,Granular Tragic Drift,one-shot,tragic;granular;drift;playable;low-pass;sine;organ;deep;dark;vibrato;moving;echoing
+TRI-CINEMATIC_TRANSITIONS-017,Cinematic & Transitions: Passby,Radiant Passby Signal,playable,passby;radiant;signal;playable;band-pass;noise;saw;plucked;decaying;spacious;reverberant
+TRI-CINEMATIC_TRANSITIONS-018,Cinematic & Transitions: Reverse-Like,Obsidian Reverse-Like Orbit,playable,reverse-like;obsidian;orbit;playable;high-pass;sine;square
+TRI-CINEMATIC_TRANSITIONS-019,Cinematic & Transitions: Impact Bloom,Breathlike Impact Bloom Trace,one-shot,impact bloom;breathlike;trace;playable;high-pass;organ;square
+TRI-CINEMATIC_TRANSITIONS-020,Cinematic & Transitions: Finale,Prismatic Finale Mirage,playable,finale;prismatic;mirage;playable;low-pass;saw;sine;vibrato;moving;spacious;reverberant
+TRI-CINEMATIC_TRANSITIONS-021,Cinematic & Transitions: Rise,Subterranean Rise Arc,playable,rise;subterranean;arc;playable;high-pass;sine;triangle;plucked;decaying;vibrato;moving;echoing
+TRI-CINEMATIC_TRANSITIONS-022,Cinematic & Transitions: Downer,Weightless Downer Current,one-shot,downer;weightless;current;playable;band-pass;square;triangle;vibrato;moving;echoing
+TRI-CINEMATIC_TRANSITIONS-023,Cinematic & Transitions: Reveal,Amber Reveal Field,playable,reveal;amber;field;playable;low-pass;saw;triangle;spacious;reverberant
+TRI-CINEMATIC_TRANSITIONS-024,Cinematic & Transitions: Suspense,Midnight Suspense Chamber,playable,suspense;midnight;chamber;playable;band-pass;triangle;sine
+TRI-CINEMATIC_TRANSITIONS-025,Cinematic & Transitions: Heroic,Glass Heroic Horizon,one-shot,heroic;glass;horizon;playable;low-pass;saw;plucked;decaying
+TRI-CREATURE_ENVIRONMENTAL-001,Creature & Environmental: Creature,Golden Creature Orbit,drone,creature;golden;orbit;playable;band-pass;triangle;noise;deep;low-pass;dark;vibrato;moving
+TRI-CREATURE_ENVIRONMENTAL-002,Creature & Environmental: Alien Breath,Frozen Alien Breath Trace,playable,alien breath;frozen;trace;playable;low-pass;square;saw;plucked;decaying;vibrato;moving;spacious;reverberant;echoing
+TRI-CREATURE_ENVIRONMENTAL-003,Creature & Environmental: Wind,Liquid Wind Mirage,playable,wind;liquid;mirage;playable;high-pass;triangle;saw;slow-attack;sustained;vibrato;moving;echoing
+TRI-CREATURE_ENVIRONMENTAL-004,Creature & Environmental: Storm,Astral Storm Arc,drone,storm;astral;arc;playable;band-pass;saw;noise
+TRI-CREATURE_ENVIRONMENTAL-005,Creature & Environmental: Cavern,Deep Cavern Current,playable,cavern;deep;current;playable;high-pass;noise;square;spacious;reverberant
+TRI-CREATURE_ENVIRONMENTAL-006,Creature & Environmental: Machine,Silver Machine Field,playable,machine;silver;field;playable;low-pass;organ;triangle
+TRI-CREATURE_ENVIRONMENTAL-007,Creature & Environmental: Ice,Soft Ice Chamber,drone,ice;soft;chamber;playable;low-pass;organ;saw;deep;dark;vibrato;moving
+TRI-CREATURE_ENVIRONMENTAL-008,Creature & Environmental: Water,Fractured Water Horizon,playable,water;fractured;horizon;playable;low-pass;square;sine;vibrato;moving;spacious;reverberant;echoing
+TRI-CREATURE_ENVIRONMENTAL-009,Creature & Environmental: Geology,Luminous Geology Veil,playable,geology;luminous;veil;playable;low-pass;sine;organ;vibrato;moving;echoing
+TRI-CREATURE_ENVIRONMENTAL-010,Creature & Environmental: Artifact,Shadow Artifact Vessel,drone,artifact;shadow;vessel;playable;band-pass;square;organ;plucked;decaying
+TRI-CREATURE_ENVIRONMENTAL-011,Creature & Environmental: Creature,Organic Creature Contour,playable,creature;organic;contour;playable;low-pass;triangle;organ;plucked;decaying;spacious;reverberant
+TRI-CREATURE_ENVIRONMENTAL-012,Creature & Environmental: Alien Breath,Magnetic Alien Breath Presence,playable,alien breath;magnetic;presence;playable;low-pass;sine;organ;deep;dark;slow-attack;sustained
+TRI-CREATURE_ENVIRONMENTAL-013,Creature & Environmental: Wind,Ethereal Wind Resonance,drone,wind;ethereal;resonance;playable;band-pass;noise;saw;vibrato;moving
+TRI-CREATURE_ENVIRONMENTAL-014,Creature & Environmental: Storm,Granular Storm Memory,playable,storm;granular;memory;playable;high-pass;sine;square;vibrato;moving;spacious;reverberant;echoing
+TRI-CREATURE_ENVIRONMENTAL-015,Creature & Environmental: Cavern,Radiant Cavern Motion,playable,cavern;radiant;motion;playable;high-pass;organ;square;vibrato;moving;echoing
+TRI-CREATURE_ENVIRONMENTAL-016,Creature & Environmental: Machine,Obsidian Machine Pulse,drone,machine;obsidian;pulse;playable;low-pass;saw;sine
+TRI-CREATURE_ENVIRONMENTAL-017,Creature & Environmental: Ice,Breathlike Ice Cascade,playable,ice;breathlike;cascade;playable;high-pass;sine;triangle;spacious;reverberant
+TRI-CREATURE_ENVIRONMENTAL-018,Creature & Environmental: Water,Prismatic Water Tide,playable,water;prismatic;tide;playable;band-pass;square;triangle
+TRI-CREATURE_ENVIRONMENTAL-019,Creature & Environmental: Geology,Subterranean Geology Reverie,drone,geology;subterranean;reverie;playable;low-pass;saw;triangle;plucked;decaying;vibrato;moving
+TRI-CREATURE_ENVIRONMENTAL-020,Creature & Environmental: Artifact,Weightless Artifact Lattice,playable,artifact;weightless;lattice;playable;band-pass;triangle;sine;vibrato;moving;spacious;reverberant;echoing
+TRI-CREATURE_ENVIRONMENTAL-021,Creature & Environmental: Creature,Amber Creature Bloom,playable,creature;amber;bloom;playable;low-pass;saw;vibrato;moving;echoing
+TRI-CREATURE_ENVIRONMENTAL-022,Creature & Environmental: Alien Breath,Midnight Alien Breath Halo,drone,alien breath;midnight;halo;playable;low-pass;sine;saw;deep;dark
+TRI-CREATURE_ENVIRONMENTAL-023,Creature & Environmental: Wind,Glass Wind Voice,playable,wind;glass;voice;playable;band-pass;organ;sine;spacious;reverberant
+TRI-CREATURE_ENVIRONMENTAL-024,Creature & Environmental: Storm,Velvet Storm Drift,playable,storm;velvet;drift;playable;low-pass;saw;square;deep;dark
+TRI-CREATURE_ENVIRONMENTAL-025,Creature & Environmental: Cavern,Hollow Cavern Signal,drone,cavern;hollow;signal;playable;low-pass;noise;sine;vibrato;moving
+TRI-ARPS_SEQUENCE_TONES-001,Arps & Sequence-Style Tones: Bright Sequence,Liquid Bright Sequence Tide,playable,bright sequence;liquid;tide;playable;high-pass;noise;square;plucked;decaying;vibrato;moving;spacious;reverberant;echoing
+TRI-ARPS_SEQUENCE_TONES-002,Arps & Sequence-Style Tones: Dark Sequence,Astral Dark Sequence Reverie,playable,dark sequence;astral;reverie;playable;low-pass;organ;triangle;plucked;decaying;vibrato;moving;echoing
+TRI-ARPS_SEQUENCE_TONES-003,Arps & Sequence-Style Tones: Rolling,Deep Rolling Lattice,playable,rolling;deep;lattice;playable;low-pass;organ;saw;dark;plucked;decaying
+TRI-ARPS_SEQUENCE_TONES-004,Arps & Sequence-Style Tones: Stepped,Silver Stepped Bloom,playable,stepped;silver;bloom;playable;low-pass;square;sine;plucked;decaying;spacious;reverberant
+TRI-ARPS_SEQUENCE_TONES-005,Arps & Sequence-Style Tones: Echoing,Soft Echoing Halo,playable,echoing;soft;halo;playable;low-pass;sine;organ;plucked;decaying
+TRI-ARPS_SEQUENCE_TONES-006,Arps & Sequence-Style Tones: Plucked,Fractured Plucked Voice,playable,plucked;fractured;voice;playable;band-pass;square;organ;decaying;vibrato;moving
+TRI-ARPS_SEQUENCE_TONES-007,Arps & Sequence-Style Tones: Ambient,Luminous Ambient Drift,playable,ambient;luminous;drift;playable;low-pass;triangle;organ;plucked;decaying;vibrato;moving;spacious;reverberant;echoing
+TRI-ARPS_SEQUENCE_TONES-008,Arps & Sequence-Style Tones: Analog,Shadow Analog Signal,playable,analog;shadow;signal;playable;low-pass;sine;organ;deep;dark;plucked;decaying;vibrato;moving;echoing
+TRI-ARPS_SEQUENCE_TONES-009,Arps & Sequence-Style Tones: Digital,Organic Digital Orbit,playable,digital;organic;orbit;playable;band-pass;noise;saw;plucked;decaying
+TRI-ARPS_SEQUENCE_TONES-010,Arps & Sequence-Style Tones: Hypnotic,Magnetic Hypnotic Trace,playable,hypnotic;magnetic;trace;playable;high-pass;sine;square;plucked;decaying;spacious;reverberant
+TRI-ARPS_SEQUENCE_TONES-011,Arps & Sequence-Style Tones: Bright Sequence,Ethereal Bright Sequence Mirage,playable,bright sequence;ethereal;mirage;playable;high-pass;organ;square;plucked;decaying
+TRI-ARPS_SEQUENCE_TONES-012,Arps & Sequence-Style Tones: Dark Sequence,Granular Dark Sequence Arc,playable,dark sequence;granular;arc;playable;low-pass;saw;sine;plucked;decaying;vibrato;moving
+TRI-ARPS_SEQUENCE_TONES-013,Arps & Sequence-Style Tones: Rolling,Radiant Rolling Current,playable,rolling;radiant;current;playable;high-pass;sine;triangle;plucked;decaying;vibrato;moving;spacious;reverberant;echoing
+TRI-ARPS_SEQUENCE_TONES-014,Arps & Sequence-Style Tones: Stepped,Obsidian Stepped Field,playable,stepped;obsidian;field;playable;band-pass;square;triangle;plucked;decaying;vibrato;moving;echoing
+TRI-ARPS_SEQUENCE_TONES-015,Arps & Sequence-Style Tones: Echoing,Breathlike Echoing Chamber,playable,echoing;breathlike;chamber;playable;low-pass;saw;triangle;plucked;decaying
+TRI-ARPS_SEQUENCE_TONES-016,Arps & Sequence-Style Tones: Plucked,Prismatic Plucked Horizon,playable,plucked;prismatic;horizon;playable;band-pass;triangle;sine;decaying;spacious;reverberant
+TRI-ARPS_SEQUENCE_TONES-017,Arps & Sequence-Style Tones: Ambient,Subterranean Ambient Veil,playable,ambient;subterranean;veil;playable;low-pass;saw;plucked;decaying
+TRI-ARPS_SEQUENCE_TONES-018,Arps & Sequence-Style Tones: Analog,Weightless Analog Vessel,playable,analog;weightless;vessel;playable;low-pass;sine;saw;deep;dark;plucked;decaying;vibrato;moving
+TRI-ARPS_SEQUENCE_TONES-019,Arps & Sequence-Style Tones: Digital,Amber Digital Contour,playable,digital;amber;contour;playable;band-pass;organ;sine;plucked;decaying;vibrato;moving;spacious;reverberant;echoing
+TRI-ARPS_SEQUENCE_TONES-020,Arps & Sequence-Style Tones: Hypnotic,Midnight Hypnotic Presence,playable,hypnotic;midnight;presence;playable;low-pass;saw;square;deep;dark;plucked;decaying;vibrato;moving;echoing
+TRI-ARPS_SEQUENCE_TONES-021,Arps & Sequence-Style Tones: Bright Sequence,Glass Bright Sequence Resonance,playable,bright sequence;glass;resonance;playable;low-pass;noise;sine;plucked;decaying
+TRI-ARPS_SEQUENCE_TONES-022,Arps & Sequence-Style Tones: Dark Sequence,Velvet Dark Sequence Memory,playable,dark sequence;velvet;memory;playable;band-pass;triangle;noise;deep;low-pass;dark;plucked;decaying;spacious;reverberant
+TRI-ARPS_SEQUENCE_TONES-023,Arps & Sequence-Style Tones: Rolling,Hollow Rolling Motion,playable,rolling;hollow;motion;playable;low-pass;square;saw;plucked;decaying
+TRI-ARPS_SEQUENCE_TONES-024,Arps & Sequence-Style Tones: Stepped,Golden Stepped Pulse,playable,stepped;golden;pulse;playable;high-pass;triangle;saw;plucked;decaying;vibrato;moving
+TRI-ARPS_SEQUENCE_TONES-025,Arps & Sequence-Style Tones: Echoing,Frozen Echoing Cascade,playable,echoing;frozen;cascade;playable;band-pass;saw;noise;plucked;decaying;vibrato;moving;spacious;reverberant
+TRI-NORD_STYLE_ELECTRONIC-001,Electronic Performance Keys: Stage Piano,Deep Stage Piano Vessel,playable,stage piano;deep;vessel;playable;low-pass;sine;organ;vibrato;moving;spacious;reverberant;echoing
+TRI-NORD_STYLE_ELECTRONIC-002,Electronic Performance Keys: Wide Ep,Silver Wide Ep Contour,playable,wide EP;silver;contour;playable;band-pass;square;organ;plucked;decaying
+TRI-NORD_STYLE_ELECTRONIC-003,Electronic Performance Keys: Digital Bell,Soft Digital Bell Presence,playable,digital bell;soft;presence;playable;low-pass;triangle;organ;plucked;decaying
+TRI-NORD_STYLE_ELECTRONIC-004,Electronic Performance Keys: Organ Split-Like,Fractured Organ Split-Like Resonance,playable,organ split-like;fractured;resonance;playable;low-pass;sine;organ;deep;dark;slow-attack;sustained;spacious;reverberant
+TRI-NORD_STYLE_ELECTRONIC-005,Electronic Performance Keys: Bright Synth,Luminous Bright Synth Memory,playable,bright synth;luminous;memory;playable;band-pass;noise;saw;vibrato;moving
+TRI-NORD_STYLE_ELECTRONIC-006,Electronic Performance Keys: Warm Synth,Shadow Warm Synth Motion,playable,warm synth;shadow;motion;playable;high-pass;sine;square;vibrato;moving;echoing
+TRI-NORD_STYLE_ELECTRONIC-007,Electronic Performance Keys: Layered Key,Organic Layered Key Pulse,playable,layered key;organic;pulse;playable;high-pass;organ;square;vibrato;moving;spacious;reverberant;echoing
+TRI-NORD_STYLE_ELECTRONIC-008,Electronic Performance Keys: Percussive Key,Magnetic Percussive Key Cascade,playable,percussive key;magnetic;cascade;playable;low-pass;saw;sine
+TRI-NORD_STYLE_ELECTRONIC-009,Electronic Performance Keys: Soft Key,Ethereal Soft Key Tide,playable,soft key;ethereal;tide;playable;high-pass;sine;triangle
+TRI-NORD_STYLE_ELECTRONIC-010,Electronic Performance Keys: Lead Key,Granular Lead Key Reverie,playable,lead key;granular;reverie;playable;band-pass;square;triangle;spacious;reverberant
+TRI-NORD_STYLE_ELECTRONIC-011,Electronic Performance Keys: Stage Piano,Radiant Stage Piano Lattice,playable,stage piano;radiant;lattice;playable;low-pass;saw;triangle;plucked;decaying;vibrato;moving
+TRI-NORD_STYLE_ELECTRONIC-012,Electronic Performance Keys: Wide Ep,Obsidian Wide Ep Bloom,playable,wide EP;obsidian;bloom;playable;band-pass;triangle;sine;vibrato;moving;echoing
+TRI-NORD_STYLE_ELECTRONIC-013,Electronic Performance Keys: Digital Bell,Breathlike Digital Bell Halo,playable,digital bell;breathlike;halo;playable;low-pass;saw;vibrato;moving;spacious;reverberant;echoing
+TRI-NORD_STYLE_ELECTRONIC-014,Electronic Performance Keys: Organ Split-Like,Prismatic Organ Split-Like Voice,playable,organ split-like;prismatic;voice;playable;low-pass;sine;saw;deep;dark
+TRI-NORD_STYLE_ELECTRONIC-015,Electronic Performance Keys: Bright Synth,Subterranean Bright Synth Drift,playable,bright synth;subterranean;drift;playable;band-pass;organ;sine
+TRI-NORD_STYLE_ELECTRONIC-016,Electronic Performance Keys: Warm Synth,Weightless Warm Synth Signal,playable,warm synth;weightless;signal;playable;low-pass;saw;square;deep;dark;spacious;reverberant
+TRI-NORD_STYLE_ELECTRONIC-017,Electronic Performance Keys: Layered Key,Amber Layered Key Orbit,playable,layered key;amber;orbit;playable;low-pass;noise;sine;vibrato;moving
+TRI-NORD_STYLE_ELECTRONIC-018,Electronic Performance Keys: Percussive Key,Midnight Percussive Key Trace,playable,percussive key;midnight;trace;playable;band-pass;triangle;noise;deep;low-pass;dark;vibrato;moving;echoing
+TRI-NORD_STYLE_ELECTRONIC-019,Electronic Performance Keys: Soft Key,Glass Soft Key Mirage,playable,soft key;glass;mirage;playable;low-pass;square;saw;plucked;decaying;vibrato;moving;spacious;reverberant;echoing
+TRI-NORD_STYLE_ELECTRONIC-020,Electronic Performance Keys: Lead Key,Velvet Lead Key Arc,playable,lead key;velvet;arc;playable;high-pass;triangle;saw;slow-attack;sustained
+TRI-NORD_STYLE_ELECTRONIC-021,Electronic Performance Keys: Stage Piano,Hollow Stage Piano Current,playable,stage piano;hollow;current;playable;band-pass;saw;noise
+TRI-NORD_STYLE_ELECTRONIC-022,Electronic Performance Keys: Wide Ep,Golden Wide Ep Field,playable,wide EP;golden;field;playable;high-pass;noise;square;spacious;reverberant
+TRI-NORD_STYLE_ELECTRONIC-023,Electronic Performance Keys: Digital Bell,Frozen Digital Bell Chamber,playable,digital bell;frozen;chamber;playable;low-pass;organ;triangle;vibrato;moving
+TRI-NORD_STYLE_ELECTRONIC-024,Electronic Performance Keys: Organ Split-Like,Liquid Organ Split-Like Horizon,playable,organ split-like;liquid;horizon;playable;low-pass;organ;saw;deep;dark;vibrato;moving;echoing
+TRI-NORD_STYLE_ELECTRONIC-025,Electronic Performance Keys: Bright Synth,Astral Bright Synth Veil,playable,bright synth;astral;veil;playable;low-pass;square;sine;vibrato;moving;spacious;reverberant;echoing
+TRI-NEXUS_STYLE_ELECTRONIC-001,Polished Electronic Layers: Wide Pluck,Soft Wide Pluck Trace,playable,wide pluck;soft;trace;playable;band-pass;noise;saw
+TRI-NEXUS_STYLE_ELECTRONIC-002,Polished Electronic Layers: Lush Pad,Fractured Lush Pad Mirage,playable,lush pad;fractured;mirage;playable;high-pass;sine;square
+TRI-NEXUS_STYLE_ELECTRONIC-003,Polished Electronic Layers: Bright Lead,Luminous Bright Lead Arc,playable,bright lead;luminous;arc;playable;high-pass;organ;square;spacious;reverberant
+TRI-NEXUS_STYLE_ELECTRONIC-004,Polished Electronic Layers: Cinematic Key,Shadow Cinematic Key Current,playable,cinematic key;shadow;current;playable;low-pass;saw;sine;vibrato;moving
+TRI-NEXUS_STYLE_ELECTRONIC-005,Polished Electronic Layers: Vocal Layer,Organic Vocal Layer Field,playable,vocal layer;organic;field;playable;high-pass;sine;triangle;vibrato;moving;echoing
+TRI-NEXUS_STYLE_ELECTRONIC-006,Polished Electronic Layers: Glass Layer,Magnetic Glass Layer Chamber,playable,glass layer;magnetic;chamber;playable;band-pass;square;triangle;vibrato;moving;spacious;reverberant;echoing
+TRI-NEXUS_STYLE_ELECTRONIC-007,Polished Electronic Layers: Warm Layer,Ethereal Warm Layer Horizon,playable,warm layer;ethereal;horizon;playable;low-pass;saw;triangle;plucked;decaying
+TRI-NEXUS_STYLE_ELECTRONIC-008,Polished Electronic Layers: Motion Layer,Granular Motion Layer Veil,playable,motion layer;granular;veil;playable;band-pass;triangle;sine
+TRI-NEXUS_STYLE_ELECTRONIC-009,Polished Electronic Layers: Hybrid Bass,Radiant Hybrid Bass Vessel,playable,hybrid bass;radiant;vessel;playable;low-pass;saw;spacious;reverberant
+TRI-NEXUS_STYLE_ELECTRONIC-010,Polished Electronic Layers: Shimmer Layer,Obsidian Shimmer Layer Contour,playable,shimmer layer;obsidian;contour;playable;low-pass;sine;saw;deep;dark;vibrato;moving
+TRI-NEXUS_STYLE_ELECTRONIC-011,Polished Electronic Layers: Wide Pluck,Breathlike Wide Pluck Presence,playable,wide pluck;breathlike;presence;playable;band-pass;organ;sine;vibrato;moving;echoing
+TRI-NEXUS_STYLE_ELECTRONIC-012,Polished Electronic Layers: Lush Pad,Prismatic Lush Pad Resonance,playable,lush pad;prismatic;resonance;playable;low-pass;saw;square;deep;dark;vibrato;moving;spacious;reverberant;echoing
+TRI-NEXUS_STYLE_ELECTRONIC-013,Polished Electronic Layers: Bright Lead,Subterranean Bright Lead Memory,playable,bright lead;subterranean;memory;playable;low-pass;noise;sine
+TRI-NEXUS_STYLE_ELECTRONIC-014,Polished Electronic Layers: Cinematic Key,Weightless Cinematic Key Motion,playable,cinematic key;weightless;motion;playable;band-pass;triangle;noise;deep;low-pass;dark
+TRI-NEXUS_STYLE_ELECTRONIC-015,Polished Electronic Layers: Vocal Layer,Amber Vocal Layer Pulse,playable,vocal layer;amber;pulse;playable;low-pass;square;saw;plucked;decaying;spacious;reverberant
+TRI-NEXUS_STYLE_ELECTRONIC-016,Polished Electronic Layers: Glass Layer,Midnight Glass Layer Cascade,playable,glass layer;midnight;cascade;playable;high-pass;triangle;saw;slow-attack;sustained;vibrato;moving
+TRI-NEXUS_STYLE_ELECTRONIC-017,Polished Electronic Layers: Warm Layer,Glass Warm Layer Tide,playable,warm layer;glass;tide;playable;band-pass;saw;noise;vibrato;moving;echoing
+TRI-NEXUS_STYLE_ELECTRONIC-018,Polished Electronic Layers: Motion Layer,Velvet Motion Layer Reverie,playable,motion layer;velvet;reverie;playable;high-pass;noise;square;vibrato;moving;spacious;reverberant;echoing
+TRI-NEXUS_STYLE_ELECTRONIC-019,Polished Electronic Layers: Hybrid Bass,Hollow Hybrid Bass Lattice,playable,hybrid bass;hollow;lattice;playable;low-pass;organ;triangle
+TRI-NEXUS_STYLE_ELECTRONIC-020,Polished Electronic Layers: Shimmer Layer,Golden Shimmer Layer Bloom,playable,shimmer layer;golden;bloom;playable;low-pass;organ;saw;deep;dark
+TRI-NEXUS_STYLE_ELECTRONIC-021,Polished Electronic Layers: Wide Pluck,Frozen Wide Pluck Halo,playable,wide pluck;frozen;halo;playable;low-pass;square;sine;spacious;reverberant
+TRI-NEXUS_STYLE_ELECTRONIC-022,Polished Electronic Layers: Lush Pad,Liquid Lush Pad Voice,playable,lush pad;liquid;voice;playable;low-pass;sine;organ;vibrato;moving
+TRI-NEXUS_STYLE_ELECTRONIC-023,Polished Electronic Layers: Bright Lead,Astral Bright Lead Drift,playable,bright lead;astral;drift;playable;band-pass;square;organ;plucked;decaying;vibrato;moving;echoing
+TRI-NEXUS_STYLE_ELECTRONIC-024,Polished Electronic Layers: Cinematic Key,Deep Cinematic Key Signal,playable,cinematic key;deep;signal;playable;low-pass;triangle;organ;plucked;decaying;vibrato;moving;spacious;reverberant;echoing
+TRI-NEXUS_STYLE_ELECTRONIC-025,Polished Electronic Layers: Vocal Layer,Silver Vocal Layer Orbit,playable,vocal layer;silver;orbit;playable;low-pass;sine;organ;deep;dark;slow-attack;sustained
+TRI-HYBRID_INSTRUMENT_TEXTURES-001,Hybrid Instrument Textures: Piano-Pad,Luminous Piano-Pad Reverie,playable,piano-pad;luminous;reverie;playable;high-pass;sine;triangle
+TRI-HYBRID_INSTRUMENT_TEXTURES-002,Hybrid Instrument Textures: String-Lead,Shadow String-Lead Lattice,playable,string-lead;shadow;lattice;playable;band-pass;square;triangle
+TRI-HYBRID_INSTRUMENT_TEXTURES-003,Hybrid Instrument Textures: Brass-Pad,Organic Brass-Pad Bloom,playable,brass-pad;organic;bloom;playable;low-pass;saw;triangle;plucked;decaying;vibrato;moving;spacious;reverberant
+TRI-HYBRID_INSTRUMENT_TEXTURES-004,Hybrid Instrument Textures: Guitar-Bell,Magnetic Guitar-Bell Halo,playable,guitar-bell;magnetic;halo;playable;band-pass;triangle;sine;vibrato;moving;echoing
+TRI-HYBRID_INSTRUMENT_TEXTURES-005,Hybrid Instrument Textures: Choir-Key,Ethereal Choir-Key Voice,playable,choir-key;ethereal;voice;playable;low-pass;saw;vibrato;moving;echoing
+TRI-HYBRID_INSTRUMENT_TEXTURES-006,Hybrid Instrument Textures: Organ-Bass,Granular Organ-Bass Drift,playable,organ-bass;granular;drift;playable;low-pass;sine;saw;deep;dark;spacious;reverberant
+TRI-HYBRID_INSTRUMENT_TEXTURES-007,Hybrid Instrument Textures: Wind-Pad,Radiant Wind-Pad Signal,playable,wind-pad;radiant;signal;playable;band-pass;organ;sine
+TRI-HYBRID_INSTRUMENT_TEXTURES-008,Hybrid Instrument Textures: Mallet-Pad,Obsidian Mallet-Pad Orbit,playable,mallet-pad;obsidian;orbit;playable;low-pass;saw;square;deep;dark
+TRI-HYBRID_INSTRUMENT_TEXTURES-009,Hybrid Instrument Textures: Hybrid-Pluck,Breathlike Hybrid-Pluck Trace,playable,hybrid-pluck;breathlike;trace;playable;low-pass;noise;sine;vibrato;moving;spacious;reverberant
+TRI-HYBRID_INSTRUMENT_TEXTURES-010,Hybrid Instrument Textures: Ensemble,Prismatic Ensemble Mirage,playable,ensemble;prismatic;mirage;playable;band-pass;triangle;noise;deep;low-pass;dark;vibrato;moving;echoing
+TRI-HYBRID_INSTRUMENT_TEXTURES-011,Hybrid Instrument Textures: Piano-Pad,Subterranean Piano-Pad Arc,playable,piano-pad;subterranean;arc;playable;low-pass;square;saw;plucked;decaying;vibrato;moving;echoing
+TRI-HYBRID_INSTRUMENT_TEXTURES-012,Hybrid Instrument Textures: String-Lead,Weightless String-Lead Current,playable,string-lead;weightless;current;playable;high-pass;triangle;saw;slow-attack;sustained;spacious;reverberant
+TRI-HYBRID_INSTRUMENT_TEXTURES-013,Hybrid Instrument Textures: Brass-Pad,Amber Brass-Pad Field,playable,brass-pad;amber;field;playable;band-pass;saw;noise
+TRI-HYBRID_INSTRUMENT_TEXTURES-014,Hybrid Instrument Textures: Guitar-Bell,Midnight Guitar-Bell Chamber,playable,guitar-bell;midnight;chamber;playable;high-pass;noise;square
+TRI-HYBRID_INSTRUMENT_TEXTURES-015,Hybrid Instrument Textures: Choir-Key,Glass Choir-Key Horizon,playable,choir-key;glass;horizon;playable;low-pass;organ;triangle;vibrato;moving;spacious;reverberant
+TRI-HYBRID_INSTRUMENT_TEXTURES-016,Hybrid Instrument Textures: Organ-Bass,Velvet Organ-Bass Veil,playable,organ-bass;velvet;veil;playable;low-pass;organ;saw;deep;dark;vibrato;moving;echoing
+TRI-HYBRID_INSTRUMENT_TEXTURES-017,Hybrid Instrument Textures: Wind-Pad,Hollow Wind-Pad Vessel,playable,wind-pad;hollow;vessel;playable;low-pass;square;sine;vibrato;moving;echoing
+TRI-HYBRID_INSTRUMENT_TEXTURES-018,Hybrid Instrument Textures: Mallet-Pad,Golden Mallet-Pad Contour,playable,mallet-pad;golden;contour;playable;low-pass;sine;organ;spacious;reverberant
+TRI-HYBRID_INSTRUMENT_TEXTURES-019,Hybrid Instrument Textures: Hybrid-Pluck,Frozen Hybrid-Pluck Presence,playable,hybrid-pluck;frozen;presence;playable;band-pass;square;organ;plucked;decaying
+TRI-HYBRID_INSTRUMENT_TEXTURES-020,Hybrid Instrument Textures: Ensemble,Liquid Ensemble Resonance,playable,ensemble;liquid;resonance;playable;low-pass;triangle;organ;plucked;decaying
+TRI-HYBRID_INSTRUMENT_TEXTURES-021,Hybrid Instrument Textures: Piano-Pad,Astral Piano-Pad Memory,playable,piano-pad;astral;memory;playable;low-pass;sine;organ;deep;dark;slow-attack;sustained;vibrato;moving;spacious;reverberant
+TRI-HYBRID_INSTRUMENT_TEXTURES-022,Hybrid Instrument Textures: String-Lead,Deep String-Lead Motion,playable,string-lead;deep;motion;playable;band-pass;noise;saw;vibrato;moving;echoing
+TRI-HYBRID_INSTRUMENT_TEXTURES-023,Hybrid Instrument Textures: Brass-Pad,Silver Brass-Pad Pulse,playable,brass-pad;silver;pulse;playable;high-pass;sine;square;vibrato;moving;echoing
+TRI-HYBRID_INSTRUMENT_TEXTURES-024,Hybrid Instrument Textures: Guitar-Bell,Soft Guitar-Bell Cascade,playable,guitar-bell;soft;cascade;playable;high-pass;organ;square;spacious;reverberant
+TRI-HYBRID_INSTRUMENT_TEXTURES-025,Hybrid Instrument Textures: Choir-Key,Fractured Choir-Key Tide,playable,choir-key;fractured;tide;playable;low-pass;saw;sine
