@@ -39,13 +39,44 @@ void ArtLookAndFeel::drawRotarySlider (Graphics& g, int x, int y, int w, int h, 
     g.fillEllipse (Rectangle<float> (th * 2.f, th * 2.f).withCentre ({ c.x + r * std::sin (ang), c.y - r * std::cos (ang) }));
 }
 
-void ArtLookAndFeel::drawWhiteNote (MidiKeyboardComponent&, Graphics& g, int, Rectangle<float> a, bool down, bool, Colour, Colour)
+juce::Rectangle<float> ArtKeyboard::keyRect (int note) const
 {
-    if (down) { g.setColour (cyan.withAlpha (0.45f)); g.fillRect (a.reduced (1.f, 0.f)); }
+    const float ww = (float) getWidth() / (float) numWhite;
+    int wi = 0;
+    for (int n = firstNote; n < note; ++n) if (! isBlack (n)) ++wi;
+    if (! isBlack (note)) return { (float) wi * ww, 0.f, ww, (float) getHeight() };
+    return { (float) wi * ww - ww * 0.3f, 0.f, ww * 0.6f, (float) getHeight() * 0.62f };
 }
-void ArtLookAndFeel::drawBlackNote (MidiKeyboardComponent&, Graphics& g, int, Rectangle<float> a, bool down, bool, Colour)
+
+int ArtKeyboard::noteAt (juce::Point<float> p) const
 {
-    if (down) { g.setColour (violet.withAlpha (0.7f)); g.fillRect (a); }
+    for (int n = firstNote; n <= lastNote; ++n) if (isBlack (n) && keyRect (n).contains (p)) return n;
+    for (int n = firstNote; n <= lastNote; ++n) if (! isBlack (n) && keyRect (n).contains (p)) return n;
+    return -1;
+}
+
+void ArtKeyboard::press (const juce::MouseEvent& e)
+{
+    const int n = noteAt (e.position);
+    if (n == down) return;
+    release();
+    if (n >= 0) { state.noteOn (1, n, 0.8f); down = n; }
+    repaint();
+}
+
+void ArtKeyboard::release()
+{
+    if (down >= 0) { state.noteOff (1, down, 0.f); down = -1; }
+}
+
+void ArtKeyboard::paint (juce::Graphics& g)
+{
+    for (int n = firstNote; n <= lastNote; ++n)
+        if (state.isNoteOnForChannels (0xffff, n))
+        {
+            g.setColour (isBlack (n) ? violet.withAlpha (0.7f) : cyan.withAlpha (0.45f));
+            g.fillRect (keyRect (n));
+        }
 }
 
 ArtKnob::ArtKnob()
@@ -67,7 +98,7 @@ void ArtToggle::paintButton (Graphics& g, bool, bool)
 // ---------------------------------------------------------------- editor
 TranceEditor::TranceEditor (TranceProcessor& p)
     : AudioProcessorEditor (&p), proc (p),
-      keyboard (p.keyboardState, MidiKeyboardComponent::horizontalKeyboard)
+      keyboard (p.keyboardState)
 {
     setLookAndFeel (&lnf);
     setOpaque (true);
@@ -91,16 +122,6 @@ TranceEditor::TranceEditor (TranceProcessor& p)
     nextPreset.onClick = [this] { stepPreset (+1); };
     addAndMakeVisible (prevPreset); addAndMakeVisible (nextPreset);
 
-    keyboard.setAvailableRange (24, 96);                      // C1..C7 = 43 white keys, matches the artwork
-    keyboard.setScrollButtonsVisible (false);
-    keyboard.setBlackNoteLengthProportion (0.62f);
-    keyboard.setWantsKeyboardFocus (false);
-    for (int id : { MidiKeyboardComponent::whiteNoteColourId, MidiKeyboardComponent::blackNoteColourId,
-                    MidiKeyboardComponent::keySeparatorLineColourId, MidiKeyboardComponent::mouseOverKeyOverlayColourId,
-                    MidiKeyboardComponent::keyDownOverlayColourId, MidiKeyboardComponent::textLabelColourId,
-                    MidiKeyboardComponent::shadowColourId })
-        keyboard.setColour (id, Colours::transparentBlack);
-    keyboard.setOpaque (false);
     addAndMakeVisible (keyboard);
 
     zoomPct = jlimit (40, 150, (int) proc.apvts.state.getProperty ("zoom", 60));
@@ -129,7 +150,6 @@ void TranceEditor::resized()
     for (const auto& t : kToggles) { toggles[i++]->setBounds (scaled (t.cx - t.r, t.cy - t.r, t.r * 2.f, t.r * 2.f)); }
     prevPreset.setBounds (scaled (80, 34, 36, 32));
     nextPreset.setBounds (scaled (415, 34, 36, 32));
-    keyboard.setKeyWidth (1416.f / 43.f * s);
     keyboard.setBounds (scaled (230, 840, 1416, 88));
 
     const int bh = roundToInt (BAR * s);

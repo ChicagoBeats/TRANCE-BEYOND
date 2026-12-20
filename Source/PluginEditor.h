@@ -7,10 +7,30 @@ class ArtLookAndFeel : public juce::LookAndFeel_V4
 {
 public:
     void drawRotarySlider (juce::Graphics&, int x, int y, int w, int h, float pos, float start, float end, juce::Slider&) override;
-    void drawWhiteNote (juce::MidiKeyboardComponent&, juce::Graphics&, int midiNoteNumber, juce::Rectangle<float> area, bool isDown, bool isOver,
-                        juce::Colour lineColour, juce::Colour textColour) override;
-    void drawBlackNote (juce::MidiKeyboardComponent&, juce::Graphics&, int midiNoteNumber, juce::Rectangle<float> area, bool isDown, bool isOver,
-                        juce::Colour noteFillColour) override;
+};
+
+class ArtKeyboard : public juce::Component, private juce::MidiKeyboardStateListener, private juce::AsyncUpdater
+{
+public:
+    explicit ArtKeyboard (juce::MidiKeyboardState& s) : state (s) { state.addListener (this); setOpaque (false); }
+    ~ArtKeyboard() override { state.removeListener (this); cancelPendingUpdate(); }
+    void paint (juce::Graphics&) override;
+    void mouseDown (const juce::MouseEvent& e) override { press (e); }
+    void mouseDrag (const juce::MouseEvent& e) override { press (e); }
+    void mouseUp (const juce::MouseEvent&) override { release(); repaint(); }
+    static constexpr int firstNote = 24, lastNote = 96, numWhite = 43;   // C1..C7, matches the artwork
+
+private:
+    static bool isBlack (int note) { static const bool k[12] = { 0,1,0,1,0,0,1,0,1,0,1,0 }; return k[(note - firstNote) % 12]; }
+    juce::Rectangle<float> keyRect (int note) const;
+    int noteAt (juce::Point<float> p) const;
+    void press (const juce::MouseEvent& e);
+    void release();
+    void handleNoteOn (juce::MidiKeyboardState*, int, int, float) override { triggerAsyncUpdate(); }
+    void handleNoteOff (juce::MidiKeyboardState*, int, int, float) override { triggerAsyncUpdate(); }
+    void handleAsyncUpdate() override { repaint(); }
+    juce::MidiKeyboardState& state;
+    int down = -1;
 };
 
 class ArtKnob : public juce::Slider
@@ -67,7 +87,7 @@ private:
     juce::OwnedArray<ArtToggle> toggles;
     juce::OwnedArray<juce::ButtonParameterAttachment> toggleAtt;
     HitArea prevPreset, nextPreset;
-    juce::MidiKeyboardComponent keyboard;
+    ArtKeyboard keyboard;
 
     juce::Rectangle<int> optionsRect, qualityRect, zoomRect;
     juce::String readout;
