@@ -1,0 +1,29 @@
+{
+ "schema_version": "1.0",
+ "preset_id": "trance-cpp-lead-warm-soul-0001",
+ "name": "Warm Soul Lead (C++ core reference patch)",
+ "version": 1,
+ "status": "rendered",
+ "creation_type": "new",
+ "instrument_family": "lead",
+ "subfamily": "mono-legato analog-style",
+ "genre_tags": ["Neo-Soul", "Contemporary R&B", "Quiet Storm"],
+ "sonic_identity": {"description": "Design target from the supplied brief: warm rounded saw+triangle lead, delayed vibrato, legato glide. Not auditioned.", "brightness": "moderate-low", "transient": "soft", "sustain": "held while key down", "motion": "delayed vibrato + analog drift"},
+ "synthesis": {
+  "primary_engine": "subtractive (Source/dsp/SynthCore.h)",
+  "secondary_engines": [],
+  "oscillator_or_source_configuration": {"wave": "saw", "wave2": "triangle", "osc2Level": 0.7, "osc2Cents": 6, "unison": 2, "detuneCents": 5, "stereoSpread": 0.35, "drift": 0.25, "subLevel": 0.05},
+  "filter_configuration": {"type": "SVF low-pass", "cutoffHz": 2600, "resonance": 0.22, "drive": 1.0, "envAmtOct": 0.35, "keyTrack": 0.4},
+  "envelope_configuration": {"amp": {"A_s": 0.035, "D_s": 0.65, "S": 0.82, "R_s": 0.85}, "filter": {"A_s": 0.02, "D_s": 0.5, "S": 0.4, "R_s": 0.6}},
+  "modulation_matrix": [
+   {"src": "vibrato LFO", "dst": "pitch", "rateHz": 4.8, "cents": 9, "delay_s": 0.45, "fade_s": 0.4},
+   {"src": "aftertouch", "dst": "vibrato depth", "cents": 10},
+   {"src": "aftertouch", "dst": "cutoff", "octaves": 0.5}]},
+ "performance": {"polyphony": 1, "mono_legato": true, "glide_ms": 60, "pitch_bend_range": 2, "velocity_mapping": ["gain 0.25..1.0"], "modwheel_mapping": [], "aftertouch_mapping": ["vibrato depth", "cutoff"]},
+ "effects": {"routing": ["tube saturator 5 dB mix .6", "chorus 3 voices mix .28", "tape delay 375 ms fb .32 mix .2", "FDN reverb rt60 1.9 s mix .22", "imager width 1.15"], "dry_wet": "per-effect mix", "output_gain_db": 0.0, "latency_samples": 15},
+ "audio_assets": {"samples": [], "impulse_responses": [], "licenses_or_provenance": ["no external audio used"]},
+ "quality": {"render_status": "rendered (warm_soul_lead_demo_*.wav)", "listening_status": "not-auditioned", "loudness_matched_ab": true, "mono_checked": false, "clipping_checked": true, "notes": ["numeric tests only: vibrato delay, aftertouch, legato, block-size independence", "bass mono-compat not measured on the full patch"]},
+ "compatibility": {"sample_rate_support": ["44100", "48000", "96000 (core tests)"], "plugin_formats": [], "host_tests": []},
+ "resources": {"estimated_cpu": "core only: ~2% of one core for the FX chain at 48 kHz (measured); voice cost not measured for this patch", "estimated_memory_mb": null},
+ "history": {"parent_preset_id": null, "changes": ["v1 created from tests/lead_tests.cpp warmSoulLead()"], "created_at": "2026-12-19"}
+}
