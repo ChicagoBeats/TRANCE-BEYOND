@@ -1,0 +1,528 @@
+TRUE R&B
+CLAUDE MASTER REFERENCE-TO-SYNTH SOUND-DESIGN SPECIFICATION
+Version 1.0 — Reference inventory and reconstruction instructions
+
+PURPOSE
+=======
+Build a dedicated TRUE R&B sound department inside the user's synthesizer platform.
+The target is a scalable sound-design system capable of producing millions of genuinely
+different, musically useful R&B/Neo-Soul sounds. Do not generate millions of superficial
+renames or near-identical patches. Build sound engines, source definitions, articulations,
+modulation systems, effect chains and measurable variation controls.
+
+IMPORTANT SOURCE-PROVENANCE NOTE
+================================
+This document uses the source names and observations that are actually established in the
+available project context. The original source videos, screenshots, and sound-bank archives
+are NOT currently present as accessible attachments in this working session. The only files
+currently accessible here are the previously generated OCCURRING warm/piccolo prototype
+files. Therefore:
+
+- Do not claim that every source video or every sound has already been auditioned.
+- Do not invent preset names, parameter values, audio characteristics, or plugin settings.
+- Treat any unverified sound family below as a reconstruction target or research queue,
+  not as a confirmed sound heard in the source media.
+- When the user reattaches the original media, perform a complete frame-by-frame and
+  audio-by-audio inventory, then append one record for every visible preset and every
+  distinct audible sound. Preserve exact spellings and timestamps.
+- The known exact preset name from the prior reference review is OCCURRING, shown in
+  Wave Leads PRO at approximately 1:06. The user describes its audible identity as a
+  synthesizer lead blended with a piccolo-flute-like tone. This is the first priority target.
+- The earlier context identified Wave Pads PRO, AMOR Serum bank, City Hunter Serum bank,
+  and a TRANCE project ZIP as source groups. Their individual preset names and complete
+  audio contents have not been verified from source media in this session.
+
+SOURCE INVENTORY — KNOWN REFERENCES
+===================================
+1. Wave Leads PRO
+   - Source role: lead sound reference.
+   - Exact visible preset: OCCURRING.
+   - Approximate source position: video time 1:06.
+   - User's auditory description: a lead and a piccolo flute.
+   - User feedback: the lead/piccolo hybrid approximation was closer than the earlier
+     warm-only or piccolo-only attempts.
+   - Required target: combine the warm synth lead foundation with the bright piccolo-like
+     upper voice; use reverb similar in character to the reference.
+   - Instrument behavior: indefinite sustain while MIDI key is held; note-off must trigger
+     a user-controllable release. Never make a finite one-shot sample that simply fades out
+     while the key remains held.
+   - Visible UI details previously described: Legato mode and pitch modulation controls
+     were visible. Do not infer hidden oscillator types or exact knob values from this.
+   - Status: first target identified; exact original patch settings remain unknown.
+
+2. Wave Pads PRO
+   - Source role: pad and sustained atmospheric sound reference.
+   - A pad-oriented interface was visible in prior review.
+   - Previously described controls included envelope and cutoff shaping, reverb/delay
+     and performance controls. Treat these as visible UI observations only; verify from
+     the original screenshot/video before recording exact labels or settings.
+   - Individual preset names and audible patch list: pending source-media review.
+
+3. AMOR Serum bank
+   - Source role: R&B, Trap, PluggnB and related electronic production references.
+   - Previously identified one EP-style preset in the bank/video context.
+   - Exact preset name, audio timestamp, oscillator/wavetable settings and effect chain:
+     pending source-media review.
+
+4. City Hunter Serum bank
+   - Source role: Plug, PluggnB, R&B and bell-like sound references.
+   - Previously identified a bell-style sound in the bank/video context.
+   - Exact preset name, audio timestamp, oscillator/wavetable settings and effect chain:
+     pending source-media review.
+
+5. TRANCE project ZIP
+   - Source role: existing synth/project and preset-system reference.
+   - Previously mentioned a short pad demo of approximately six seconds.
+   - The full archive and sound inventory are not accessible in the current working session.
+   - Do not infer that the project is an R&B sound bank; inspect it for reusable engine,
+     modulation, preset organization and any relevant sound-design ideas.
+
+6. Additional synthesizer and sound-design references named by the user in earlier work
+   - Virtual Wavs Kinetic 2
+   - Virtual Wavs Mixed Emotions
+   - STS-33, STS-26, STS-24
+   - Key Solutions Traveler
+   - Fraction
+   - DUNE 3
+   - Hive 2
+   - VPS Avenger
+   - Serum 2
+   - Phase Plant 1 and 2
+   - Omnisphere 3
+   - Zebralette 2
+   - SoundSpot UNION
+   - The Tiger by HG Fortune
+   - HG Fortune space-synth instruments including Altair 4, Alien Space Weaver,
+     ScapesWizard and Astral Dreamer
+   These are user-named reference instruments, not verified sources for the current
+   supplied video set. Use them as sonic/technical reference categories only. Do not
+   falsely attribute any sound or preset to them without the relevant source.
+
+REFERENCE CAPTURE PROTOCOL — REQUIRED WHEN MEDIA IS PROVIDED
+============================================================
+For EVERY supplied video:
+1. Inspect the entire video, not only the opening or selected timestamp.
+2. Extract and inspect frames at every preset change and whenever a plugin page changes.
+3. Record the exact plugin/instrument name, bank name, visible preset name, category,
+   page or mode, and timestamp.
+4. Extract audio continuously and segment it by distinct sound demonstration.
+5. Identify whether each demonstration is a single note, chord, phrase, arpeggio, sequence,
+   layered patch, or effect transition.
+6. Record the note range and register if identifiable; do not assume pitch from timbre.
+7. Separate the dry source from audible effects when the video provides a dry/wet comparison.
+8. Analyze the sound's attack, transient, sustain, release, spectral brightness, harmonic
+   density, pitch stability, vibrato, movement, stereo width, reverb, delay and note-off
+   behavior.
+9. Note whether the demonstrator changes a preset, plays a new note, adjusts a knob, or
+   changes a performance mode.
+10. Make one reference record for each distinct preset/sound. If one preset is demonstrated
+    in several phrases, keep one preset record with multiple audition timestamps.
+11. Capture screenshots or crop evidence of preset names. Preserve spelling, capitalization
+    and punctuation.
+12. Never invent unreadable names. Mark them [unreadable] and request a clearer frame.
+13. Assign a confidence score to each observation: confirmed, probable, or uncertain.
+14. Preserve a link between each sound-design specification and its source video/timecode.
+
+For each reference, produce this record:
+- Reference ID
+- Source filename
+- Plugin/instrument
+- Bank
+- Exact preset name (as displayed)
+- Genre/style attribution (confirmed or inferred, label which)
+- Video timestamp(s)
+- Sound role (keys, EP, bell, pluck, lead, pad, bass, vocal, texture, FX, etc.)
+- Musical demonstration (single note/chord/phrase/arp)
+- Pitch/register if known
+- Timbre and harmonic description
+- Attack/transient
+- Sustain/decay/release
+- Pitch behavior and vibrato
+- Modulation/movement
+- Stereo image and spatial depth
+- Reverb type/size/density/tail
+- Delay type/time/feedback
+- Distortion/saturation/chorus/phaser/filter effects
+- Performance behavior (legato, glide, velocity, aftertouch, MPE, etc.)
+- Best-fit synthesis method(s)
+- Exact reconstruction plan
+- What is unknown or needs a better source recording
+- Confidence and validation status
+
+FIRST PRIORITY RECONSTRUCTION
+=============================
+
+REFERENCE: Wave Leads PRO — OCCURRING
+STYLE: TRUE R&B / Neo-Soul-compatible expressive synth lead
+SOURCE POSITION: approximately 1:06
+IDENTITY: warm electronic lead plus piccolo-flute-like upper voice
+USER CONFIRMATION: user said the lead/piccolo hybrid sounded closer; requested combining it
+with the original warm synth version and adding the reference-like reverb.
+IMPORTANT: Do not describe this as a confirmed exact recreation. It is a target specification.
+
+A. SOURCE ARCHITECTURE
+---------------------
+Build two independently controllable but musically integrated tonal components:
+
+LAYER 1 — WARM SYNTH LEAD FOUNDATION
+- A stable, centered fundamental.
+- Rounded lower-mid body with restrained second and third harmonics.
+- Smooth upper-harmonic rolloff; avoid brittle or excessively buzzy tone.
+- Slight analog-style saturation or gentle waveshaping, controlled to avoid audible clipping.
+- Sustain-capable oscillator or wavetable source; not a transient-only sample.
+- Maintain a clear lead identity when the piccolo layer is muted.
+- Keep the core mono-compatible and centered; width should come primarily from ambience
+  and carefully controlled upper-layer stereo treatment.
+
+LAYER 2 — PICCOLO / WHISTLE CHARACTER
+- Bright, narrow, focused upper voice with a flute-like or piccolo-like whistle quality.
+- Stronger upper partial definition than the warm layer, but not piercing.
+- Very subtle breath/noise component, mostly during note onset; do not leave constant hiss.
+- Slightly softer or delayed entrance relative to the lead foundation if this improves the
+  impression of a second voice blooming into the note.
+- Pitch must track the played note accurately.
+- Avoid turning this into a literal orchestral piccolo sample unless a later reference proves
+  that the original uses a sampled flute. First implement it as a synthesized harmonic layer.
+- Make the piccolo layer's level, harmonic emphasis, brightness, breath, envelope and
+  vibrato independently adjustable.
+
+B. SYNTHESIS OPTIONS
+--------------------
+Preferred first implementation:
+- Two or more high-quality oscillators or a hybrid oscillator plus a dedicated upper layer.
+- Use additive partial control, wavetable shaping, or carefully selected pulse/saw/sine blends
+  to create the lead and piccolo components.
+- Consider a sine/triangle-rich foundation with controlled second/third harmonics for warmth.
+- For the piccolo component, use a narrow harmonic spectrum with upper partial emphasis,
+  gentle formant-like spectral shaping, and optional low-level filtered noise at attack.
+- If the engine supports physical modeling or modal synthesis, test a flute/air-column-inspired
+  resonator as an alternate piccolo source. Do not require it if the synthesized layer matches
+  more closely.
+- Avoid simple sample stacking as the only method; preserve fully synthesized operation.
+
+C. ENVELOPES AND PERFORMANCE
+----------------------------
+- Smooth, controlled attack; avoid a sharp pluck transient.
+- Sustain level must remain stable indefinitely while a MIDI key is held.
+- Release begins only on MIDI note-off and must be adjustable.
+- Implement legato behavior: overlapping notes should transition without unintended retrigger
+  if legato mode is enabled.
+- Pitch glide/portamento must be optional and controlled by performance mode.
+- Velocity should influence expression (brightness, layer balance, or attack) without making
+  low-velocity notes disappear.
+- Add optional aftertouch/MPE control for vibrato depth, brightness, piccolo-layer level,
+  and expression.
+- Vibrato should be delayed or fade in after note onset; keep depth shallow and musical.
+- Do not apply a permanent pitch wobble to the whole sound.
+
+D. FILTER AND TONE SHAPING
+--------------------------
+- Warm layer: gentle low-pass or tilt shaping to retain body and soften excessive upper
+  harmonics without making the tone dull.
+- Piccolo layer: focused band-pass/formant-style emphasis or a controlled high-frequency
+  shelf; avoid narrow resonances that whistle painfully.
+- Provide independent layer filters plus a shared post-layer tone control.
+- Keep the lead's fundamental present when reverb is increased.
+
+E. REVERB AND SPACE
+-------------------
+- Recreate a spacious, smooth, diffuse reverb impression rather than an obvious tempo echo.
+- Use early reflections feeding a dense late-reverb field.
+- Provide pre-delay, decay time, size, diffusion, damping, width and wet/dry controls.
+- Preserve direct sound definition; do not wash out the piccolo articulation.
+- If the reference contains stereo width, use decorrelated reverb returns while keeping
+  low frequencies and the fundamental centered.
+- Add a separate optional delay module, but do not confuse delay repeats with the reverb tail.
+- Make effect parameters independently controllable and automatable.
+
+F. REQUIRED PERFORMANCE TESTS
+-----------------------------
+1. Hold a single note for at least 30 seconds: sustain must remain steady without a sample
+   ending, automatic fade, clicks or modulation drift.
+2. Release the key: release envelope must begin and decay naturally.
+3. Play legato intervals: verify transitions and glide behavior.
+4. Play low, middle and high registers: piccolo layer must not become shrill or vanish.
+5. Compare dry and wet: dry tone must retain the warm-lead/piccolo identity; reverb should
+   add the spacious reference-like field.
+6. Compare layer solo/mute: warm lead alone, piccolo alone, combined.
+7. Test mono compatibility and phase coherence.
+8. Compare against the source recording using loudness-matched A/B, spectrogram, harmonic
+   envelope, pitch trajectory, attack/release timing and stereo correlation.
+9. Do not declare a match until listening tests support it.
+
+G. REFERENCE MATCHING / ITERATION
+---------------------------------
+- First match the source's steady-state harmonic envelope and relative lead/piccolo balance.
+- Then match attack shape, onset timing, vibrato depth/rate, and any legato transition.
+- Then match reverb size, pre-delay, diffusion, damping, stereo width and decay.
+- Make small, controlled parameter changes and keep versioned A/B snapshots.
+- Use the same note and similar velocity as the reference whenever identifiable.
+- Do not overfit to one recording's room, video compression, keyboard, or recording chain.
+- If source audio is mixed with other instruments, mark uncertain features rather than
+  treating them as properties of the preset.
+
+OTHER TRUE R&B SOUND FAMILIES — DESIGN TARGETS
+==============================================
+The following are sound-family targets and genre associations to guide the engine. Except for
+the specifically identified OCCURRING target and the limited prior observations in the source
+inventory, these are NOT claims that every named sound was heard in the videos. Claude should
+build them as expandable families, then use source media to tune each one.
+
+1. ELECTRIC PIANO / NEO-SOUL KEYS
+- Bell-like tine EP: struck transient, inharmonic tine partials, warm body, gentle tremolo.
+- Rhodes-style soft keys: rounded attack, woody/electric body, subtle tine sparkle, warm chorus.
+- Suitcase-style EP: stereo tremolo/panning, mellow midrange, soft transient.
+- Wurlitzer-like EP: reed-like bite, slightly gritty midrange, controlled bark.
+- Muted/felt electric keys: softened attack, close intimate tone, reduced upper partials.
+- Glassy digital EP: clean transient, bell partials, controlled shimmer.
+- Soul/gospel keys: expressive velocity, richer body, optional chorus and room reverb.
+- Neo-Soul chord keys: realistic chord voicing, smooth voice leading, sustain and release.
+Synthesis: physical/modal tine or reed resonators, additive partials, sampled multisamples as
+optional source, convolution/body resonance, velocity-dependent transient and decay.
+
+2. PIANO / ACOUSTIC-INSPIRED KEYS
+- Warm grand, felt piano, soft upright, intimate room piano, dark cinematic piano,
+  bright pop piano, detuned vintage piano, prepared/evolving piano.
+Synthesis: multisampled piano with velocity layers and round robins where realism is needed;
+physical modeling/modal resonance for synthesized variants; sympathetic string resonance,
+damper/pedal behavior, hammer transient, key-off noise as optional details.
+
+3. BELL / MALLET / GLASS
+- Soft bell, glass bell, crystal tine, muted mallet, metallic bell, digital chime,
+  warm bell-pluck, shimmering bell pad.
+Synthesis: modal/inharmonic partial banks, FM, additive synthesis, resonator banks,
+transient shaping and controlled inharmonicity. Avoid all presets becoming the same bright ping.
+
+4. PLUCKS
+- Rounded pluck, muted pluck, liquid pluck, rubbery pluck, glass pluck, digital pluck,
+  soft synth guitar, short FM pluck, bell-pluck hybrid.
+Synthesis: fast decay envelope, low or zero sustain where appropriate, velocity-sensitive
+transient, filtered noise/pluck excitation, resonator or FM body, optional delay.
+
+5. LEADS
+- Warm expressive lead, piccolo hybrid lead, glass lead, whistle lead, hollow lead,
+  nasal lead, soft analog lead, liquid portamento lead, vocal-like lead, bright digital lead.
+Synthesis: multi-oscillator or additive/wavetable sources, expressive envelopes, optional
+legato glide, delayed vibrato, filter expression, controlled saturation and reverb.
+
+6. PADS / ATMOSPHERIC KEYS
+- Warm velvet pad, dreamy pad, airy pad, choir-like pad, soft analog pad, evolving pad,
+  glass pad, dark pad, celestial pad, vintage digital pad.
+Synthesis: multi-voice unison, slow attack/release, evolving spectral modulation, chorus,
+  diffuse reverb, granular/spectral layers when required. Pads must remain musically playable.
+
+7. BASS
+- Round electric bass synth, warm sub, smooth analog bass, Reese-style bass, melodic bass,
+  soft 808, sustained sub, plucked synth bass, gospel/R&B bass foundation.
+Synthesis: clean sub oscillator, harmonically rich body layer, envelope-controlled transient,
+  saturation for translation, mono low-end management, glide/legato options.
+
+8. VOCAL / CHOIR / FORMANT
+- Breath-like vowel pad, airy choir, synthetic oo/ah layers, vocoder-style harmony,
+  wordless vocal atmosphere, formant lead, soft humanized choir.
+Synthesis: formant filters, vocoder, sampled choir layers, additive vowel spectra,
+  granular vocal textures, pitch/formant movement. Keep vocal textures non-lyrical unless
+  the user supplies lyrics or requests otherwise.
+
+9. GUITAR / PLUCKED STRING HYBRIDS
+- Muted electric guitar-like synth, clean chorus guitar texture, nylon-like pluck,
+  harmonic guitar pad, soft picked strings.
+Synthesis: physical string models, waveguide/pluck excitation, sampled articulation layers,
+  resonator/body modeling, pick transient and fret/noise controls.
+
+10. TEXTURAL / EXPERIMENTAL R&B
+- Liquid movement, reversed swells, granular keys, spectral haze, filtered vocal fragments,
+  shimmering sustained textures, evolving chord beds.
+Synthesis: granular, spectral, wavetable, convolution, modulation matrix, time stretching,
+  spectral freeze and controlled feedback. Keep musical pitch and key tracking when playable.
+
+GENRE AND PRODUCTION TAGS
+=========================
+Use genre tags as metadata and sound-design context, not as rigid preset silos:
+- Contemporary R&B
+- Alternative R&B
+- Neo-Soul
+- Classic Soul
+- Gospel R&B
+- Contemporary Gospel
+- Traditional Gospel
+- Quiet Storm
+- New Jack Swing
+- Smooth Soul
+- Trap Soul
+- Future R&B
+- Bedroom R&B
+- Experimental R&B
+- Slow Jam
+- Plug
+- PluggnB
+- Melodic Trap
+- R&B-influenced Hip-Hop
+- Chicago Hip-Hop / Drill-adjacent melodic production
+- Lo-Fi Hip-Hop
+- Jazz Rap
+- Funk
+- P-Funk
+- Boogie
+- Synth-Funk
+- Ambient R&B
+- Dream Pop
+- Downtempo
+- Chillout
+- Contemporary Pop
+- Synth-Pop
+- Progressive Electronic / Trance (for compatible hybrid sounds)
+
+Do not infer genre solely from a plugin brand or preset name. Store genre confidence:
+- confirmed_by_source
+- inferred_by_audio
+- suggested_by_user
+- generated_style_target
+
+TRUE R&B ENGINE ARCHITECTURE — CLAUDE BUILD REQUIREMENTS
+========================================================
+Build a dedicated department with modular, extensible engines:
+
+1. TRUE KEYS ENGINE
+   Electric pianos, tine/reed models, piano, felt, muted and hybrid keys.
+2. TRUE LEAD ENGINE
+   Expressive monophonic/polyphonic leads, legato, glide, vibrato, layered timbres.
+3. TRUE PAD ENGINE
+   Warm, lush, evolving, atmospheric, vocal-like and spectral pads.
+4. TRUE PLUCK ENGINE
+   Bell, mallet, pluck, tine, glass, muted and hybrid plucked sounds.
+5. TRUE BASS ENGINE
+   Sub, analog, electric-bass-inspired, melodic, sustained and 808-adjacent basses.
+6. TRUE VOCAL ENGINE
+   Formant, vocoder, choir, vowel and breath-like synthesis.
+7. TRUE STRING ENGINE
+   Guitar-like plucks, bowed/plucked hybrids and string resonators.
+8. TRUE TEXTURE ENGINE
+   Granular, spectral, reverse, evolving and cinematic textures.
+9. TRUE SPACE / FX ENGINE
+   Reverb, delay, modulation, shimmer, movement and transitions.
+
+Every engine must expose:
+- independent source and layer controls
+- envelopes and articulation
+- filter/tone shaping
+- modulation matrix
+- velocity and performance response
+- per-engine randomizer with parameter locks
+- global randomizer with locks
+- A/B comparison, undo/redo and deterministic random seeds
+- complete preset/state recall
+- MIDI learn and host automation
+- clear dry/wet and layer solo/mute controls
+- CPU and voice management
+
+UNIVERSAL SOUND DEFINITION SCHEMA
+=================================
+Every reference-derived preset must be represented with structured metadata:
+
+{
+  "id": "unique_stable_id",
+  "name": "exact source preset name or newly authored name",
+  "source_plugin": "plugin name",
+  "source_bank": "bank name",
+  "source_video": "filename",
+  "source_timestamps": ["00:01:06"],
+  "source_preset_name_exact": true,
+  "genre_tags": ["Neo-Soul", "Contemporary R&B"],
+  "genre_confidence": "inferred_by_audio",
+  "sound_family": "Lead",
+  "sound_role": "Expressive hybrid lead",
+  "audible_description": "Detailed, specific description of what is heard",
+  "articulation": ["legato", "sustained"],
+  "pitch_behavior": "stable with subtle delayed vibrato",
+  "envelope_behavior": "soft attack, indefinite sustain, note-off release",
+  "stereo_behavior": "centered direct tone with spacious stereo reverb",
+  "synthesis_methods": ["additive", "wavetable", "subtractive"],
+  "layer_plan": [],
+  "modulation_plan": [],
+  "effect_chain": [],
+  "performance_mapping": {},
+  "reference_match_notes": [],
+  "unknowns": [],
+  "confidence": "probable",
+  "validation_status": "not_yet_auditioned"
+}
+
+Use JSON Lines or JSON records with strict validation. Never store invented original plugin parameter values as if they were measured.
+
+10,000,000 SOUND TARGET — GENERATION QUALITY RULES
+===================================================
+The ten-million target is a long-term generative capacity, not permission to pad the library.
+Create a combinatorial sound-design system where differences are perceptually meaningful:
+- source architecture
+- harmonic spectrum
+- transient and envelope shape
+- layer balance
+- filter/formant character
+- modulation trajectory
+- performance response
+- stereo/spatial field
+- reverb/delay character
+- articulation and register behavior
+- genre-specific voicing and musical utility
+
+A variation counts as unique only if a controlled listening test identifies a meaningful
+difference in timbre, behavior, articulation, or musical role. Do not count a name change,
+tiny random detune, imperceptible EQ movement, or superficial effect adjustment as a new sound.
+
+Implement:
+- perceptual duplicate detection using spectral, temporal, and embedding/audio-feature measures
+- parameter-space duplicate screening
+- loudness-matched A/B audition
+- automated rendering across representative notes and velocities
+- monophonic and polyphonic tests
+- long sustain and release tests
+- preset metadata and provenance checks
+- human listening approval for flagship reference matches
+- versioned batches and reproducible seeds
+
+PORTABILITY AND HOST REQUIREMENTS
+=================================
+- Offline/self-contained operation; no mandatory cloud service.
+- CPU-efficient operation, scalable voice management.
+- Windows 7/8 compatibility where feasible.
+- FL Studio 11 compatibility requires a VST2 build; provide VST3 separately for newer hosts.
+- Do not assume FL Studio 11 loads VST3.
+- Save complete state and presets; support MIDI learn and automation.
+- Build true DSP engines, not static mock UI or labels.
+- Separate sampled, synthesized and hybrid sound sources transparently.
+- Do not remove or overwrite existing user preset libraries. Add the TRUE R&B department
+  as an expansion and preserve all prior presets.
+
+DELIVERABLES CLAUDE MUST PRODUCE
+===============================
+1. TRUE R&B engine architecture and DSP implementation plan.
+2. Sound-family-specific synthesis engines and effect modules.
+3. A reference inventory with one entry for every source preset and sound demonstration.
+4. A sound-design specification for every distinct audible reference.
+5. A first reference-matched OCCURRING lead/piccolo patch.
+6. Rendered test WAVs for each reference-derived patch, with dry and wet versions.
+7. A/B comparison reports against the original source.
+8. Preset files with exact provenance, tags, articulation, and sound descriptions.
+9. Automated tests for sustained notes, note-off, legato, velocity, pitch range, stereo and CPU.
+10. A scalable generation pipeline toward 10,000,000 meaningful, non-duplicate sounds.
+11. A report distinguishing confirmed recreations, close approximations, and sounds awaiting
+    better source evidence.
+
+FINAL INSTRUCTION TO CLAUDE
+===========================
+Do not begin by generating millions of presets. First implement the TRUE R&B engine and
+reconstruct the reference sounds one at a time. Start with Wave Leads PRO — OCCURRING.
+Make its warm lead foundation and piccolo-like upper voice independently controllable, blend
+them into one coherent instrument, and match the reference-like reverb. Sustain indefinitely
+while the MIDI key is held; note-off triggers release.
+
+Then process every supplied video and archive from beginning to end. Capture every readable
+preset name and every distinct audible sound. Do not skip quiet sounds, short demonstrations,
+alternate presets, or sounds shown briefly. Produce an exact source ledger and a detailed
+sound-design recipe for each. If a source is unavailable or unclear, mark it as missing or
+uncertain instead of fabricating it. Use the references to build original compatible patches;
+do not redistribute proprietary factory preset files or claim access to hidden patch settings.
+
+The goal is maximum audible similarity supported by the evidence, plus a powerful original
+TRUE R&B sound-design engine capable of creating new sounds beyond the references.
