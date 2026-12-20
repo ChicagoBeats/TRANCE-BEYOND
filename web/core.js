@@ -65,7 +65,9 @@ function hpush(id,old){const l=HIS.u[HIS.u.length-1];if(l&&l[0]==id&&Date.now()-
 function undo(){const h=HIS.u.pop();if(!h)return say('Nothing to undo');HIS.r.push([h[0],gv(h[0]),0]);sv(h[0],h[1],true);say('Undo '+h[0].replace(/^x\d+:/,''))}
 function redo(){const h=HIS.r.pop();if(!h)return say('Nothing to redo');HIS.u.push([h[0],gv(h[0]),0]);sv(h[0],h[1],true)}
 /* ---------- performance: keys, wheels, hold, mono, arp, sequencer ---------- */
-const DOWN=new Set(),SUST=new Set(),rawNote=window.note,rawOff=window.off;let pbs=null,mws=null;
+const DOWN=new Set(),SUST=new Set(),_rn0=window.note,_ro0=window.off,
+// every engine note (keys, computer keyboard, arp, sequencer) is forwarded to the plugin host when running inside the DAW; the page's own audio is then skipped
+rawNote=n=>{if(window.__hostNote)window.__hostNote(n);if(!window.__TRANCE_HOST)_rn0(n)},rawOff=n=>{if(window.__hostOff)window.__hostOff(n);if(!window.__TRANCE_HOST)_ro0(n)};let pbs=null,mws=null;
 function mkSrc(){if(!ctx||pbs)return;pbs=ctx.createConstantSource();pbs.offset.value=0;pbs.start();mws=ctx.createConstantSource();mws.offset.value=0;mws.start();pbOff()}
 function pbOff(){if(!pbs)return;const t=ctx.currentTime,b=S.bend*(S.bend>=0?LS.bup:LS.bdn)*100+(LS.tune||0);pbs.offset.setTargetAtTime(b,t,.01);mws.offset.setTargetAtTime(S.modw*2400,t,.02)}
 function attach(n){if(!ctx)return;mkSrc();am();const v=voices[n];if(!v||v.__m)return;v.__m=1;v.nodes.forEach(x=>{try{if(x.detune)pbs.connect(x.detune)}catch(e){}});try{mws.connect(v.f.detune)}catch(e){}v.__w=v.nodes.slice();v.__f=v.f}

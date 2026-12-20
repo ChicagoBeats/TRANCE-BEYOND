@@ -108,6 +108,7 @@ TS.regIf=(k,name,skin,build)=>IFS[k]={name,skin,build};
 function bgloop(t){const c=$('bgc');if(!c||S.reduce||S.cur=='zen')return;const g=c.getContext('2d');g.clearRect(0,0,1672,941);if(!bg.length)for(let i=0;i<90;i++)bg.push([Math.random()*1672,Math.random()*941,Math.random()*1.8+.4,Math.random()*.25+.05,Math.random()*6]);
  g.fillStyle='#cdbbff';bg.forEach(p=>{p[1]-=p[3];if(p[1]<0)p[1]=941;g.globalAlpha=.35+.35*Math.sin(t/700+p[4]);g.beginPath();g.arc(p[0],p[1],p[2],0,7);g.fill()});g.globalAlpha=1}
 function loop(t){requestAnimationFrame(loop);if(!S.open||D.hidden)return;
+ if(window.__TRANCE_HOST){if(t-(loop.l||0)<30)return;loop.l=t}   /* plugin: 30 fps is plenty and halves idle CPU */
  if(typeof an!=='undefined'&&an){an.getByteFrequencyData(fd);an.getByteTimeDomainData(td);let m=0;for(let i=0;i<256;i+=2)m=Math.max(m,Math.abs(td[i]-128));LV+=((m/128*1.6)-LV)*(m/128*1.6>LV?.5:.08)}else{LV*=.9}
  LV=clamp(LV,0,1);bgloop(t);DR.forEach(f=>f(t));const c=$('cpuv');if(c&&t-(loop.t||0)>500){loop.t=t;c.textContent=Object.keys(voices).length+' voices'}}
 /* ---------- build the shell ---------- */
