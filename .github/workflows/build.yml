@@ -25,7 +25,16 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - run: cmake -B build -A x64
+      - name: Get WebView2 SDK
+        shell: bash
+        run: |
+          nuget install Microsoft.Web.WebView2 -Version 1.0.1823.32 -OutputDirectory pkg
+          WV2="$(pwd)/pkg/Microsoft.Web.WebView2.1.0.1823.32"
+          test -f "$WV2/build/native/x64/WebView2LoaderStatic.lib" || { echo "WebView2 lib missing"; find pkg -maxdepth 4; exit 1; }
+          echo "WV2=$WV2" >> "$GITHUB_ENV"
+      - name: Configure
+        shell: bash
+        run: cmake -B build -A x64 "-DWV2=$WV2"
       - run: cmake --build build --config Release
       - uses: actions/upload-artifact@v4
         with:
@@ -38,7 +47,16 @@ jobs:
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
-      - run: cmake -B build -A x64 -T v142
+      - name: Get WebView2 SDK
+        shell: bash
+        run: |
+          nuget install Microsoft.Web.WebView2 -Version 1.0.1823.32 -OutputDirectory pkg
+          WV2="$(pwd)/pkg/Microsoft.Web.WebView2.1.0.1823.32"
+          test -f "$WV2/build/native/x64/WebView2LoaderStatic.lib" || { echo "WebView2 lib missing"; find pkg -maxdepth 4; exit 1; }
+          echo "WV2=$WV2" >> "$GITHUB_ENV"
+      - name: Configure
+        shell: bash
+        run: cmake -B build -A x64 -T v142 "-DWV2=$WV2"
       - run: cmake --build build --config Release
       - uses: actions/upload-artifact@v4
         with:
