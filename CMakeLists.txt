@@ -27,6 +27,10 @@ target_sources(Trance PRIVATE
     Source/PluginProcessor.cpp
     Source/PluginEditor.cpp
     Source/Presets.h
+    Source/Banks.h
+    Source/TrinityBank.h
+    Source/UserLibrary.h
+    Source/PresetBrowser.h
     Source/Skins.h)
 
 # JUCE_WEB_BROWSER=0 : no WebView2, no browser, ever.
