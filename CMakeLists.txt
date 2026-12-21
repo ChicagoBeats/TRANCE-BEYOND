@@ -9,7 +9,7 @@ include(FetchContent)
 FetchContent_Declare(JUCE GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 7.0.12 GIT_SHALLOW ON)
 FetchContent_MakeAvailable(JUCE)
 
-juce_add_binary_data(TranceAssets SOURCES Assets/skin.jpg)
+juce_add_binary_data(TranceAssets SOURCES Assets/skin_1.jpg Assets/skin_2.jpg Assets/skin_3.jpg Assets/skin_4.jpg Assets/skin_5.jpg Assets/skin_6.jpg)
 
 juce_add_plugin(Trance
     COMPANY_NAME "Hazel Bandz"
@@ -26,7 +26,8 @@ juce_add_plugin(Trance
 target_sources(Trance PRIVATE
     Source/PluginProcessor.cpp
     Source/PluginEditor.cpp
-    Source/Presets.h)
+    Source/Presets.h
+    Source/Skins.h)
 
 # JUCE_WEB_BROWSER=0 : no WebView2, no browser, ever.
 target_compile_definitions(Trance PUBLIC

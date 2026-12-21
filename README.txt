@@ -9,6 +9,14 @@ Quality:  Low = 4 voices, 2 unison, reverb off, UI redraws 4x/sec
           Medium = 8 voices, 4 unison     High = 16 voices, 6 unison     Ultra = 32 voices, 8 unison
 Quality is saved with your project and is not changed by presets.
 
+Interfaces (skins): the Options bar has an "Interface" button with six looks, in this order:
+  1 Silver   2 Browser   3 CustomTone   4 Studio   5 Motion (default)   6 Traveler
+Artwork is Assets/skin_1.jpg ... skin_6.jpg (1672 x 941). Control positions for each are in Source/Skins.h.
+Every knob / fader / power button that has an equivalent in the engine is live on every interface and they all
+edit the same parameters, so switching interface never changes the sound. Reverb, chorus, phaser, delay and
+anything else the engine does not have yet is artwork only. The chosen interface is saved with the project.
+Faders show a cyan level line and cap on top of the baked handle (the baked handle itself cannot move).
+
 engine test (any PC with g++):  g++ -O2 -std=c++17 tools/engine_test.cpp -o engine_test && ./engine_test
 
 Custom animations (Options > Custom Animations): EVERYTHING IS OFF by default, so nothing moves on boot and the
