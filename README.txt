@@ -48,3 +48,51 @@ Presets: all presets live in Source/Presets.h. tools/preset_test.cpp checks ever
 
 Reverb: there is now a real Reverb amount parameter (default 0.16 = the old fixed level); presets carry their own.
 Preset tests also cover every bank:  g++ -O2 -std=c++17 tools/preset_test.cpp -o preset_test && ./preset_test
+
+BROWSER screen: the six painted tabs now work (Browser with search and User presets, Arpeggio, Modulation,
+Effects, Sequencer, Presets). Arp / sequencer / mono / glide / polyphony are not changed by loading presets.
+Still artwork only: Add Layer, Remove Layer, Split, reverb pre-delay, the Amp Modifier "on" button.
+
+LIBRARY (NEXUS5-style browser, new)
+  Sources:  8 banks ... Favorites, My Presets, History (last 100 loaded, saved between sessions), and your own Bookmark folders.
+  Right-click a preset: Add to bookmarks (pick or create a folder), Find similar sounds (100 closest in the same category,
+  searched over its first 4000 presets), Remove from this folder, Rename (My Presets).  Right-click a folder to delete it.
+  Type filter (top right): Bass / Lead / Pad / Pluck / Keys / Arp / Seq / Bells / FX. Rows show a type prefix (BA, LD, PD ...).
+  Footer: Bookmark current..., New folder..., Audition (plays a C major chord with the current sound).
+  PALACE (110,000 presets, 120 categories) and every other bank are listed as sources and searchable.
+  Files: <AppData>/Trance/history.txt, bookmarks.txt, favorites.txt.
+  Not compiled here: the first GitHub run is the first real compile of this change.
+
+=====================================================================================
+UPDATE (blend of the web preview + native library) - what changed in this zip
+  ENGINE (done, tested by tools/blend_test.cpp, runs on GitHub before every build):
+    * One-shot SAMPLER: .wav/.aif/.flac/.ogg (up to 30 s) plays on every key, pitched from middle C, blended with the
+      synth by "Sample Blend" (smpMix), "Sample Pitch" (smpTune), "Sample Loop" (smpLoop). Default OFF = old sounds unchanged.
+    * 8-MACRO FIELD from the web "Percentage Field": OPEN, CLOSE, DISTANCE, MOTION, FOG, WIDTH, SPACE, MEMORY, driven by
+      Field X / Field Y (+ Wander). Default OFF. Presets, the Library and Undo never touch these new settings.
+    * The six new parameters are host-automatable: smpMix smpTune smpLoop macroOn fieldX fieldY wander.
+  NOT YET (next step): the on-screen panel for them. Until then they are reachable as host parameters / automation only.
+  Not compiled here (no JUCE): the first GitHub run is the first compile of Processor changes.
+
+WHAT EACH INTERFACE DOES NOW (tabs in the top bar, Alt+1..6)
+  1 Silver      Faders + knobs: amp ADSR, filter ADSR faders, filter 1 on/env/cutoff, volume, reverb, chorus depth/rate,
+                delay feedback, saturation drive, pitch/mod wheels, 29-key keyboard. Reverb/chorus/phaser/delay switches live.
+  2 Browser     (Nexus 5 layout) preset browser + six live tabs: BROWSER (search, user presets), ARPEGGIO, MODULATION,
+                EFFECTS, SEQUENCER (16 steps), PRESETS. Filter modifier, amp modifier (pan, ADSR), master filter,
+                delay and reverb knobs, wheels, keyboard. Preset area details below.
+  3 CustomTone  Reverb / chorus / phaser / delay panels (power buttons live), main gain/ADSR faders/tune/octave,
+                filter Q + freq, LFO rate + depth, keyboard.
+  4 Studio      Same layout as CustomTone with the "by Hazel Bandz" artwork.
+  5 Motion      Envelope, LFO, sub (oct/fine), unison (detune/spread/voices), filter 1 + filter 2 (cutoff/res/drive/env),
+                master volume. Quality/size live in the top bar.
+  6 Traveler    Oscillator-style panel: fine tune, wave, unison, sub, filter 1/2, ADSR faders, detune/spread, master volume.
+  Every interface edits the SAME parameters, so switching never changes the sound.
+
+BROWSER (NEXUS 5) PRESET AREA - how it works
+  Sources column: banks (Factory, Trinity 500 authored, Zensphere/Tranquillity/Space/Fantasy Native, Original Fantasy,
+    Classic, PALACE and the other generated banks), Favorites, My Presets, History, your Bookmark folders.
+  Categories column: the categories of the chosen source.    Presets column: 100 per page ("< Previous 100 / Next 100 >").
+  Search box: type a word to search the whole category (first 20,000 presets, up to 200 hits); type a number to jump to that preset.
+  Click a preset to load it. Star = favorite. My Presets: Save as / Delete / Import / Export (files in <AppData>/Trance/Presets).
+  Mouse wheel over the preset name, < > buttons, or Left/Right arrows flip presets; Rnd = random generated preset; Undo/Redo.
+  Library button (or the preset name) opens the full-screen NEXUS5-style library on any interface.
