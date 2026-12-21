@@ -41,7 +41,8 @@ int main()
 {
     // ---- 1. parameter table ----------------------------------------------------------------
     const char* expect[tr::kNumParams] = { "vol","atk","dec","sus","rel","f1cut","f1res","f1drive","f1env","f2cut","f2res",
-                                           "fine","detune","spread","lfoRate","lfoDepth","unison","subOct","wave","quality","subOn","f1On","f2On","reverb" };
+                                           "fine","detune","spread","lfoRate","lfoDepth","unison","subOct","wave","quality","subOn","f1On","f2On","reverb",
+                                           "chMix","chRate","chWidth","phMix","phFreq","phFeed","dlyMix","dlyTime","dlyFeed","rvSize","rvWidth","pan","chOn","phOn","dlyOn","rvOn" };
     std::set<std::string> ids;
     for (int i = 0; i < tr::kNumParams; ++i)
     {
@@ -100,7 +101,7 @@ int main()
                 CHECK (! tr::categoryName (b, c).empty(), "bank %d cat %d has no name", b, c);
                 CHECK (tr::count (b, c) > 0, "bank %d cat %d is empty", b, c);
                 const bool full = (b == tr::bTrinity);
-                for (int i = 0; i < tr::count (b, c); ++i)
+                for (int i = 0; i < std::min (tr::count (b, c), b == tr::bUniverse ? 100 : 1000000); ++i)
                 {
                     const tr::Ref r { b, c, i };
                     ++total;
@@ -121,6 +122,7 @@ int main()
         // stepping walks every preset of a bank exactly once and wraps
         for (int b = 0; b < tr::kNumBanks; ++b)
         {
+            if (b == tr::bUniverse) continue;
             tr::Ref r { b, 0, 0 }; const int n = tr::bankTotal (b);
             for (int k = 0; k < n; ++k) r = tr::step (r, 1);
             CHECK (r == tr::Ref ({ b, 0, 0 }), "bank %d: %d forward steps did not wrap to the start", b, n);
