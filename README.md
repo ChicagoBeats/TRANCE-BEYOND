@@ -1,24 +1,17 @@
 # Trance (S1gns Of L1fe)
-JUCE VST3 + Standalone synth. **Version 0.2:** the plugin now runs the real C++ engine (`Source/dsp/SynthCore.h` + `Fx.h`) behind 57 automatable parameters,
-6 factory programs and saved state. The window is JUCE's generic parameter list (no custom skin yet). The Zensphere/Nexus/etc. interfaces and the preset banks
-still live only in the browser prototype (`trance-preview.html`); porting them is not done.
-
-**Not yet compiled by the author.** There is no JUCE in the authoring environment, so `Source/Plugin.cpp` has never been built; the first GitHub Actions run is its first
-compile. If the build fails, send the Actions log. The engine glue (`Source/PluginEngine.h`) IS tested: `g++ -O2 -std=c++17 tests/engine_tests.cpp -o t && ./t`.
-
-**Playing it:** MIDI in, stereo out. Pick a program (the host's preset list) or edit parameters. Supports pitch bend, sustain pedal, channel aftertouch, all-notes-off.
-Mod wheel and poly aftertouch are not mapped. Parameter changes apply per host block (fast automation may zipper). Reports 15 samples of latency; 8 s tail.
-
-**FL Studio 11:** it only hosts VST2. This project builds VST3 (and a Standalone .exe for testing without a host). A VST2 build needs the Steinberg VST2 SDK, which Steinberg no longer distributes.
+JUCE VST3 synth project. **Current status: build skeleton only** (16-voice saw synth, generic editor).
+The full Trance sound/FX/preset system is in trance-preview.html (browser prototype) and still has to be ported to C++.
+Source/Presets.h = Fantasy preset recipe (to be reused by the plugin).
 
 ## Build the Windows VST3 on GitHub (no local setup)
 1. Create a new GitHub repository.
 2. Upload everything in this folder (keep the .github/workflows folder).
-3. Open the repo's Actions tab, run "Build VST3" (or it runs on push). Wait ~10-15 min. Two jobs run: `dsp-tests` (Linux, no JUCE) and `win` (the plugin).
-4. Download the artifact "Trance-VST3-and-Standalone". Try `Standalone/Trance.exe` first (no DAW needed), then copy `Trance.vst3` to C:\Program Files\Common Files\VST3\ and rescan.
+3. Open the repo's Actions tab, run "Build VST3" (or it runs on push). Wait ~10-15 min.
+4. Open the finished run, download the artifact "Trance-VST3" (a zip containing Trance.vst3).
+5. Copy Trance.vst3 to C:\Program Files\Common Files\VST3\ and rescan plugins in your DAW.
 
 ## Windows 7/8
-Pinned to JUCE 6.1.6 with a static runtime, built on a current Windows runner. Not tested on Windows 7/8. If it fails to load there, send me the error.
+Pinned to JUCE 6.1.6 with a static runtime. Not tested on Windows 7/8. If the plugin fails to load there, send me the error.
 
 ---
 
@@ -41,12 +34,3 @@ Open `trance-preview.html` in Chrome or Edge. It starts in the interface suite; 
 
 ## PALACE bank (110,000 presets)
 Bank selector -> "PALACE", or the PALACE button (bottom right) for search/filters/favorites/preview. Rebuild with `python3 tools/assemble.py`; validate with `node tools/palace_validate.js`. See `PALACE_PLAN.md` for scope and gaps.
-
-## Interface (new)
-The plugin window now shows the full Trance HTML interface (ui/ui.html) inside Microsoft Edge WebView2.
-- Build needs the WebView2 NuGet package (the workflow installs it). Windows 7/8 users: install WebView2 Runtime v109.
-- Keys and controls in the interface drive the C++ engine through ui/shim.js -> Source/Plugin.cpp (TranceProcessor::fromUi).
-- Page audio is silenced; ALL sound comes from the C++ engine inside the DAW.
-- Only controls the C++ engine has are connected (oscillators 1-2, unison, filter, envelopes, LFO->cutoff, chorus, delay, reverb, saturation, master).
-  Other controls (oscillator 3, the other 17 effects, arp/seq sound, preset banks' extra parameters) are visible but silent until ported to C++.
-- If WebView2 is missing, the window shows an install message.
