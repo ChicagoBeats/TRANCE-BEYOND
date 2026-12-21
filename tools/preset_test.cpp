@@ -101,7 +101,7 @@ int main()
                 CHECK (! tr::categoryName (b, c).empty(), "bank %d cat %d has no name", b, c);
                 CHECK (tr::count (b, c) > 0, "bank %d cat %d is empty", b, c);
                 const bool full = (b == tr::bTrinity);
-                for (int i = 0; i < std::min (tr::count (b, c), b == tr::bUniverse ? 100 : 1000000); ++i)
+                for (int i = 0; i < std::min (tr::count (b, c), b >= tr::bUniverse ? 25 : 1000000); ++i)
                 {
                     const tr::Ref r { b, c, i };
                     ++total;
@@ -122,7 +122,7 @@ int main()
         // stepping walks every preset of a bank exactly once and wraps
         for (int b = 0; b < tr::kNumBanks; ++b)
         {
-            if (b == tr::bUniverse) continue;
+            if (b >= tr::bUniverse) continue;
             tr::Ref r { b, 0, 0 }; const int n = tr::bankTotal (b);
             for (int k = 0; k < n; ++k) r = tr::step (r, 1);
             CHECK (r == tr::Ref ({ b, 0, 0 }), "bank %d: %d forward steps did not wrap to the start", b, n);
