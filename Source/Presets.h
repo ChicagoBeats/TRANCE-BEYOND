@@ -14,7 +14,7 @@ enum ParamKind { kFloat, kInt, kChoice, kBool };
 // Order matters: it is the order parameters are registered with the host.
 enum ParamIndex { pVol, pAtk, pDec, pSus, pRel, pF1Cut, pF1Res, pF1Drive, pF1Env, pF2Cut, pF2Res,
                   pFine, pDetune, pSpread, pLfoRate, pLfoDepth, pUnison, pSubOct, pWave, pQuality,
-                  pSubOn, pF1On, pF2On, kNumParams };
+                  pSubOn, pF1On, pF2On, pReverb, kNumParams };
 
 struct ParamSpec { const char* id; const char* name; ParamKind kind; float lo, hi, def, skew; };
 
@@ -42,6 +42,7 @@ inline constexpr ParamSpec kSpecs[kNumParams] = {
     { "subOn",   "Sub On",             kBool,   0.f,     1.f,     1.f,     1.f   },
     { "f1On",    "Filter 1 On",        kBool,   0.f,     1.f,     1.f,     1.f   },
     { "f2On",    "Filter 2 On",        kBool,   0.f,     1.f,     0.f,     1.f   },
+    { "reverb",  "Reverb",             kFloat,  0.f,     1.f,     0.16f,   1.f   },
 };
 
 inline float clampParam (int i, float v)

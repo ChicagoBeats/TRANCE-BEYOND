@@ -5,10 +5,16 @@ using namespace juce;
 
 namespace
 {
-constexpr float DW = 1672.f, DH = 941.f, BAR = 40.f;   // design size of the artwork + new options strip above it
+constexpr float DW = 1672.f, DH = 941.f;               // design size of the artwork; the top bar has a fixed pixel height
 const Colour cyan { 0xff3fd8e0 }, violet { 0xffa06bff };
 
-const int kZooms[] = { 40, 50, 60, 75, 100, 125, 150 };
+const int kZooms[] = { 50, 60, 75, 100, 125, 150 };
+const char* const kSkinTabs[] = { "Silver", "Browser", "Custom Tone", "Studio", "Motion", "Traveler" };
+
+// computer keyboard layout (semitones above the octave base note): A W S E D F T G Y H U J K O L P
+struct KeyMap { char key; int semi; };
+const KeyMap kKeyMap[] = { {'A',0},{'W',1},{'S',2},{'E',3},{'D',4},{'F',5},{'T',6},{'G',7},{'Y',8},{'H',9},{'U',10},{'J',11},{'K',12},{'O',13},{'L',14},{'P',15} };
+constexpr int kNumKeyMap = 16;
 
 // Custom animations: everything here is OFF until the user switches it on in Options > Custom Animations.
 enum Tab { kTabMotion = 0 };
@@ -66,23 +72,35 @@ void ArtKeyboard::press (const juce::MouseEvent& e)
     const int n = noteAt (e.position);
     if (n == down) return;
     release();
-    if (n >= 0) { state.noteOn (1, n, 0.8f); down = n; }
+    if (n >= 0)
+    {
+        const float vel = juce::jlimit (0.35f, 1.f, 0.35f + 0.65f * e.position.y / juce::jmax (1.f, (float) getHeight()));   // lower on the key = harder
+        downSounding = juce::jlimit (0, 127, n + shift());
+        state.noteOn (1, downSounding, vel); down = n;
+    }
     repaint();
 }
 
 void ArtKeyboard::release()
 {
-    if (down >= 0) { state.noteOff (1, down, 0.f); down = -1; }
+    if (down >= 0) { state.noteOff (1, downSounding, 0.f); down = -1; downSounding = -1; }
 }
 
 void ArtKeyboard::paint (juce::Graphics& g)
 {
+    const int sh = shift();
     for (int n = firstNote; n <= lastNote; ++n)
-        if (live ? state.isNoteOnForChannels (0xffff, n) : n == down)
+    {
+        const int snd = juce::jlimit (0, 127, n + sh);
+        const bool lit = n == down
+                      || (computerNotes != nullptr && (*computerNotes)[(size_t) snd])
+                      || (live && state.isNoteOnForChannels (0xffff, snd));
+        if (lit)
         {
             g.setColour (isBlack (n) ? violet.withAlpha (0.7f) : cyan.withAlpha (0.45f));
             g.fillRect (keyRect (n));
         }
+    }
 }
 
 ArtKnob::ArtKnob()
@@ -104,24 +122,33 @@ void ArtToggle::paintButton (Graphics& g, bool, bool)
 // ---------------------------------------------------------------- editor
 TranceEditor::TranceEditor (TranceProcessor& p)
     : AudioProcessorEditor (&p), proc (p),
-      keyboard (p.keyboardState)
+      keyboard (p.keyboardState), browser (p)
 {
     setLookAndFeel (&lnf);
     setOpaque (true);
+    setWantsKeyboardFocus (true);
+    addMouseListener (this, true);           // so a click on any child still gives the editor the keyboard
     skinIndex = jlimit (0, skins::kNumSkins - 1, (int) proc.apvts.state.getProperty ("skin", 4));
 
     prevPreset.onClick = [this] { stepPreset (-1); };
     nextPreset.onClick = [this] { stepPreset (+1); };
     addAndMakeVisible (prevPreset); addAndMakeVisible (nextPreset);
 
+    keyboard.octaveShift = [this] { return proc.getOctave(); };
+    keyboard.computerNotes = &computerNotes;
     addAndMakeVisible (keyboard);
 
-    zoomPct = jlimit (40, 150, (int) proc.apvts.state.getProperty ("zoom", 60));
+    addChildComponent (browser);
+    browser.onClose = [this] { browser.setVisible (false); grabKeyboardFocus(); };
+
+    zoomPct = jlimit (50, 150, (int) proc.apvts.state.getProperty ("zoom", 60));
+    proc.setOctave ((int) proc.apvts.state.getProperty ("oct", proc.getOctave()));
     setResizable (false, false);
-    setSize (roundToInt (DW * zoomPct / 100.f), roundToInt ((DH + BAR) * zoomPct / 100.f));
+    setSize (roundToInt (DW * zoomPct / 100.f), roundToInt (DH * zoomPct / 100.f) + barHeight());
     buildSkin();
 
     loadAnimationFlags();
+    refreshFavorite();
     proc.presetBroadcaster.addChangeListener (this);
     qualityAtt = std::make_unique<ParameterAttachment> (*proc.apvts.getParameter ("quality"), [this] (float) { onQualityChanged(); }, nullptr);
     qualityAtt->sendInitialUpdate();
@@ -131,12 +158,11 @@ TranceEditor::TranceEditor (TranceProcessor& p)
 TranceEditor::~TranceEditor()
 {
     stopTimer();
+    for (int k = 0; k < kNumKeyMap; ++k) if (keyNote[k] > 0) proc.keyboardState.noteOff (1, keyNote[k], 0.f);
     proc.presetBroadcaster.removeChangeListener (this);
     qualityAtt.reset();
     setLookAndFeel (nullptr);
 }
-
-Rectangle<int> TranceEditor::barArea() const { return { 0, 0, getWidth(), roundToInt (BAR * (float) getWidth() / DW) }; }
 
 void TranceEditor::loadAnimationFlags()
 {
@@ -171,6 +197,7 @@ void TranceEditor::updateAnimations()
 
 void TranceEditor::onQualityChanged()
 {
+    layoutBar();
     repaint (barArea());
     updateAnimations();
 }
@@ -178,6 +205,9 @@ void TranceEditor::onQualityChanged()
 void TranceEditor::changeListenerCallback (ChangeBroadcaster*)
 {
     loadAnimationFlags();
+    refreshFavorite();
+    layoutBar();
+    repaint (barArea());
     if (skins::kSkins[skinIndex].nameBox.w > 0) repaint (scaledBox (skins::kSkins[skinIndex].nameBox));       // preset name only
     updateAnimations();
 }
@@ -185,7 +215,7 @@ void TranceEditor::changeListenerCallback (ChangeBroadcaster*)
 Rectangle<int> TranceEditor::scaled (float x, float y, float w, float h) const
 {
     const float s = (float) getWidth() / DW;
-    return { roundToInt (x * s), roundToInt ((y + BAR) * s), roundToInt (w * s), roundToInt (h * s) };
+    return { roundToInt (x * s), roundToInt (y * s) + barHeight(), roundToInt (w * s), roundToInt (h * s) };
 }
 
 void TranceEditor::buildSkin()
@@ -204,6 +234,7 @@ void TranceEditor::buildSkin()
         auto* kn = knobs.add (new ArtKnob());
         addAndMakeVisible (kn);
         kn->setPopupDisplayEnabled (true, true, this);
+        kn->onDragStart = [this] { proc.beginEdit(); };          // one undo step per drag
         knobAtt.add (new SliderParameterAttachment (*proc.apvts.getParameter (sk.knobs[i].id), *kn, nullptr));
     }
     for (int i = 0; i < sk.nFaders; ++i)
@@ -211,12 +242,14 @@ void TranceEditor::buildSkin()
         auto* f = faders.add (new ArtFader());
         addAndMakeVisible (f);
         f->setPopupDisplayEnabled (true, true, this);
+        f->onDragStart = [this] { proc.beginEdit(); };
         faderAtt.add (new SliderParameterAttachment (*proc.apvts.getParameter (sk.faders[i].id), *f, nullptr));
     }
     for (int i = 0; i < sk.nToggles; ++i)
     {
         auto* tg = toggles.add (new ArtToggle());
         addAndMakeVisible (tg);
+        tg->onStateChange = [this, tg] { if (tg->isDown()) proc.beginEdit(); };   // press happens before the toggle flips
         toggleAtt.add (new ButtonParameterAttachment (*proc.apvts.getParameter (sk.toggles[i].id), *tg, nullptr));
     }
 
@@ -237,6 +270,7 @@ void TranceEditor::buildSkin()
             }
         if (n > 0) nameFill = Colour::fromFloatRGBA (r / (float) n, gr / (float) n, b / (float) n, 1.f);
     }
+    browser.toFront (false);                 // the library overlay always sits above the freshly added controls
     resized();
     repaint();
 }
@@ -249,16 +283,6 @@ void TranceEditor::setSkin (int idx)
     proc.apvts.state.setProperty ("skin", skinIndex, nullptr);
     buildSkin();
     updateAnimations();
-}
-
-void TranceEditor::showSkinMenu()
-{
-    PopupMenu m;
-    m.addSectionHeader ("Interface");
-    for (int i = 0; i < skins::kNumSkins; ++i)
-        m.addItem (700 + i, String (i + 1) + "   " + skins::kSkins[i].name, true, i == skinIndex);
-    m.showMenuAsync (PopupMenu::Options().withTargetScreenArea (localAreaToGlobal (skinRect)),
-                     [this] (int r) { if (r >= 700 && r < 700 + skins::kNumSkins) setSkin (r - 700); });
 }
 
 void TranceEditor::resized()
@@ -281,49 +305,140 @@ void TranceEditor::resized()
     arrow (prevPreset, sk.prev);
     arrow (nextPreset, sk.next);
     keyboard.setBounds (scaledBox (sk.keys));
+    browser.setBounds (skinArea().reduced (jmax (10, getWidth() / 60)));
+    layoutBar();
+}
 
-    const int bh = roundToInt (BAR * s);
-    const int bw = roundToInt (150 * s), pad = roundToInt (8 * s), by = roundToInt (6 * s);
-    optionsRect = { pad, by, bw, bh - by * 2 };
-    qualityRect = { optionsRect.getRight() + pad, by, roundToInt (230 * s), bh - by * 2 };
-    zoomRect    = { qualityRect.getRight() + pad, by, roundToInt (150 * s), bh - by * 2 };
-    skinRect    = { zoomRect.getRight() + pad, by, roundToInt (190 * s), bh - by * 2 };
+// ---------------------------------------------------------------- top bar
+void TranceEditor::layoutBar()
+{
+    items.clear();
+    const int W = getWidth();
+    if (W <= 0) return;
+    const int rowH = 26, y1 = 5, y2 = 33, gap = 4;
+    auto add = [this] (Rectangle<int> r, Kind k, const String& t, std::function<void()> fn, bool on = false, bool enabled = true)
+    {
+        Item it; it.r = r; it.kind = k; it.text = t; it.fn = std::move (fn); it.on = on; it.enabled = enabled; items.push_back (std::move (it));
+    };
+
+    // row 1: one visible tab per interface, plus quality / size
+    const int q = (int) proc.apvts.getRawParameterValue ("quality")->load();
+    const int sizeW = 76, qualW = 150;
+    const int tabW = jlimit (80, 140, (W - sizeW - qualW - gap * 4 - 12) / skins::kNumSkins);
+    int x = 6;
+    for (int i = 0; i < skins::kNumSkins; ++i, x += tabW)
+        add ({ x, y1, tabW - gap, rowH }, kTab, String (i + 1) + "  " + kSkinTabs[i], [this, i] { setSkin (i); }, i == skinIndex);
+    const Rectangle<int> sizeR (W - 6 - sizeW, y1, sizeW, rowH), qualR (sizeR.getX() - gap - qualW, y1, qualW, rowH);
+    add (qualR, kBtn, "Quality: " + TranceProcessor::qualityNames()[q].upToFirstOccurrenceOf (" ", false, false), [this] { showQualityMenu(); });
+    add (sizeR, kBtn, "Size " + String (zoomPct) + "%", [this] { showZoomMenu(); });
+
+    // row 2: preset header
+    x = 6;
+    add ({ x, y2, 30, rowH }, kPrev, {}, [this] { stepPreset (-1); }); x += 30 + gap;
+    const int nameW = jlimit (130, 300, W / 6);
+    add ({ x, y2, nameW, rowH }, kName, proc.currentName(), [this] { toggleBrowser(); }); x += nameW + gap;
+    add ({ x, y2, 30, rowH }, kNext, {}, [this] { stepPreset (+1); }); x += 30 + gap;
+    add ({ x, y2, 30, rowH }, kStar, {}, [this] { toggleFavorite(); }, favOn); x += 30 + gap;
+    add ({ x, y2, 40, rowH }, kBtn, "Rnd", [this] { proc.randomPreset(); }); x += 40 + gap;
+    add ({ x, y2, 48, rowH }, kBtn, "Undo", [this] { proc.undo(); }, false, proc.canUndo()); x += 48 + gap;
+    add ({ x, y2, 48, rowH }, kBtn, "Redo", [this] { proc.redo(); }, false, proc.canRedo()); x += 48 + gap;
+    add ({ x, y2, 78, rowH }, kBtn, "Library", [this] { toggleBrowser(); }, browser.isVisible()); x += 78 + gap * 3;
+
+    // row 2: performance
+    add ({ x, y2, 30, rowH }, kBtn, "Oct-", [this] { changeOctave (-1); }); x += 30 + gap;
+    add ({ x, y2, 54, rowH }, kLabel, "Oct " + String (proc.getOctave() > 0 ? "+" : "") + String (proc.getOctave()), nullptr); x += 54 + gap;
+    add ({ x, y2, 30, rowH }, kBtn, "Oct+", [this] { changeOctave (+1); }); x += 30 + gap;
+    add ({ x, y2, 46, rowH }, kBtn, "Hold", [this] { proc.setHold (! proc.isHold()); layoutBar(); repaint (barArea()); }, proc.isHold()); x += 46 + gap;
+    add ({ x, y2, 52, rowH }, kBtn, "Panic", [this] { proc.panic(); computerNotes.reset(); layoutBar(); repaint(); }); x += 52 + gap * 3;
+    add ({ x, y2, 86, rowH }, kBtn, "Options", [this] { showOptionsMenu(); }); x += 86 + gap * 2;
+    readoutRect = { x, y2, jmax (0, W - x - 8), rowH };
 }
 
 void TranceEditor::paintBar (Graphics& g)
 {
-    const float s = (float) getWidth() / DW;
-    const int bh = roundToInt (BAR * s);
+    const int bh = barHeight();
     g.setGradientFill (ColourGradient (Colour (0xff0d1224), 0.f, 0.f, Colour (0xff060912), 0.f, (float) bh, false));
     g.fillRect (0, 0, getWidth(), bh);
     g.setColour (cyan.withAlpha (0.55f)); g.fillRect (0, bh - 1, getWidth(), 1);
 
-    auto button = [&] (Rectangle<int> r, const String& text)
+    for (const auto& it : items)
     {
-        g.setColour (Colour (0xff111a33)); g.fillRoundedRectangle (r.toFloat(), 6.f * s);
-        g.setColour (violet.withAlpha (0.8f)); g.drawRoundedRectangle (r.toFloat().reduced (0.5f), 6.f * s, 1.f);
-        g.setColour (Colours::white); g.setFont (Font (jmax (11.f, 17.f * s), Font::bold));
-        g.drawText (text, r, Justification::centred);
-    };
-    const int q = (int) proc.apvts.getRawParameterValue ("quality")->load();
-    button (optionsRect, String (CharPointer_UTF8 ("\xE2\x9A\x99  Options  \xE2\x96\xBE")));
-    button (qualityRect, "Quality: " + TranceProcessor::qualityNames()[q] + "  " + String (CharPointer_UTF8 ("\xE2\x96\xBE")));
-    button (zoomRect,    "Size " + String (zoomPct) + "%  " + String (CharPointer_UTF8 ("\xE2\x96\xBE")));
-    button (skinRect,    "Interface " + String (skinIndex + 1) + "  " + String (CharPointer_UTF8 ("\xE2\x96\xBE")));
+        auto r = it.r.toFloat();
+        const float a = it.enabled ? 1.f : 0.35f;
+        const auto c = it.r.getCentre().toFloat();
+        switch (it.kind)
+        {
+            case kTab:
+                g.setColour (it.on ? Colour (0xff23407a) : Colour (0xff111a33)); g.fillRoundedRectangle (r, 6.f);
+                g.setColour (it.on ? cyan : violet.withAlpha (0.5f)); g.drawRoundedRectangle (r.reduced (0.5f), 6.f, it.on ? 2.f : 1.f);
+                g.setColour (it.on ? Colours::white : Colour (0xffb9c6e0)); g.setFont (Font (14.f, it.on ? Font::bold : Font::plain));
+                g.drawText (it.text, it.r, Justification::centred, true);
+                break;
+            case kBtn:
+                g.setColour (it.on ? Colour (0xff1f6b78) : Colour (0xff111a33)); g.fillRoundedRectangle (r, 6.f);
+                g.setColour ((it.on ? cyan : violet.withAlpha (0.8f)).withMultipliedAlpha (a)); g.drawRoundedRectangle (r.reduced (0.5f), 6.f, 1.f);
+                g.setColour (Colours::white.withAlpha (a)); g.setFont (Font (13.f, Font::bold));
+                g.drawText (it.text, it.r, Justification::centred, true);
+                break;
+            case kPrev: case kNext:
+            {
+                g.setColour (Colour (0xff111a33)); g.fillRoundedRectangle (r, 6.f);
+                g.setColour (violet.withAlpha (0.8f)); g.drawRoundedRectangle (r.reduced (0.5f), 6.f, 1.f);
+                const float d = it.kind == kPrev ? -1.f : 1.f;
+                Path p; p.startNewSubPath (c.x - 4.f * d, c.y - 7.f); p.lineTo (c.x + 4.f * d, c.y); p.lineTo (c.x - 4.f * d, c.y + 7.f);
+                g.setColour (Colours::white); g.strokePath (p, PathStrokeType (2.6f, PathStrokeType::curved, PathStrokeType::rounded));
+                break;
+            }
+            case kStar:
+            {
+                g.setColour (Colour (0xff111a33)); g.fillRoundedRectangle (r, 6.f);
+                g.setColour (it.on ? Colour (0xffffc94a) : violet.withAlpha (0.8f)); g.drawRoundedRectangle (r.reduced (0.5f), 6.f, 1.f);
+                Path p; p.addStar (c, 5, 5.f, 11.f);
+                if (it.on) { g.setColour (Colour (0xffffc94a)); g.fillPath (p); }
+                else       { g.setColour (Colour (0xffb9c6e0)); g.strokePath (p, PathStrokeType (1.4f)); }
+                break;
+            }
+            case kName:
+                g.setColour (Colour (0xff0a1226)); g.fillRoundedRectangle (r, 6.f);
+                g.setColour (cyan.withAlpha (0.7f)); g.drawRoundedRectangle (r.reduced (0.5f), 6.f, 1.f);
+                g.setColour (Colours::white); g.setFont (Font (15.f, Font::bold));
+                g.drawText (it.text, it.r.reduced (8, 0), Justification::centredLeft, true);
+                break;
+            case kLabel:
+                g.setColour (Colour (0xff9fb8d0)); g.setFont (Font (13.f, Font::bold));
+                g.drawText (it.text, it.r, Justification::centred, true);
+                break;
+        }
+    }
 
-    g.setColour (readout.isNotEmpty() ? Colour (0xff9fb8d0) : Colour (0xff4f6078)); g.setFont (Font (jmax (10.f, 15.f * s)));
-    g.drawText (readout.isNotEmpty() ? readout : String ("Live readout off"), Rectangle<int> (skinRect.getRight() + 10, 0, getWidth() - skinRect.getRight() - 20, bh), Justification::centredRight);
+    g.setColour (readout.isNotEmpty() ? Colour (0xff9fb8d0) : Colour (0xff4f6078)); g.setFont (Font (13.f));
+    g.drawText (readout.isNotEmpty() ? readout : proc.currentCategory(), readoutRect, Justification::centredRight, true);
+}
+
+void TranceEditor::toggleBrowser()
+{
+    const bool show = ! browser.isVisible();
+    browser.setVisible (show);
+    if (show) { browser.toFront (false); browser.showCurrent(); }
+    else grabKeyboardFocus();
+    layoutBar(); repaint (barArea());
+}
+
+void TranceEditor::toggleFavorite()
+{
+    tr::UserLibrary::setFavorite (proc.currentId(), ! favOn);
+    refreshFavorite(); layoutBar(); repaint (barArea());
 }
 
 void TranceEditor::paint (Graphics& g)
 {
     const float s = (float) getWidth() / DW;
     g.fillAll (Colour (0xff060912));
-    if (bg.isValid()) g.drawImageAt (bg, 0, roundToInt (BAR * s));
+    if (bg.isValid()) g.drawImageAt (bg, 0, barHeight());
     paintBar (g);
 
     const auto& sk = skins::kSkins[skinIndex];
-    const auto name = proc.getProgramName (proc.getCurrentProgram());
+    const auto name = proc.currentName();
 
     // preset name: cover the baked-in label and write the live preset name
     if (sk.nameBox.w > 0.f)
@@ -336,7 +451,7 @@ void TranceEditor::paint (Graphics& g)
             g.setFont (Font (jmax (11.f, 24.f * s), Font::bold));
             g.drawText (name, r.removeFromTop (r.getHeight() * 6 / 10), Justification::bottomLeft);
             g.setColour (Colour (0xff6fb7d8)); g.setFont (Font (jmax (9.f, 14.f * s)));
-            g.drawText ("Hazel Bandz", r, Justification::topLeft);
+            g.drawText (proc.currentCategory(), r, Justification::topLeft);
         }
         else
         {
@@ -345,22 +460,108 @@ void TranceEditor::paint (Graphics& g)
         }
     }
 
-    // the baked Quality / Voices / Tune drop-downs (Motion art) are replaced by the real Options strip above
+    // the baked Quality / Voices / Tune drop-downs (Motion art) are replaced by the real top bar
     if (sk.extraCover.w > 0.f)
     {
         auto q = scaledBox (sk.extraCover);
         g.setColour (Colour (0xff0a1226)); g.fillRect (q);
         g.setColour (Colour (0xff6fb7d8)); g.setFont (Font (jmax (9.f, 14.f * s)));
-        g.drawText ("Quality, voices and size: use the Options bar above", q.reduced (4), Justification::centredLeft);
+        g.drawText ("Quality, voices and size: use the bar above", q.reduced (4), Justification::centredLeft);
     }
 }
 
 void TranceEditor::mouseDown (const MouseEvent& e)
 {
-    if (optionsRect.contains (e.getPosition())) showOptionsMenu();
-    else if (qualityRect.contains (e.getPosition())) showQualityMenu();
-    else if (zoomRect.contains (e.getPosition())) showZoomMenu();
-    else if (skinRect.contains (e.getPosition())) showSkinMenu();
+    grabKeyboardFocus();
+    if (e.eventComponent != this) return;
+    if (e.y < barHeight())
+    {
+        for (const auto& it : items)
+            if (it.r.contains (e.getPosition()) && it.enabled && it.fn) { auto fn = it.fn; fn(); return; }   // copy: fn may rebuild the item list
+        return;
+    }
+    const auto& sk = skins::kSkins[skinIndex];
+    if (sk.nameBox.w > 0.f && scaledBox (sk.nameBox).contains (e.getPosition())) toggleBrowser();   // click the baked name to open the library
+}
+
+void TranceEditor::mouseMove (const MouseEvent& e)
+{
+    if (e.eventComponent != this) return;
+    bool hand = false;
+    if (e.y < barHeight()) for (const auto& it : items) if (it.fn && it.enabled && it.r.contains (e.getPosition())) { hand = true; break; }
+    const auto& sk = skins::kSkins[skinIndex];
+    if (e.y >= barHeight() && sk.nameBox.w > 0.f && scaledBox (sk.nameBox).contains (e.getPosition())) hand = true;
+    setMouseCursor (hand ? MouseCursor::PointingHandCursor : MouseCursor::NormalCursor);
+}
+
+// scroll the mouse wheel over a preset name (top bar or the artwork's name box) to flip through presets
+void TranceEditor::mouseWheelMove (const MouseEvent& e, const MouseWheelDetails& w)
+{
+    if (e.eventComponent != this) return;
+    const auto& sk = skins::kSkins[skinIndex];
+    bool over = sk.nameBox.w > 0.f && scaledBox (sk.nameBox).contains (e.getPosition());
+    if (e.y < barHeight()) for (const auto& it : items) if (it.kind == kName && it.r.contains (e.getPosition())) over = true;
+    if (! over || browser.isVisible()) return;
+    wheelAcc += w.deltaY * (w.isReversed ? -1.f : 1.f);
+    while (wheelAcc >= 0.2f)  { stepPreset (-1); wheelAcc -= 0.2f; }
+    while (wheelAcc <= -0.2f) { stepPreset (+1); wheelAcc += 0.2f; }
+}
+
+// ---------------------------------------------------------------- computer keyboard
+bool TranceEditor::keyPressed (const KeyPress& k)
+{
+    const auto mods = k.getModifiers();
+    const auto ch = (int) CharacterFunctions::toUpperCase ((juce_wchar) k.getTextCharacter());
+    if (mods.isCommandDown())
+    {
+        if (ch == 'Z') { if (mods.isShiftDown()) proc.redo(); else proc.undo(); return true; }
+        if (ch == 'Y') { proc.redo(); return true; }
+        return false;
+    }
+    if (mods.isAltDown() && ch >= '1' && ch < '1' + skins::kNumSkins) { setSkin (ch - '1'); layoutBar(); repaint(); return true; }
+    if (k == KeyPress::escapeKey) { if (browser.isVisible()) toggleBrowser(); else { proc.panic(); computerNotes.reset(); repaint(); } return true; }
+    if (k == KeyPress::leftKey)  { stepPreset (-1); return true; }
+    if (k == KeyPress::rightKey) { stepPreset (+1); return true; }
+    if (ch == 'Z' || ch == 'X') return true;                                  // consumed; handled on the key edge in keyStateChanged
+    for (const auto& m : kKeyMap) if (ch == m.key) return true;
+    return false;
+}
+
+bool TranceEditor::keyStateChanged (bool)
+{
+    if (ModifierKeys::currentModifiers.isCommandDown() || ModifierKeys::currentModifiers.isAltDown() || browser.isVisible()) 
+    {
+        // release anything that is still sounding, but never start new notes while a shortcut / the library is in use
+        for (int k = 0; k < kNumKeyMap; ++k)
+            if (keyNote[k] > 0 && ! KeyPress::isKeyCurrentlyDown (kKeyMap[k].key)) { proc.keyboardState.noteOff (1, keyNote[k], 0.f); computerNotes[(size_t) keyNote[k]] = false; keyNote[k] = 0; }
+        keyboard.repaint();
+        return false;
+    }
+
+    bool used = false;
+    const bool z = KeyPress::isKeyCurrentlyDown ('Z'), x = KeyPress::isKeyCurrentlyDown ('X');
+    if (z && ! zWasDown) { changeOctave (-1); used = true; }
+    if (x && ! xWasDown) { changeOctave (+1); used = true; }
+    zWasDown = z; xWasDown = x;
+
+    const int base = 60 + 12 * proc.getOctave();
+    for (int k = 0; k < kNumKeyMap; ++k)
+    {
+        const bool down = KeyPress::isKeyCurrentlyDown (kKeyMap[k].key);
+        if (down && keyNote[k] == 0)
+        {
+            const int note = jlimit (0, 127, base + kKeyMap[k].semi);
+            keyNote[k] = note; computerNotes[(size_t) note] = true;
+            proc.keyboardState.noteOn (1, note, 0.8f); used = true;
+        }
+        else if (! down && keyNote[k] > 0)
+        {
+            proc.keyboardState.noteOff (1, keyNote[k], 0.f);
+            computerNotes[(size_t) keyNote[k]] = false; keyNote[k] = 0; used = true;
+        }
+    }
+    if (used) keyboard.repaint();
+    return used;
 }
 
 void TranceEditor::setQuality (int idx)
@@ -373,15 +574,9 @@ void TranceEditor::setQuality (int idx)
 
 void TranceEditor::setZoom (int pct)
 {
-    zoomPct = jlimit (40, 150, pct);
+    zoomPct = jlimit (50, 150, pct);
     proc.apvts.state.setProperty ("zoom", zoomPct, nullptr);
-    setSize (roundToInt (DW * zoomPct / 100.f), roundToInt ((DH + BAR) * zoomPct / 100.f));
-}
-
-void TranceEditor::stepPreset (int dir)
-{
-    const int n = proc.getNumPrograms();
-    proc.setCurrentProgram ((proc.getCurrentProgram() + dir + n) % n);
+    setSize (roundToInt (DW * zoomPct / 100.f), roundToInt (DH * zoomPct / 100.f) + barHeight());
 }
 
 void TranceEditor::showQualityMenu()
@@ -389,7 +584,8 @@ void TranceEditor::showQualityMenu()
     PopupMenu m; const int cur = (int) proc.apvts.getRawParameterValue ("quality")->load();
     m.addSectionHeader ("Interface / engine quality");
     for (int i = 0; i < 4; ++i) m.addItem (100 + i, TranceProcessor::qualityNames()[i], true, cur == i);
-    m.showMenuAsync (PopupMenu::Options().withTargetScreenArea (localAreaToGlobal (qualityRect)),
+    Rectangle<int> target; for (const auto& it : items) if (it.kind == kBtn && it.text.startsWith ("Quality")) target = it.r;
+    m.showMenuAsync (PopupMenu::Options().withTargetScreenArea (localAreaToGlobal (target)),
                      [this] (int r) { if (r >= 100 && r < 104) setQuality (r - 100); });
 }
 
@@ -397,8 +593,24 @@ void TranceEditor::showZoomMenu()
 {
     PopupMenu m;
     for (int z : kZooms) m.addItem (200 + z, String (z) + "%", true, z == zoomPct);
-    m.showMenuAsync (PopupMenu::Options().withTargetScreenArea (localAreaToGlobal (zoomRect)),
-                     [this] (int r) { if (r >= 240) setZoom (r - 200); });
+    Rectangle<int> target; for (const auto& it : items) if (it.kind == kBtn && it.text.startsWith ("Size")) target = it.r;
+    m.showMenuAsync (PopupMenu::Options().withTargetScreenArea (localAreaToGlobal (target)),
+                     [this] (int r) { if (r >= 250) setZoom (r - 200); });
+}
+
+void TranceEditor::showHelp()
+{
+    AlertWindow::showMessageBoxAsync (MessageBoxIconType::InfoIcon, "Keyboard and mouse",
+        "Computer keyboard plays notes:  A W S E D F T G Y H U J K O L P\n"
+        "Z / X = octave down / up   (Oct- / Oct+ in the bar)\n"
+        "Left / Right arrow = previous / next preset\n"
+        "Mouse wheel over the preset name = flip presets\n"
+        "Click the preset name or Library = open the preset library\n"
+        "Ctrl+Z / Ctrl+Shift+Z (or Ctrl+Y) = undo / redo\n"
+        "Esc = panic (all notes off), or close the library\n"
+        "Alt+1 ... Alt+6 = switch interface\n"
+        "On-screen keys: drag across them to glide; click lower on a key for a harder note.\n\n"
+        "Some DAWs keep the computer keyboard for themselves; in that case use the on-screen keys or a MIDI keyboard.", "OK", this);
 }
 
 void TranceEditor::showOptionsMenu()
@@ -422,15 +634,18 @@ void TranceEditor::showOptionsMenu()
     m.addSeparator();
     m.addItem (400, "Panic (all notes off)");
     m.addItem (401, "Reset preset");
-    m.showMenuAsync (PopupMenu::Options().withTargetScreenArea (localAreaToGlobal (optionsRect)), [this] (int r)
+    m.addItem (402, "Keyboard and mouse help...");
+    Rectangle<int> target; for (const auto& it : items) if (it.kind == kBtn && it.text == "Options") target = it.r;
+    m.showMenuAsync (PopupMenu::Options().withTargetScreenArea (localAreaToGlobal (target)), [this] (int r)
     {
         if (r >= 100 && r < 104)      setQuality (r - 100);
-        else if (r >= 240 && r < 360) setZoom (r - 200);
-        else if (r >= 300 && r < 304) { if (auto* p = proc.apvts.getParameter ("wave")) p->setValueNotifyingHost (p->convertTo0to1 ((float) (r - 300))); }
+        else if (r >= 250 && r < 360) setZoom (r - 200);
+        else if (r >= 300 && r < 304) { proc.beginEdit(); if (auto* p = proc.apvts.getParameter ("wave")) p->setValueNotifyingHost (p->convertTo0to1 ((float) (r - 300))); }
         else if (r >= 500 && r < 500 + kNumAnimations) setAnimation (r - 500, ! animOn[r - 500]);
         else if (r == 510)            { for (int i = 0; i < kNumAnimations; ++i) setAnimation (i, false); }
-        else if (r == 400)            proc.keyboardState.allNotesOff (0);
-        else if (r == 401)            proc.setCurrentProgram (proc.getCurrentProgram());
+        else if (r == 400)            { proc.panic(); computerNotes.reset(); repaint(); }
+        else if (r == 401)            { if (proc.currentIsUser()) proc.loadUser (proc.currentName()); else proc.loadRef (proc.currentRef()); }
+        else if (r == 402)            showHelp();
     });
 }
 

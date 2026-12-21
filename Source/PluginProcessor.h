@@ -1,7 +1,8 @@
 #pragma once
 #include <juce_audio_utils/juce_audio_utils.h>
+#include <array>
 #include "TranceEngine.h"
-#include "Presets.h"
+#include "Banks.h"
 
 class TranceProcessor : public juce::AudioProcessor, private juce::AsyncUpdater
 {
@@ -23,8 +24,9 @@ public:
     bool isMidiEffect() const override { return false; }
     double getTailLengthSeconds() const override { return 3.0; }
 
+    // Host program list = Factory + Trinity banks (the generated banks are browsed from the plugin's Library).
     int getNumPrograms() override;
-    int getCurrentProgram() override { return currentProgram.load(); }
+    int getCurrentProgram() override;
     void setCurrentProgram (int index) override;
     const juce::String getProgramName (int index) override;
     void changeProgramName (int, const juce::String&) override {}
@@ -35,6 +37,32 @@ public:
     static juce::AudioProcessorValueTreeState::ParameterLayout createLayout();
     static const juce::StringArray& qualityNames();
 
+    // ---- preset navigation (message thread) ----
+    tr::Ref currentRef() const { return tr::clampRef (unpackRef (curRef.load())); }
+    bool    currentIsUser() const { return userName.isNotEmpty(); }
+    juce::String currentName() const { return userName.isNotEmpty() ? userName : juce::String (tr::presetName (currentRef())); }
+    juce::String currentCategory() const;
+    juce::String currentId() const { return userName.isNotEmpty() ? "u:" + userName : juce::String (tr::refId (currentRef())); }
+    void loadRef (tr::Ref r, bool recordUndo = true);
+    bool loadUser (const juce::String& name, bool recordUndo = true);
+    void stepPreset (int dir);
+    void randomPreset();                      // the dice: a fresh preset from the generated banks
+    bool saveUser (const juce::String& name); // snapshot of the current sound -> My Presets
+
+    // ---- undo / redo of parameter + preset changes (message thread) ----
+    void beginEdit();                          // call just before the user starts changing something
+    void undo();
+    void redo();
+    bool canUndo() const { return ! undoStack.empty(); }
+    bool canRedo() const { return ! redoStack.empty(); }
+
+    // ---- performance controls ----
+    void setHold (bool on);
+    bool isHold() const { return hold.load(); }
+    void panic();
+    int  getOctave() const { return octave.load(); }
+    void setOctave (int o) { octave.store (juce::jlimit (-3, 3, o)); apvts.state.setProperty ("oct", octave.load(), nullptr); }
+
     juce::AudioProcessorValueTreeState apvts;
     juce::ChangeBroadcaster presetBroadcaster;   // fires (on the message thread) when the preset / state changes
     juce::MidiKeyboardState keyboardState;
@@ -42,9 +70,17 @@ public:
     std::atomic<float> cpuLoad { 0.f };
 
 private:
+    using Snapshot = std::array<float, tr::kNumParams>;
+    static int packRef (tr::Ref r) { return (r.bank << 20) | (r.cat << 10) | r.idx; }
+    static tr::Ref unpackRef (int p) { return { (p >> 20) & 0x3ff, (p >> 10) & 0x3ff, p & 0x3ff }; }
+    Snapshot snapshot() const;
+    void applyValues (const float* v);         // writes every parameter except quality
+    void restore (const Snapshot&);
+    void pushUndoSnapshot();
+    int  programToRef (int program, tr::Ref& out) const;
+
     void readParams();
-    void applyProgram (int index);
-    void handleAsyncUpdate() override { applyProgram (pendingProgram.load()); }
+    void handleAsyncUpdate() override;
     void handleMidi (const juce::MidiMessage&);
 
     tr::Engine engine;
@@ -52,7 +88,13 @@ private:
     tr::Quality quality = tr::qualityFor (1);
     juce::Reverb reverb;
     double sampleRateHz = 44100.0;
-    std::atomic<int> currentProgram { 0 }, pendingProgram { 0 };
+    std::atomic<int> curRef { 0 }, pendingProgram { -1 };
+    juce::String userName;                      // non-empty while a My Presets sound is loaded
+    std::vector<Snapshot> undoStack, redoStack;
+
+    std::atomic<bool> hold { false }, panicFlag { false }, releaseHeldFlag { false };
+    std::atomic<int> octave { 0 };
+    bool heldNotes[128] {};                     // audio thread only
 
     std::atomic<float>* raw[tr::kNumParams] {};
 
