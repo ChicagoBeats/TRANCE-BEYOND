@@ -1,12 +1,15 @@
 #pragma once
 #include <juce_audio_utils/juce_audio_utils.h>
 #include "PluginProcessor.h"
+#include "Skins.h"
 
 // Draws only glow rings / pointers on top of the baked design art, and press overlays on the keys.
 class ArtLookAndFeel : public juce::LookAndFeel_V4
 {
 public:
     void drawRotarySlider (juce::Graphics&, int x, int y, int w, int h, float pos, float start, float end, juce::Slider&) override;
+    void drawLinearSlider (juce::Graphics&, int x, int y, int w, int h, float sliderPos, float minPos, float maxPos, juce::Slider::SliderStyle, juce::Slider&) override;
+    juce::Slider::SliderLayout getSliderLayout (juce::Slider& s) override { juce::Slider::SliderLayout l; l.sliderBounds = s.getLocalBounds(); return l; }   // track = the whole hot-spot
 };
 
 class ArtKeyboard : public juce::Component, private juce::MidiKeyboardStateListener, private juce::AsyncUpdater
@@ -20,7 +23,17 @@ public:
     void mouseDown (const juce::MouseEvent& e) override { press (e); }
     void mouseDrag (const juce::MouseEvent& e) override { press (e); }
     void mouseUp (const juce::MouseEvent&) override { release(); repaint(); }
-    static constexpr int firstNote = 24, lastNote = 96, numWhite = 43;   // C1..C7, matches the artwork
+    static constexpr int firstNote = 24;                                 // C1; the last note follows from the artwork's key count
+    void setWhiteKeys (int n)
+    {
+        numWhite = juce::jmax (1, n); lastNote = firstNote; int w = 0;
+        for (int note = firstNote; note < 127; ++note)
+        {
+            if (! isBlack (note)) { if (++w > numWhite) break; }
+            lastNote = note;
+        }
+        if (isBlack (lastNote)) --lastNote;
+    }
 
 private:
     static bool isBlack (int note) { static const bool k[12] = { 0,1,0,1,0,0,1,0,1,0,1,0 }; return k[(note - firstNote) % 12]; }
@@ -32,8 +45,14 @@ private:
     void handleNoteOff (juce::MidiKeyboardState*, int, int, float) override { triggerAsyncUpdate(); }
     void handleAsyncUpdate() override { repaint(); }
     juce::MidiKeyboardState& state;
-    int down = -1;
+    int down = -1, numWhite = 43, lastNote = 96;
     bool live = false;
+};
+
+class ArtFader : public juce::Slider
+{
+public:
+    ArtFader() { setSliderStyle (Slider::LinearVertical); setTextBoxStyle (Slider::NoTextBox, false, 0, 0); setOpaque (false); }
 };
 
 class ArtKnob : public juce::Slider
@@ -70,8 +89,10 @@ public:
     void parentHierarchyChanged() override { updateAnimations(); }
 
 private:
-    struct KnobSpec { const char* id; float cx, cy, r; };
-    struct ToggleSpec { const char* id; float cx, cy, r; };
+    void buildSkin();
+    void setSkin (int idx);
+    void showSkinMenu();
+    juce::Rectangle<int> scaledBox (const skins::Box& b) const { return scaled (b.x, b.y, b.w, b.h); }
 
     void timerCallback() override;
     void changeListenerCallback (juce::ChangeBroadcaster*) override;
@@ -93,19 +114,22 @@ private:
     TranceProcessor& proc;
     ArtLookAndFeel lnf;
     juce::Image skin, bg;
+    int skinIndex = 4;                       // 0..5 = Silver, Browser, CustomTone, Studio, Motion, Traveler
+    juce::Colour nameFill { 0xff0a1226 };
     int zoomPct = 60;
     int activeTab = 0;                       // only the active tab's animations may run
     bool animOn[kNumAnimations] {};          // all off by default
     std::unique_ptr<juce::ParameterAttachment> qualityAtt;
 
     juce::OwnedArray<ArtKnob> knobs;
-    juce::OwnedArray<juce::SliderParameterAttachment> knobAtt;
+    juce::OwnedArray<ArtFader> faders;
+    juce::OwnedArray<juce::SliderParameterAttachment> knobAtt, faderAtt;
     juce::OwnedArray<ArtToggle> toggles;
     juce::OwnedArray<juce::ButtonParameterAttachment> toggleAtt;
     HitArea prevPreset, nextPreset;
     ArtKeyboard keyboard;
 
-    juce::Rectangle<int> optionsRect, qualityRect, zoomRect;
+    juce::Rectangle<int> optionsRect, qualityRect, zoomRect, skinRect;
     juce::String readout;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TranceEditor)

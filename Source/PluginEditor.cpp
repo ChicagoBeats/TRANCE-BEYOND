@@ -8,18 +8,6 @@ namespace
 constexpr float DW = 1672.f, DH = 941.f, BAR = 40.f;   // design size of the artwork + new options strip above it
 const Colour cyan { 0xff3fd8e0 }, violet { 0xffa06bff };
 
-// Positions measured on the supplied "Tranquility" design (1672 x 941).
-struct K { const char* id; float cx, cy, r; };
-const K kKnobs[] = {
-    { "vol",     1514, 50,  26 }, { "vol",     1558, 696, 32 },
-    { "atk",      118, 441, 30 }, { "dec",      242, 441, 30 }, { "sus",     366, 441, 30 }, { "rel",    489, 441, 30 },
-    { "lfoRate",  668, 441, 30 }, { "lfoDepth", 790, 441, 30 },
-    { "subOct",   364, 553, 24 }, { "fine",     628, 553, 24 },
-    { "detune",  1233, 553, 24 }, { "spread",  1367, 553, 24 }, { "unison", 1488, 553, 24 },
-    { "f1cut",    508, 697, 36 }, { "f1res",    636, 697, 36 }, { "f1drive", 497, 782, 22 }, { "f1env", 573, 782, 22 },
-    { "f2cut",   1253, 697, 36 }, { "f2res",   1387, 697, 36 },
-};
-const K kToggles[] = { { "subOn", 45, 526, 15 }, { "f1On", 45, 635, 15 }, { "f2On", 746, 635, 15 } };
 const int kZooms[] = { 40, 50, 60, 75, 100, 125, 150 };
 
 // Custom animations: everything here is OFF until the user switches it on in Options > Custom Animations.
@@ -45,6 +33,16 @@ void ArtLookAndFeel::drawRotarySlider (Graphics& g, int x, int y, int w, int h, 
     g.setColour (cyan); g.strokePath (val, PathStrokeType (th, PathStrokeType::curved, PathStrokeType::rounded));
     g.setColour (Colours::white);
     g.fillEllipse (Rectangle<float> (th * 2.f, th * 2.f).withCentre ({ c.x + r * std::sin (ang), c.y - r * std::cos (ang) }));
+}
+
+void ArtLookAndFeel::drawLinearSlider (Graphics& g, int x, int y, int w, int h, float pos, float, float, Slider::SliderStyle, Slider&)
+{
+    const float cx = (float) x + (float) w * 0.5f, th = jmax (2.f, (float) w * 0.10f);
+    g.setColour (cyan.withAlpha (0.55f));                                             // level line from the bottom of the track
+    g.fillRoundedRectangle (cx - th * 0.5f, pos, th, (float) (y + h) - pos, th * 0.5f);
+    auto cap = Rectangle<float> ((float) w * 0.9f, jmax (4.f, (float) w * 0.2f)).withCentre ({ cx, pos });
+    g.setColour (cyan.withAlpha (0.3f));  g.fillRoundedRectangle (cap.expanded (2.f), 3.f);
+    g.setColour (Colours::white.withAlpha (0.95f)); g.fillRoundedRectangle (cap, 2.f);
 }
 
 juce::Rectangle<float> ArtKeyboard::keyRect (int note) const
@@ -110,21 +108,7 @@ TranceEditor::TranceEditor (TranceProcessor& p)
 {
     setLookAndFeel (&lnf);
     setOpaque (true);
-    skin = ImageCache::getFromMemory (BinaryData::skin_jpg, BinaryData::skin_jpgSize);
-
-    for (const auto& k : kKnobs)
-    {
-        auto* kn = knobs.add (new ArtKnob());
-        addAndMakeVisible (kn);
-        kn->setPopupDisplayEnabled (true, true, this);
-        knobAtt.add (new SliderParameterAttachment (*proc.apvts.getParameter (k.id), *kn, nullptr));
-    }
-    for (const auto& t : kToggles)
-    {
-        auto* tg = toggles.add (new ArtToggle());
-        addAndMakeVisible (tg);
-        toggleAtt.add (new ButtonParameterAttachment (*proc.apvts.getParameter (t.id), *tg, nullptr));
-    }
+    skinIndex = jlimit (0, skins::kNumSkins - 1, (int) proc.apvts.state.getProperty ("skin", 4));
 
     prevPreset.onClick = [this] { stepPreset (-1); };
     nextPreset.onClick = [this] { stepPreset (+1); };
@@ -135,6 +119,7 @@ TranceEditor::TranceEditor (TranceProcessor& p)
     zoomPct = jlimit (40, 150, (int) proc.apvts.state.getProperty ("zoom", 60));
     setResizable (false, false);
     setSize (roundToInt (DW * zoomPct / 100.f), roundToInt ((DH + BAR) * zoomPct / 100.f));
+    buildSkin();
 
     loadAnimationFlags();
     proc.presetBroadcaster.addChangeListener (this);
@@ -193,7 +178,7 @@ void TranceEditor::onQualityChanged()
 void TranceEditor::changeListenerCallback (ChangeBroadcaster*)
 {
     loadAnimationFlags();
-    repaint (scaled (120, 24, 265, 50));       // preset name only
+    if (skins::kSkins[skinIndex].nameBox.w > 0) repaint (scaledBox (skins::kSkins[skinIndex].nameBox));       // preset name only
     updateAnimations();
 }
 
@@ -203,25 +188,106 @@ Rectangle<int> TranceEditor::scaled (float x, float y, float w, float h) const
     return { roundToInt (x * s), roundToInt ((y + BAR) * s), roundToInt (w * s), roundToInt (h * s) };
 }
 
+void TranceEditor::buildSkin()
+{
+    static const char* const data[] = { BinaryData::skin_1_jpg, BinaryData::skin_2_jpg, BinaryData::skin_3_jpg,
+                                        BinaryData::skin_4_jpg, BinaryData::skin_5_jpg, BinaryData::skin_6_jpg };
+    static const int sizes[] = { BinaryData::skin_1_jpgSize, BinaryData::skin_2_jpgSize, BinaryData::skin_3_jpgSize,
+                                 BinaryData::skin_4_jpgSize, BinaryData::skin_5_jpgSize, BinaryData::skin_6_jpgSize };
+    const auto& sk = skins::kSkins[skinIndex];
+
+    knobAtt.clear(); faderAtt.clear(); toggleAtt.clear();      // attachments first, then the components they point at
+    knobs.clear(); faders.clear(); toggles.clear();
+
+    for (int i = 0; i < sk.nKnobs; ++i)
+    {
+        auto* kn = knobs.add (new ArtKnob());
+        addAndMakeVisible (kn);
+        kn->setPopupDisplayEnabled (true, true, this);
+        knobAtt.add (new SliderParameterAttachment (*proc.apvts.getParameter (sk.knobs[i].id), *kn, nullptr));
+    }
+    for (int i = 0; i < sk.nFaders; ++i)
+    {
+        auto* f = faders.add (new ArtFader());
+        addAndMakeVisible (f);
+        f->setPopupDisplayEnabled (true, true, this);
+        faderAtt.add (new SliderParameterAttachment (*proc.apvts.getParameter (sk.faders[i].id), *f, nullptr));
+    }
+    for (int i = 0; i < sk.nToggles; ++i)
+    {
+        auto* tg = toggles.add (new ArtToggle());
+        addAndMakeVisible (tg);
+        toggleAtt.add (new ButtonParameterAttachment (*proc.apvts.getParameter (sk.toggles[i].id), *tg, nullptr));
+    }
+
+    skin = ImageCache::getFromMemory (data[skinIndex], sizes[skinIndex]);
+    bg = {};
+    keyboard.setWhiteKeys (sk.whiteKeys);
+
+    // colour used to cover the baked preset name: the Motion art keeps its measured colour, the others sample their own panel
+    nameFill = Colour (0xff0a1226);
+    if (skinIndex != 4 && sk.nameBox.w > 0 && skin.isValid())
+    {
+        float r = 0.f, gr = 0.f, b = 0.f; int n = 0;
+        for (int x = (int) sk.nameBox.x; x < (int) (sk.nameBox.x + sk.nameBox.w); x += 4)
+            for (int y : { (int) sk.nameBox.y + 1, (int) (sk.nameBox.y + sk.nameBox.h) - 2 })
+            {
+                const auto c = skin.getPixelAt (x, y);
+                r += c.getFloatRed(); gr += c.getFloatGreen(); b += c.getFloatBlue(); ++n;
+            }
+        if (n > 0) nameFill = Colour::fromFloatRGBA (r / (float) n, gr / (float) n, b / (float) n, 1.f);
+    }
+    resized();
+    repaint();
+}
+
+void TranceEditor::setSkin (int idx)
+{
+    idx = jlimit (0, skins::kNumSkins - 1, idx);
+    if (idx == skinIndex) return;
+    skinIndex = idx;
+    proc.apvts.state.setProperty ("skin", skinIndex, nullptr);
+    buildSkin();
+    updateAnimations();
+}
+
+void TranceEditor::showSkinMenu()
+{
+    PopupMenu m;
+    m.addSectionHeader ("Interface");
+    for (int i = 0; i < skins::kNumSkins; ++i)
+        m.addItem (700 + i, String (i + 1) + "   " + skins::kSkins[i].name, true, i == skinIndex);
+    m.showMenuAsync (PopupMenu::Options().withTargetScreenArea (localAreaToGlobal (skinRect)),
+                     [this] (int r) { if (r >= 700 && r < 700 + skins::kNumSkins) setSkin (r - 700); });
+}
+
 void TranceEditor::resized()
 {
+    if (getWidth() <= 0) return;
+    const auto& sk = skins::kSkins[skinIndex];
     const float s = (float) getWidth() / DW;
     if (skin.isValid() && (bg.getWidth() != getWidth() || bg.getHeight() != roundToInt (DH * s)))
         bg = skin.rescaled (getWidth(), roundToInt (DH * s), Graphics::highResamplingQuality);   // once per size, never per frame
 
-    int i = 0;
-    for (const auto& k : kKnobs) { const float r = k.r + 5.f; knobs[i++]->setBounds (scaled (k.cx - r, k.cy - r, r * 2.f, r * 2.f)); }
-    i = 0;
-    for (const auto& t : kToggles) { toggles[i++]->setBounds (scaled (t.cx - t.r, t.cy - t.r, t.r * 2.f, t.r * 2.f)); }
-    prevPreset.setBounds (scaled (80, 34, 36, 32));
-    nextPreset.setBounds (scaled (415, 34, 36, 32));
-    keyboard.setBounds (scaled (230, 840, 1416, 88));
+    for (int i = 0; i < knobs.size(); ++i)   { const auto& k = sk.knobs[i]; const float r = k.r + 5.f; knobs[i]->setBounds (scaled (k.cx - r, k.cy - r, r * 2.f, r * 2.f)); }
+    for (int i = 0; i < faders.size(); ++i)  { const auto& f = sk.faders[i]; faders[i]->setBounds (scaled (f.cx - f.halfW, f.top, f.halfW * 2.f, f.bottom - f.top)); }
+    for (int i = 0; i < toggles.size(); ++i) { const auto& t = sk.toggles[i]; toggles[i]->setBounds (scaled (t.cx - t.r, t.cy - t.r, t.r * 2.f, t.r * 2.f)); }
+
+    auto arrow = [&] (HitArea& h, const skins::Box& b)
+    {
+        h.setVisible (b.w > 0.f);
+        if (b.w > 0.f) h.setBounds (scaled (b.x - b.w * 0.5f, b.y - b.h * 0.5f, b.w, b.h));
+    };
+    arrow (prevPreset, sk.prev);
+    arrow (nextPreset, sk.next);
+    keyboard.setBounds (scaledBox (sk.keys));
 
     const int bh = roundToInt (BAR * s);
     const int bw = roundToInt (150 * s), pad = roundToInt (8 * s), by = roundToInt (6 * s);
     optionsRect = { pad, by, bw, bh - by * 2 };
     qualityRect = { optionsRect.getRight() + pad, by, roundToInt (230 * s), bh - by * 2 };
     zoomRect    = { qualityRect.getRight() + pad, by, roundToInt (150 * s), bh - by * 2 };
+    skinRect    = { zoomRect.getRight() + pad, by, roundToInt (190 * s), bh - by * 2 };
 }
 
 void TranceEditor::paintBar (Graphics& g)
@@ -243,9 +309,10 @@ void TranceEditor::paintBar (Graphics& g)
     button (optionsRect, String (CharPointer_UTF8 ("\xE2\x9A\x99  Options  \xE2\x96\xBE")));
     button (qualityRect, "Quality: " + TranceProcessor::qualityNames()[q] + "  " + String (CharPointer_UTF8 ("\xE2\x96\xBE")));
     button (zoomRect,    "Size " + String (zoomPct) + "%  " + String (CharPointer_UTF8 ("\xE2\x96\xBE")));
+    button (skinRect,    "Interface " + String (skinIndex + 1) + "  " + String (CharPointer_UTF8 ("\xE2\x96\xBE")));
 
     g.setColour (readout.isNotEmpty() ? Colour (0xff9fb8d0) : Colour (0xff4f6078)); g.setFont (Font (jmax (10.f, 15.f * s)));
-    g.drawText (readout.isNotEmpty() ? readout : String ("Live readout off"), Rectangle<int> (zoomRect.getRight() + 10, 0, getWidth() - zoomRect.getRight() - 20, bh), Justification::centredRight);
+    g.drawText (readout.isNotEmpty() ? readout : String ("Live readout off"), Rectangle<int> (skinRect.getRight() + 10, 0, getWidth() - skinRect.getRight() - 20, bh), Justification::centredRight);
 }
 
 void TranceEditor::paint (Graphics& g)
@@ -255,19 +322,37 @@ void TranceEditor::paint (Graphics& g)
     if (bg.isValid()) g.drawImageAt (bg, 0, roundToInt (BAR * s));
     paintBar (g);
 
-    // preset name: cover the baked-in label and write the live preset name
-    auto r = scaled (120, 24, 265, 50);
-    g.setColour (Colour (0xff0a1226)); g.fillRect (r);
-    g.setColour (Colours::white); g.setFont (Font (jmax (11.f, 24.f * s), Font::bold));
-    g.drawText (proc.getProgramName (proc.getCurrentProgram()), r.removeFromTop (r.getHeight() * 6 / 10), Justification::bottomLeft);
-    g.setColour (Colour (0xff6fb7d8)); g.setFont (Font (jmax (9.f, 14.f * s)));
-    g.drawText ("Hazel Bandz", r, Justification::topLeft);
+    const auto& sk = skins::kSkins[skinIndex];
+    const auto name = proc.getProgramName (proc.getCurrentProgram());
 
-    // the baked Quality / Voices / Tune drop-downs are replaced by the real Options strip above
-    auto q = scaled (1020, 14, 330, 66);
-    g.setColour (Colour (0xff0a1226)); g.fillRect (q);
-    g.setColour (Colour (0xff6fb7d8)); g.setFont (Font (jmax (9.f, 14.f * s)));
-    g.drawText ("Quality, voices and size: use the Options bar above", q.reduced (4), Justification::centredLeft);
+    // preset name: cover the baked-in label and write the live preset name
+    if (sk.nameBox.w > 0.f)
+    {
+        auto r = scaledBox (sk.nameBox);
+        g.setColour (nameFill); g.fillRect (r);
+        g.setColour (Colours::white);
+        if (sk.nameStyle == 1)
+        {
+            g.setFont (Font (jmax (11.f, 24.f * s), Font::bold));
+            g.drawText (name, r.removeFromTop (r.getHeight() * 6 / 10), Justification::bottomLeft);
+            g.setColour (Colour (0xff6fb7d8)); g.setFont (Font (jmax (9.f, 14.f * s)));
+            g.drawText ("Hazel Bandz", r, Justification::topLeft);
+        }
+        else
+        {
+            g.setFont (Font (jmax (11.f, 24.f * s), Font::bold));
+            g.drawText (name, r, Justification::centred);
+        }
+    }
+
+    // the baked Quality / Voices / Tune drop-downs (Motion art) are replaced by the real Options strip above
+    if (sk.extraCover.w > 0.f)
+    {
+        auto q = scaledBox (sk.extraCover);
+        g.setColour (Colour (0xff0a1226)); g.fillRect (q);
+        g.setColour (Colour (0xff6fb7d8)); g.setFont (Font (jmax (9.f, 14.f * s)));
+        g.drawText ("Quality, voices and size: use the Options bar above", q.reduced (4), Justification::centredLeft);
+    }
 }
 
 void TranceEditor::mouseDown (const MouseEvent& e)
@@ -275,6 +360,7 @@ void TranceEditor::mouseDown (const MouseEvent& e)
     if (optionsRect.contains (e.getPosition())) showOptionsMenu();
     else if (qualityRect.contains (e.getPosition())) showQualityMenu();
     else if (zoomRect.contains (e.getPosition())) showZoomMenu();
+    else if (skinRect.contains (e.getPosition())) showSkinMenu();
 }
 
 void TranceEditor::setQuality (int idx)
