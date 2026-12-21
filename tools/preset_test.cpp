@@ -1,6 +1,6 @@
 // Validates every factory preset and fuzzes the engine - no JUCE needed.
 //   g++ -O2 -std=c++17 tools/preset_test.cpp -o preset_test && ./preset_test
-#include "../Source/Presets.h"
+#include "../Source/Banks.h"
 #include <cstdio>
 #include <cstring>
 #include <set>
@@ -41,7 +41,7 @@ int main()
 {
     // ---- 1. parameter table ----------------------------------------------------------------
     const char* expect[tr::kNumParams] = { "vol","atk","dec","sus","rel","f1cut","f1res","f1drive","f1env","f2cut","f2res",
-                                           "fine","detune","spread","lfoRate","lfoDepth","unison","subOct","wave","quality","subOn","f1On","f2On" };
+                                           "fine","detune","spread","lfoRate","lfoDepth","unison","subOct","wave","quality","subOn","f1On","f2On","reverb" };
     std::set<std::string> ids;
     for (int i = 0; i < tr::kNumParams; ++i)
     {
@@ -89,6 +89,43 @@ int main()
                     if (full) CHECK (r.left == 0, "%s q%d: %d voices stuck after release", pr.name, q, r.left);
                 }
         std::printf ("preset %-13s ok\n", pr.name);
+    }
+
+    // ---- 2b. banks: every Trinity sound, every generated category, stepping and ids ---------------
+    {
+        int bankRuns = 0, total = 0;
+        for (int b = 0; b < tr::kNumBanks; ++b)
+            for (int c = 0; c < tr::numCategories (b); ++c)
+            {
+                CHECK (! tr::categoryName (b, c).empty(), "bank %d cat %d has no name", b, c);
+                CHECK (tr::count (b, c) > 0, "bank %d cat %d is empty", b, c);
+                const bool full = (b == tr::bTrinity);
+                for (int i = 0; i < tr::count (b, c); ++i)
+                {
+                    const tr::Ref r { b, c, i };
+                    ++total;
+                    CHECK (! tr::presetName (r).empty(), "bank %d cat %d idx %d has no name", b, c, i);
+                    float v[tr::kNumParams]; tr::presetValues (r, v);
+                    for (int p = 0; p < tr::kNumParams; ++p)
+                        CHECK (std::isfinite (v[p]) && v[p] >= tr::kSpecs[p].lo && v[p] <= tr::kSpecs[p].hi, "%s: %s = %g out of range", tr::presetName (r).c_str(), tr::kSpecs[p].id, (double) v[p]);
+                    tr::Ref back; CHECK (tr::parseRef (tr::refId (r), back) && back == r, "ref id round trip failed %s", tr::refId (r).c_str());
+                    CHECK (tr::step (tr::step (r, 1), -1) == r, "step +1 then -1 is not identity at %s", tr::refId (r).c_str());
+                    if (full || i % 25 == 0)
+                    {
+                        const Result res = run (v, 48000.0, 256, 0.25, false);
+                        CHECK (! res.bad && res.peak <= 1.0001, "%s: bad=%d peak=%g", tr::presetName (r).c_str(), (int) res.bad, res.peak);
+                        ++bankRuns;
+                    }
+                }
+            }
+        // stepping walks every preset of a bank exactly once and wraps
+        for (int b = 0; b < tr::kNumBanks; ++b)
+        {
+            tr::Ref r { b, 0, 0 }; const int n = tr::bankTotal (b);
+            for (int k = 0; k < n; ++k) r = tr::step (r, 1);
+            CHECK (r == tr::Ref ({ b, 0, 0 }), "bank %d: %d forward steps did not wrap to the start", b, n);
+        }
+        std::printf ("banks: %d presets across %d banks, %d audio renders\n", total, (int) tr::kNumBanks, bankRuns);
     }
 
     // ---- 3. fuzz: random legal parameter sets must never produce NaN/Inf or clip past 1.0 ----------
