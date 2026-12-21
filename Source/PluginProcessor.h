@@ -72,8 +72,8 @@ public:
 
 private:
     using Snapshot = std::array<float, tr::kNumParams>;
-    static int packRef (tr::Ref r) { return (r.bank << 20) | (r.cat << 10) | r.idx; }
-    static tr::Ref unpackRef (int p) { return { (p >> 20) & 0x3ff, (p >> 10) & 0x3ff, p & 0x3ff }; }
+    static long long packRef (tr::Ref r) { return ((long long) r.bank << 48) | ((long long) r.cat << 32) | r.idx; }
+    static tr::Ref unpackRef (long long p) { return { (int) (p >> 48), (int) ((p >> 32) & 0xffff), (int) (p & 0xffffffff) }; }
     Snapshot snapshot() const;
     void applyValues (const float* v);         // writes every parameter except quality
     void restore (const Snapshot&);
@@ -94,7 +94,7 @@ public:
     std::atomic<float> wheelBend { 0.f }, wheelMod { 0.f };
 private:
     double sampleRateHz = 44100.0;
-    std::atomic<int> curRef { 0 }, pendingProgram { -1 };
+    std::atomic<long long> curRef { 0 }, pendingProgram { -1 };
     juce::String userName;                      // non-empty while a My Presets sound is loaded
     std::vector<Snapshot> undoStack, redoStack;
 

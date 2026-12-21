@@ -182,14 +182,16 @@ private:
             for (const auto& n : tr::UserLibrary::names()) if (n.toLowerCase().contains (q)) entries.push_back (makeUserEntry (n));
             for (int b = 0; b < tr::kNumBanks && entries.size() < 500; ++b)
                 for (int c = 0; c < tr::numCategories (b) && entries.size() < 500; ++c)
-                    for (int i = 0; i < tr::count (b, c) && entries.size() < 500; ++i)
+                    for (int i = 0; i < juce::jmin (tr::count (b, c), 1600) && entries.size() < 500; ++i)
                         if (juce::String (tr::presetName ({ b, c, i })).toLowerCase().contains (q)) entries.push_back (makeRefEntry ({ b, c, i }));
             rowsText = juce::String ((int) entries.size()) + (entries.size() >= 500 ? "+ matches (showing first 500)" : " matches");
         }
         else if (srcSel < tr::kNumBanks)
         {
             catSel = juce::jlimit (0, numCats() - 1, catSel);
-            for (int i = 0; i < tr::count (srcSel, catSel); ++i) entries.push_back (makeRefEntry ({ srcSel, catSel, i }));
+            const auto cur = proc.currentRef();
+            const int from = cur.bank == srcSel && cur.cat == catSel ? cur.idx / 1000 * 1000 : 0;
+            for (int i = from; i < juce::jmin (from + 1000, tr::count (srcSel, catSel)); ++i) entries.push_back (makeRefEntry ({ srcSel, catSel, i }));
             rowsText = juce::String ((int) entries.size()) + " presets here, " + juce::String (tr::bankTotal (srcSel)) + " in " + tr::bankName (srcSel);
         }
         else if (srcSel == kFavorites)

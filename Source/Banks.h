@@ -1,6 +1,8 @@
 // JUCE-free preset banks: Factory, Trinity (500 authored sounds), and four generated banks.
 // Bank -> category -> preset, so the editor can browse, search and step through all of them.
 #pragma once
+#include <cmath>
+#include "ClassicUniverse.h"
 #include "Presets.h"
 #include "TrinityBank.h"
 #include <string>
@@ -13,14 +15,14 @@ namespace tr
 struct Ref { int bank = 0, cat = 0, idx = 0; };
 inline bool operator== (const Ref& a, const Ref& b) { return a.bank == b.bank && a.cat == b.cat && a.idx == b.idx; }
 
-enum BankId { bFactory, bTrinity, bZensphere, bTranquillity, bSpace, bFantasy, kNumBanks };
+enum BankId { bFactory, bTrinity, bZensphere, bTranquillity, bSpace, bFantasy, bUniverse, kNumBanks };
 inline constexpr int kGenPerCategory = 100;
 inline constexpr int kNumRoles = 8;
 inline constexpr const char* kRoleNames[kNumRoles] = { "Pads", "Leads", "Basses", "Plucks", "Keys", "Bells", "Arps", "Textures" };
 
 inline const char* bankName (int b)
 {
-    static const char* n[kNumBanks] = { "Factory", "Trinity (500 authored)", "Zensphere", "Tranquillity", "Space", "Fantasy" };
+    static const char* n[kNumBanks] = { "Factory", "Trinity (500 authored)", "Zensphere", "Tranquillity", "Space", "Fantasy", "Classic Universe" };
     return n[b < 0 ? 0 : b >= kNumBanks ? kNumBanks - 1 : b];
 }
 inline bool isGenerated (int b) { return b >= bZensphere; }
@@ -40,6 +42,7 @@ inline const TriIndex& triIndex()
 
 inline int numCategories (int b)
 {
+    if (b == bUniverse) return fp::numCats();
     if (b == bFactory) return 1;
     if (b == bTrinity) return kTriDepts;
     return kNumRoles;
@@ -47,11 +50,13 @@ inline int numCategories (int b)
 inline std::string categoryName (int b, int c)
 {
     if (b == bFactory) return "Factory";
+    if (b == bUniverse) return fp::catName (c < 0 || c >= fp::numCats() ? 0 : c);
     if (b == bTrinity) return kTriDeptNames[c < 0 ? 0 : c >= kTriDepts ? kTriDepts - 1 : c];
     return kRoleNames[c < 0 ? 0 : c >= kNumRoles ? kNumRoles - 1 : c];
 }
 inline int count (int b, int c)
 {
+    if (b == bUniverse) return (int) fp::PER;
     if (b == bFactory) return (int) presets().size();
     if (b == bTrinity) return triIndex().count[(size_t) (c < 0 ? 0 : c >= kTriDepts ? kTriDepts - 1 : c)];
     return kGenPerCategory;
@@ -73,6 +78,23 @@ struct Rng
 inline void generate (int bank, int role, int idx, float* out, std::string* nameOut)
 {
     for (int i = 0; i < kNumParams; ++i) out[i] = kSpecs[i].def;
+    if (bank == bUniverse)   // same ids and names as the older builds; sound mapped onto this engine
+    {
+        const auto id = fp::idOf (role, idx);
+        const auto o = fp::gen (id);
+        const bool bass = role == 1 || (role >= 8 && fp::FAMS[role - 8].bc == 1);
+        auto put = [&] (int p, float v) { out[p] = clampParam (p, v); };
+        put (pWave, (float) (o.eng == 2 || o.eng == 3 || o.eng == 5 ? 3 : o.eng == 4 || o.eng == 7 ? 2 : o.eng == 6 ? 0 : o.wave));
+        put (pUnison, bass ? 1.f : 1.f + std::floor (o.fa * 6.f));
+        put (pDetune, o.fb * 1.2f); put (pSpread, o.spread);
+        put (pAtk, 0.003f + o.atk * o.atk * 3.f); put (pDec, 0.05f + o.dec * o.dec * 4.f);
+        put (pSus, o.sus); put (pRel, 0.05f + o.rel * o.rel * 5.f);
+        put (pF1Cut, 150.f * std::pow (110.f, o.fcut)); put (pF1Res, o.res); put (pF1Env, o.fenv);
+        put (pF1Drive, o.vin * 0.3f); put (pLfoDepth, o.hum * 0.2f); put (pReverb, o.rv * 0.6f);
+        put (pSubOn, bass || o.eng == 5 ? 1.f : 0.f); put (pVol, 0.65f);
+        if (nameOut != nullptr) *nameOut = fp::nameOf (id);
+        return;
+    }
     Rng g ((uint32_t) (bank * 100003 + role * 1009 + idx * 7 + 1));
     const float bright = bank == bFantasy ? 1.25f : bank == bTranquillity ? 0.55f : bank == bSpace ? 0.9f : 0.75f;
     const float slow   = bank == bTranquillity ? 1.6f : bank == bSpace ? 1.3f : bank == bZensphere ? 1.1f : 0.8f;

@@ -29,11 +29,20 @@ public:
             if (n < total()) row (g, { split(), y, getWidth() - split(), rowH() }, juce::String (tr::presetName ({ bank, cat, n })),
                                   ! proc.currentIsUser() && proc.currentRef() == tr::Ref { bank, cat, n });
         }
+        g.setColour (juce::Colour (0x55ffffff)); g.fillRect (getWidth() - 8, rowH(), 6, rowH() * kRows);
+        g.setColour (juce::Colour (0xff8fe9ff));
+        g.fillRect (getWidth() - 10, rowH() + (int) ((double) top / juce::jmax (1, total()) * (rowH() * kRows - 14)), 10, 14);
         header (g, { 0, rowH() * (kRows + 1), getWidth(), getHeight() - rowH() * (kRows + 1) }, proc.currentName());
     }
     void mouseDown (const juce::MouseEvent&) override { dragged = 0; }
     void mouseDrag (const juce::MouseEvent& e) override        // swipe: one row of travel = one row of scroll
     {
+        if (e.getMouseDownX() > getWidth() - 34)
+        {
+            const float f = juce::jlimit (0.f, 1.f, (float) (e.y - rowH()) / (float) (rowH() * kRows));
+            top = (int) (f * (float) (total() - 1)) / kRows * kRows; top = juce::jlimit (0, juce::jmax (0, total() - kRows), top);
+            repaint(); return;
+        }
         const int steps = -e.getDistanceFromDragStartY() / rowH();
         if (steps != dragged) { scroll (e.getMouseDownX() >= split(), steps - dragged); dragged = steps; }
     }
