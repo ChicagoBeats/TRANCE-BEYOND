@@ -42,6 +42,7 @@ void TranceProcessor::prepareToPlay (double sr, int)
     engine.prepare (sr);
     reverb.reset();
     reverb.setSampleRate (sr);
+    fx.prepare (sr);
     std::fill (std::begin (heldNotes), std::end (heldNotes), false);
 }
 
@@ -56,7 +57,10 @@ void TranceProcessor::readParams()
     for (int i = 0; i < tr::kNumParams; ++i) v[i] = raw[i] != nullptr ? raw[i]->load() : tr::kSpecs[i].def;
     params = tr::makeParams (v);          // clamps + sanitises every value before it reaches the engine
     quality = tr::makeQuality (v);
+    params.lfoDepth = jmax (params.lfoDepth, wheelMod.load());
     engine.setParams (params, quality);
+    const float wb = wheelBend.load();
+    if (wb != lastBend) { engine.pitchBend (wb * 2.f); lastBend = wb; }
 }
 
 // Hold = sustain latch: note-offs are remembered instead of sent, and released when Hold is switched off.
@@ -107,10 +111,15 @@ void TranceProcessor::processBlock (AudioBuffer<float>& buffer, MidiBuffer& midi
     }
     if (n > pos) engine.render (L + pos, R + pos, n - pos);
 
+    auto val = [this] (int i) { return raw[i]->load(); };
+    auto on = [&] (int sw, int mix) { return val (sw) > 0.5f ? val (mix) : 0.f; };
+    fx.process (L, R, n, { on (tr::pChOn, tr::pChMix), val (tr::pChRate), val (tr::pChWidth), on (tr::pPhOn, tr::pPhMix), val (tr::pPhFreq), val (tr::pPhFeed),
+                           on (tr::pDlyOn, tr::pDlyMix), val (tr::pDlyTime), val (tr::pDlyFeed), val (tr::pPan) });
+
     const float rv = raw[tr::pReverb] != nullptr ? raw[tr::pReverb]->load() : 0.16f;
-    if (quality.reverb && rv > 0.002f && buffer.getNumChannels() > 1)
+    if (quality.reverb && val (tr::pRvOn) > 0.5f && rv > 0.002f && buffer.getNumChannels() > 1)
     {
-        Reverb::Parameters rp; rp.roomSize = 0.6f; rp.damping = 0.5f; rp.wetLevel = jlimit (0.f, 0.6f, rv); rp.dryLevel = 0.9f; rp.width = 1.f;
+        Reverb::Parameters rp; rp.roomSize = val (tr::pRvSize); rp.damping = 0.5f; rp.wetLevel = jlimit (0.f, 0.6f, rv); rp.dryLevel = 0.9f; rp.width = val (tr::pRvWidth);
         reverb.setParameters (rp);
         reverb.processStereo (L, R, n);
     }
@@ -279,11 +288,13 @@ void TranceProcessor::stepPreset (int dir)
         const auto n = tr::UserLibrary::names();
         if (n.isEmpty()) { userName = {}; presetBroadcaster.sendChangeMessage(); return; }
         int i = n.indexOf (userName);
-        i = i < 0 ? 0 : (i + dir + n.size()) % n.size();
+        i = i < 0 ? 0 : jlimit (0, n.size() - 1, i + dir);
         loadUser (n[i]);
         return;
     }
-    loadRef (tr::step (currentRef(), dir));
+    auto r = currentRef();                           // stop at the first / last preset of the category
+    r.idx = jlimit (0, tr::count (r.bank, r.cat) - 1, r.idx + dir);
+    loadRef (r);
 }
 
 void TranceProcessor::randomPreset()

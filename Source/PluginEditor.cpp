@@ -78,28 +78,55 @@ void ArtKeyboard::press (const juce::MouseEvent& e)
         downSounding = juce::jlimit (0, 127, n + shift());
         state.noteOn (1, downSounding, vel); down = n;
     }
-    repaint();
+    animate();
 }
 
 void ArtKeyboard::release()
 {
-    if (down >= 0) { state.noteOff (1, downSounding, 0.f); down = -1; downSounding = -1; }
+    if (down >= 0) { state.noteOff (1, downSounding, 0.f); down = -1; downSounding = -1; animate(); }
+}
+
+bool ArtKeyboard::isHeld (int n) const
+{
+    const int snd = juce::jlimit (0, 127, n + shift());
+    return n == down || (computerNotes != nullptr && (*computerNotes)[(size_t) snd])
+        || (live && state.isNoteOnForChannels (0xffff, snd));
+}
+
+void ArtKeyboard::timerCallback()      // fast dip on press, softer spring back on release
+{
+    bool moving = false;
+    for (int n = firstNote; n <= lastNote; ++n)
+    {
+        const float target = isHeld (n) ? 1.f : 0.f, d = depth[n];
+        if (d == target) continue;
+        depth[n] = target > d ? juce::jmin (1.f, d + 0.4f) : juce::jmax (0.f, d - 0.17f);
+        moving = true;
+    }
+    if (moving) repaint(); else stopTimer();
 }
 
 void ArtKeyboard::paint (juce::Graphics& g)
 {
-    const int sh = shift();
     for (int n = firstNote; n <= lastNote; ++n)
     {
-        const int snd = juce::jlimit (0, 127, n + sh);
-        const bool lit = n == down
-                      || (computerNotes != nullptr && (*computerNotes)[(size_t) snd])
-                      || (live && state.isNoteOnForChannels (0xffff, snd));
-        if (lit)
-        {
-            g.setColour (isBlack (n) ? violet.withAlpha (0.7f) : cyan.withAlpha (0.45f));
-            g.fillRect (keyRect (n));
-        }
+        const float d = depth[n];
+        if (d <= 0.f || art == nullptr) continue;
+        const auto r = keyRect (n).toNearestInt();
+        juce::Graphics::ScopedSaveState save (g);
+        g.reduceClipRegion (r);
+        if (! isBlack (n))
+            for (int m : { n - 1, n + 1 })
+                if (m >= firstNote && m <= lastNote && isBlack (m)) g.excludeClipRegion (keyRect (m).toNearestInt());
+        const int travel = juce::jmax (1, juce::roundToInt (d * (float) getHeight() * (isBlack (n) ? 0.025f : 0.045f)));
+        g.drawImageAt (*art, -origin.x, -origin.y + travel);
+        g.setColour (juce::Colours::black.withAlpha (0.7f * d));
+        g.fillRect (r.withHeight (travel));
+        g.setGradientFill (juce::ColourGradient (juce::Colours::black.withAlpha (0.4f * d), 0.f, 0.f,
+                             juce::Colours::transparentBlack, 0.f, (float) r.getHeight() * 0.7f, false));
+        g.fillRect (r);
+        g.setColour (accent.withAlpha (0.6f * d));
+        g.fillRect (r.withTop (r.getBottom() - 2));
     }
 }
 
@@ -119,10 +146,24 @@ void ArtToggle::paintButton (Graphics& g, bool, bool)
     else                  { g.setColour (Colour (0xcc070b16)); g.fillEllipse (b); }
 }
 
+namespace
+{
+    struct ArtButton { int skin; float x, y; int action; };
+    const ArtButton kArtButtons[] = {
+        {0,776,607,3},{0,977,607,1},{0,1015,607,2},
+        {1,1207,56,0},{1,1273,56,1},{1,1333,56,2},{1,91,57,4},
+        {2,1100,46,3},{2,1347,46,0},{2,1425,46,1},{2,1477,46,2},
+        {3,1196,47,3},{3,1397,47,1},{3,1469,47,2},{3,1558,47,0},
+        {4,1130,103,3},{4,395,50,4},
+        {5,1196,56,3},{5,1406,56,0},{5,1467,56,1},{5,1512,56,2} };
+    const float kWheels[6][5] = {   // pitch x, mod x, y, w, h (w = 0: none)
+        {52,145,732,68,154}, {48,149,744,70,160}, {0,0,0,0,0}, {62,163,809,70,112}, {0,0,0,0,0}, {129,208,823,60,84} };
+}
+
 // ---------------------------------------------------------------- editor
 TranceEditor::TranceEditor (TranceProcessor& p)
     : AudioProcessorEditor (&p), proc (p),
-      keyboard (p.keyboardState), browser (p)
+      keyboard (p.keyboardState), browser (p), skinBrowser (p)
 {
     setLookAndFeel (&lnf);
     setOpaque (true);
@@ -138,6 +179,14 @@ TranceEditor::TranceEditor (TranceProcessor& p)
     keyboard.computerNotes = &computerNotes;
     addAndMakeVisible (keyboard);
 
+    addChildComponent (skinBrowser);
+    pitchWheel.setRange (-1.0, 1.0); modWheel.setRange (0.0, 1.0);
+    pitchWheel.setValue (0.0); modWheel.setValue (proc.wheelMod.load());
+    pitchWheel.onValueChange = [this] { proc.wheelBend.store ((float) pitchWheel.getValue()); };
+    pitchWheel.onDragEnd = [this] { pitchWheel.setValue (0.0); };      // springs back like a real wheel
+    modWheel.onValueChange = [this] { proc.wheelMod.store ((float) modWheel.getValue()); };
+    for (auto* w : { &pitchWheel, &modWheel }) { w->setLookAndFeel (&lnf); addChildComponent (w); }
+    skinBrowser.onLibrary = [this] { toggleBrowser(); };
     addChildComponent (browser);
     browser.onClose = [this] { browser.setVisible (false); grabKeyboardFocus(); };
 
@@ -157,6 +206,7 @@ TranceEditor::TranceEditor (TranceProcessor& p)
 
 TranceEditor::~TranceEditor()
 {
+    pitchWheel.setLookAndFeel (nullptr); modWheel.setLookAndFeel (nullptr); proc.wheelBend.store (0.f);
     stopTimer();
     for (int k = 0; k < kNumKeyMap; ++k) if (keyNote[k] > 0) proc.keyboardState.noteOff (1, keyNote[k], 0.f);
     proc.presetBroadcaster.removeChangeListener (this);
@@ -256,6 +306,21 @@ void TranceEditor::buildSkin()
     skin = ImageCache::getFromMemory (data[skinIndex], sizes[skinIndex]);
     bg = {};
     keyboard.setWhiteKeys (sk.whiteKeys);
+    static const juce::uint32 accents[] { 0xffdfe8ff, 0xff4fe3ff, 0xffff5fd2, 0xffa878ff, 0xff52ffc8, 0xffffb45a };
+    keyboard.accent = juce::Colour (accents[skinIndex]);
+    keyboard.art = &bg;
+    skinBrowser.setVisible (skinIndex == 1);
+    for (auto* w : { &pitchWheel, &modWheel }) w->setVisible (kWheels[skinIndex][3] > 0);
+    artButtons.clear();
+    for (const auto& b : kArtButtons)
+    {
+        if (b.skin != skinIndex) continue;
+        auto* h = artButtons.add (new HitArea());
+        const int a = b.action;
+        h->onClick = [this, a] { if (a == 0) proc.randomPreset(); else if (a == 1) proc.undo(); else if (a == 2) proc.redo();
+                                 else if (a == 3) toggleBrowser(); else toggleFavorite(); };
+        addAndMakeVisible (h);
+    }
 
     // colour used to cover the baked preset name: the Motion art keeps its measured colour, the others sample their own panel
     nameFill = Colour (0xff0a1226);
@@ -305,6 +370,14 @@ void TranceEditor::resized()
     arrow (prevPreset, sk.prev);
     arrow (nextPreset, sk.next);
     keyboard.setBounds (scaledBox (sk.keys));
+    keyboard.origin = keyboard.getPosition() - juce::Point<int> (0, barHeight());
+    const auto& wh = kWheels[skinIndex];
+    pitchWheel.setBounds (scaled (wh[0], wh[2], wh[3], wh[4]));
+    modWheel.setBounds (scaled (wh[1], wh[2], wh[3], wh[4]));
+    for (int i = 0, j = 0; i < juce::numElementsInArray (kArtButtons); ++i)
+        if (kArtButtons[i].skin == skinIndex && j < artButtons.size())
+            artButtons[j++]->setBounds (scaled (kArtButtons[i].x - 24.f, kArtButtons[i].y - 22.f, 48.f, 44.f));
+    skinBrowser.setBounds (scaled (424.f, 178.f, 834.f, 468.f));
     browser.setBounds (skinArea().reduced (jmax (10, getWidth() / 60)));
     layoutBar();
 }
@@ -481,7 +554,7 @@ void TranceEditor::mouseDown (const MouseEvent& e)
         return;
     }
     const auto& sk = skins::kSkins[skinIndex];
-    if (sk.nameBox.w > 0.f && scaledBox (sk.nameBox).contains (e.getPosition())) toggleBrowser();   // click the baked name to open the library
+    if (e.eventComponent == this && sk.nameBox.w > 0.f && scaledBox (sk.nameBox).contains (e.getPosition())) toggleBrowser();   // click the baked name to open the library
 }
 
 void TranceEditor::mouseMove (const MouseEvent& e)
@@ -519,7 +592,7 @@ bool TranceEditor::keyPressed (const KeyPress& k)
         return false;
     }
     if (mods.isAltDown() && ch >= '1' && ch < '1' + skins::kNumSkins) { setSkin (ch - '1'); layoutBar(); repaint(); return true; }
-    if (k == KeyPress::escapeKey) { if (browser.isVisible()) toggleBrowser(); else { proc.panic(); computerNotes.reset(); repaint(); } return true; }
+    if (k == KeyPress::escapeKey) { if (browser.isVisible()) toggleBrowser(); else { proc.panic(); computerNotes.reset(); keyboard.animate(); repaint(); } return true; }
     if (k == KeyPress::leftKey)  { stepPreset (-1); return true; }
     if (k == KeyPress::rightKey) { stepPreset (+1); return true; }
     if (ch == 'Z' || ch == 'X') return true;                                  // consumed; handled on the key edge in keyStateChanged
@@ -534,7 +607,7 @@ bool TranceEditor::keyStateChanged (bool)
         // release anything that is still sounding, but never start new notes while a shortcut / the library is in use
         for (int k = 0; k < kNumKeyMap; ++k)
             if (keyNote[k] > 0 && ! KeyPress::isKeyCurrentlyDown (kKeyMap[k].key)) { proc.keyboardState.noteOff (1, keyNote[k], 0.f); computerNotes[(size_t) keyNote[k]] = false; keyNote[k] = 0; }
-        keyboard.repaint();
+        keyboard.animate();
         return false;
     }
 
@@ -560,7 +633,7 @@ bool TranceEditor::keyStateChanged (bool)
             computerNotes[(size_t) keyNote[k]] = false; keyNote[k] = 0; used = true;
         }
     }
-    if (used) keyboard.repaint();
+    if (used) keyboard.animate();
     return used;
 }
 

@@ -156,7 +156,7 @@ inline void presetValues (Ref r, float* out)
     if (r.bank == bTrinity)
     {
         const auto& row = kTri[triIndex().first[(size_t) r.cat] + r.idx];
-        for (int i = 0; i < kNumParams; ++i) out[i] = clampParam (i, row.v[i]);
+        for (int i = 0; i < kNumParams; ++i) out[i] = i > pReverb ? kSpecs[i].def : clampParam (i, row.v[i]);   // FX settings are not stored in the bank
         return;
     }
     generate (r.bank, r.cat, r.idx, out, nullptr);

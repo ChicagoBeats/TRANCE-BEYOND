@@ -3,6 +3,7 @@
 #include "PluginProcessor.h"
 #include "Skins.h"
 #include "PresetBrowser.h"
+#include "SkinBrowser.h"
 #include <bitset>
 
 // Draws only glow rings / pointers on top of the baked design art, and press overlays on the keys.
@@ -14,12 +15,16 @@ public:
     juce::Slider::SliderLayout getSliderLayout (juce::Slider& s) override { juce::Slider::SliderLayout l; l.sliderBounds = s.getLocalBounds(); return l; }   // track = the whole hot-spot
 };
 
-class ArtKeyboard : public juce::Component, private juce::MidiKeyboardStateListener, private juce::AsyncUpdater
+class ArtKeyboard : public juce::Component, private juce::MidiKeyboardStateListener, private juce::AsyncUpdater, private juce::Timer
 {
 public:
     explicit ArtKeyboard (juce::MidiKeyboardState& s) : state (s) { setOpaque (false); }   // not listening until setLive (true)
     ~ArtKeyboard() override { state.removeListener (this); cancelPendingUpdate(); }
     void paint (juce::Graphics&) override;
+    const juce::Image* art = nullptr;   // scaled skin, so the key itself can move
+    juce::Point<int> origin;
+    juce::Colour accent;
+    void animate() { if (! isTimerRunning()) startTimerHz (60); }
     // live = glow follows incoming MIDI (an animation, off by default). Mouse and computer-keyboard presses always show.
     void setLive (bool on) { if (on == live) return; live = on; if (on) state.addListener (this); else { state.removeListener (this); cancelPendingUpdate(); } repaint(); }
     void mouseDown (const juce::MouseEvent& e) override { press (e); }
@@ -48,7 +53,10 @@ private:
     void release();
     void handleNoteOn (juce::MidiKeyboardState*, int, int, float) override { triggerAsyncUpdate(); }
     void handleNoteOff (juce::MidiKeyboardState*, int, int, float) override { triggerAsyncUpdate(); }
-    void handleAsyncUpdate() override { repaint(); }
+    void handleAsyncUpdate() override { animate(); }
+    void timerCallback() override;
+    bool isHeld (int n) const;
+    float depth[128] {};
     juce::MidiKeyboardState& state;
     int down = -1, downSounding = -1, numWhite = 43, lastNote = 96;
     bool live = false;
@@ -151,6 +159,9 @@ private:
     HitArea prevPreset, nextPreset;
     ArtKeyboard keyboard;
     PresetBrowser browser;
+    SkinBrowser skinBrowser;
+    ArtFader pitchWheel, modWheel;
+    juce::OwnedArray<HitArea> artButtons;
 
     std::vector<Item> items;
     juce::Rectangle<int> readoutRect;

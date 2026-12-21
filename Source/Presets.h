@@ -14,7 +14,9 @@ enum ParamKind { kFloat, kInt, kChoice, kBool };
 // Order matters: it is the order parameters are registered with the host.
 enum ParamIndex { pVol, pAtk, pDec, pSus, pRel, pF1Cut, pF1Res, pF1Drive, pF1Env, pF2Cut, pF2Res,
                   pFine, pDetune, pSpread, pLfoRate, pLfoDepth, pUnison, pSubOct, pWave, pQuality,
-                  pSubOn, pF1On, pF2On, pReverb, kNumParams };
+                  pSubOn, pF1On, pF2On, pReverb,
+                  pChMix, pChRate, pChWidth, pPhMix, pPhFreq, pPhFeed, pDlyMix, pDlyTime, pDlyFeed, pRvSize, pRvWidth, pPan,
+                  pChOn, pPhOn, pDlyOn, pRvOn, kNumParams };
 
 struct ParamSpec { const char* id; const char* name; ParamKind kind; float lo, hi, def, skew; };
 
@@ -43,6 +45,22 @@ inline constexpr ParamSpec kSpecs[kNumParams] = {
     { "f1On",    "Filter 1 On",        kBool,   0.f,     1.f,     1.f,     1.f   },
     { "f2On",    "Filter 2 On",        kBool,   0.f,     1.f,     0.f,     1.f   },
     { "reverb",  "Reverb",             kFloat,  0.f,     1.f,     0.16f,   1.f   },
+    { "chMix", "chMix", kFloat, 0.00f, 1.00f, 0.00f, 1.f },
+    { "chRate", "chRate", kFloat, 0.05f, 6.00f, 0.80f, 1.f },
+    { "chWidth", "chWidth", kFloat, 0.00f, 1.00f, 0.50f, 1.f },
+    { "phMix", "phMix", kFloat, 0.00f, 1.00f, 0.00f, 1.f },
+    { "phFreq", "phFreq", kFloat, 100.00f, 4000.00f, 800.00f, 1.f },
+    { "phFeed", "phFeed", kFloat, 0.00f, 0.85f, 0.30f, 1.f },
+    { "dlyMix", "dlyMix", kFloat, 0.00f, 1.00f, 0.00f, 1.f },
+    { "dlyTime", "dlyTime", kFloat, 0.05f, 1.50f, 0.35f, 1.f },
+    { "dlyFeed", "dlyFeed", kFloat, 0.00f, 0.90f, 0.35f, 1.f },
+    { "rvSize", "rvSize", kFloat, 0.00f, 1.00f, 0.60f, 1.f },
+    { "rvWidth", "rvWidth", kFloat, 0.00f, 1.00f, 1.00f, 1.f },
+    { "pan", "pan", kFloat, -1.00f, 1.00f, 0.00f, 1.f },
+    { "chOn", "chOn", kBool, 0.f, 1.f, 1.f, 1.f },
+    { "phOn", "phOn", kBool, 0.f, 1.f, 1.f, 1.f },
+    { "dlyOn", "dlyOn", kBool, 0.f, 1.f, 1.f, 1.f },
+    { "rvOn", "rvOn", kBool, 0.f, 1.f, 1.f, 1.f },
 };
 
 inline float clampParam (int i, float v)

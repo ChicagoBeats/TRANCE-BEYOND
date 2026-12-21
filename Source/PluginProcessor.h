@@ -1,4 +1,5 @@
 #pragma once
+#include "FxRack.h"
 #include <juce_audio_utils/juce_audio_utils.h>
 #include <array>
 #include "TranceEngine.h"
@@ -87,6 +88,11 @@ private:
     tr::Params params;
     tr::Quality quality = tr::qualityFor (1);
     juce::Reverb reverb;
+    tr::FxRack fx;
+    float lastBend = 0.f;
+public:
+    std::atomic<float> wheelBend { 0.f }, wheelMod { 0.f };
+private:
     double sampleRateHz = 44100.0;
     std::atomic<int> curRef { 0 }, pendingProgram { -1 };
     juce::String userName;                      // non-empty while a My Presets sound is loaded
