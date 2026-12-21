@@ -186,7 +186,8 @@ TranceEditor::TranceEditor (TranceProcessor& p)
     pitchWheel.onDragEnd = [this] { pitchWheel.setValue (0.0); };      // springs back like a real wheel
     modWheel.onValueChange = [this] { proc.wheelMod.store ((float) modWheel.getValue()); };
     for (auto* w : { &pitchWheel, &modWheel }) { w->setLookAndFeel (&lnf); addChildComponent (w); }
-    skinBrowser.onLibrary = [this] { toggleBrowser(); };
+    skinBrowser.onClose = [this] { skinBrowser.setVisible (false); };
+    skinBrowser.onLibrary = [this] { skinBrowser.setVisible (skinIndex == 1); browser.setVisible (true); browser.toFront (false); browser.showCurrent(); layoutBar(); repaint (barArea()); };
     addChildComponent (browser);
     browser.onClose = [this] { browser.setVisible (false); grabKeyboardFocus(); };
 
@@ -310,6 +311,7 @@ void TranceEditor::buildSkin()
     keyboard.accent = juce::Colour (accents[skinIndex]);
     keyboard.art = &bg;
     skinBrowser.setVisible (skinIndex == 1);
+    skinBrowser.overlay = skinIndex != 1;
     for (auto* w : { &pitchWheel, &modWheel }) w->setVisible (kWheels[skinIndex][3] > 0);
     artButtons.clear();
     for (const auto& b : kArtButtons)
@@ -490,6 +492,10 @@ void TranceEditor::paintBar (Graphics& g)
 
 void TranceEditor::toggleBrowser()
 {
+    if (! browser.isVisible() && skinIndex != 1)   // same browser on every skin
+    {
+        skinBrowser.setVisible (! skinBrowser.isVisible()); skinBrowser.toFront (false); return;
+    }
     const bool show = ! browser.isVisible();
     browser.setVisible (show);
     if (show) { browser.toFront (false); browser.showCurrent(); }
@@ -592,6 +598,7 @@ bool TranceEditor::keyPressed (const KeyPress& k)
         return false;
     }
     if (mods.isAltDown() && ch >= '1' && ch < '1' + skins::kNumSkins) { setSkin (ch - '1'); layoutBar(); repaint(); return true; }
+    if (k == KeyPress::escapeKey && skinIndex != 1 && skinBrowser.isVisible()) { skinBrowser.setVisible (false); return true; }
     if (k == KeyPress::escapeKey) { if (browser.isVisible()) toggleBrowser(); else { proc.panic(); computerNotes.reset(); keyboard.animate(); repaint(); } return true; }
     if (k == KeyPress::leftKey)  { stepPreset (-1); return true; }
     if (k == KeyPress::rightKey) { stepPreset (+1); return true; }

@@ -182,7 +182,7 @@ private:
             for (const auto& n : tr::UserLibrary::names()) if (n.toLowerCase().contains (q)) entries.push_back (makeUserEntry (n));
             for (int b = 0; b < tr::kNumBanks && entries.size() < 500; ++b)
                 for (int c = 0; c < tr::numCategories (b) && entries.size() < 500; ++c)
-                    for (int i = 0; i < juce::jmin (tr::count (b, c), 1600) && entries.size() < 500; ++i)
+                    for (int i = 0; i < juce::jmin (tr::count (b, c), b > tr::bUniverse ? 100 : 1600) && entries.size() < 500; ++i)
                         if (juce::String (tr::presetName ({ b, c, i })).toLowerCase().contains (q)) entries.push_back (makeRefEntry ({ b, c, i }));
             rowsText = juce::String ((int) entries.size()) + (entries.size() >= 500 ? "+ matches (showing first 500)" : " matches");
         }

@@ -293,7 +293,8 @@ void TranceProcessor::stepPreset (int dir)
         return;
     }
     auto r = currentRef();                           // stop at the first / last preset of the category
-    r.idx = jlimit (0, tr::count (r.bank, r.cat) - 1, r.idx + dir);
+    const int first = r.idx / 100 * 100;              // arrows stay on the current page of 100
+    r.idx = jlimit (first, jmin (first + 99, tr::count (r.bank, r.cat) - 1), r.idx + dir);
     loadRef (r);
 }
 

@@ -3,6 +3,8 @@
 #pragma once
 #include <cmath>
 #include "ClassicUniverse.h"
+#include "OldBanks.h"
+#include "MoreBanks.h"
 #include "Presets.h"
 #include "TrinityBank.h"
 #include <string>
@@ -15,14 +17,14 @@ namespace tr
 struct Ref { int bank = 0, cat = 0, idx = 0; };
 inline bool operator== (const Ref& a, const Ref& b) { return a.bank == b.bank && a.cat == b.cat && a.idx == b.idx; }
 
-enum BankId { bFactory, bTrinity, bZensphere, bTranquillity, bSpace, bFantasy, bUniverse, kNumBanks };
+enum BankId { bFactory, bTrinity, bZensphere, bTranquillity, bSpace, bFantasy, bUniverse, bNexus, bZen, bTranq, bSpc, bPalace, bRnb, bAtmos, bBeau, bTriVar, bBlend, kNumBanks };
 inline constexpr int kGenPerCategory = 100;
 inline constexpr int kNumRoles = 8;
 inline constexpr const char* kRoleNames[kNumRoles] = { "Pads", "Leads", "Basses", "Plucks", "Keys", "Bells", "Arps", "Textures" };
 
 inline const char* bankName (int b)
 {
-    static const char* n[kNumBanks] = { "Factory", "Trinity (500 authored)", "Zensphere", "Tranquillity", "Space", "Fantasy", "Classic Universe" };
+    static const char* n[kNumBanks] = { "Factory", "Trinity (500 authored)", "Zensphere Native", "Tranquillity Native", "Space Native", "Fantasy Native", "Original Fantasy", "Classic", "Zensphere", "Tranquillity", "Space", "PALACE", "True R&B", "Atmos", "Beautiful", "Trinity Variations", "Fantasy x Tranquillity" };
     return n[b < 0 ? 0 : b >= kNumBanks ? kNumBanks - 1 : b];
 }
 inline bool isGenerated (int b) { return b >= bZensphere; }
@@ -40,8 +42,21 @@ inline const TriIndex& triIndex()
     return t;
 }
 
+inline const char* const kNexus[9] = { "Bass", "Lead", "Pad", "Pluck", "Keys", "Arp", "Sequence", "FX", "Synth" };
+inline const old::Cat& oldCat (int b, int c) { return b == bZen ? old::kZen[c] : b == bTranq ? old::kTranq[c] : b == bSpc ? old::kSpace[c] : old::kPalace[c]; }
+
+inline const more::Fam& moreFam (int b, int c) { return b == bRnb ? more::kRnb[c] : b == bAtmos ? more::kAtmos[c] : more::kBeau[c]; }
+
 inline int numCategories (int b)
 {
+    if (b == bRnb) return 16;
+    if (b == bAtmos) return 10;
+    if (b == bBeau) return 6;
+    if (b == bTriVar) return 20;
+    if (b == bBlend) return fp::numCats();
+    if (b == bNexus) return 9;
+    if (b == bPalace) return 120;
+    if (b >= bZen) return 240;
     if (b == bUniverse) return fp::numCats();
     if (b == bFactory) return 1;
     if (b == bTrinity) return kTriDepts;
@@ -50,12 +65,21 @@ inline int numCategories (int b)
 inline std::string categoryName (int b, int c)
 {
     if (b == bFactory) return "Factory";
+    if (b == bBlend) return fp::catName (c < 0 || c >= fp::numCats() ? 0 : c);
+    if (b == bTriVar) return more::kTriDept[c < 0 || c >= 20 ? 0 : c];
+    if (b >= bRnb) return moreFam (b, c < 0 || c >= numCategories (b) ? 0 : c).name;
+    if (b >= bNexus) { const int i = c < 0 || c >= numCategories (b) ? 0 : c; return b == bNexus ? kNexus[i] : oldCat (b, i).name; }
     if (b == bUniverse) return fp::catName (c < 0 || c >= fp::numCats() ? 0 : c);
     if (b == bTrinity) return kTriDeptNames[c < 0 ? 0 : c >= kTriDepts ? kTriDepts - 1 : c];
     return kRoleNames[c < 0 ? 0 : c >= kNumRoles ? kNumRoles - 1 : c];
 }
 inline int count (int b, int c)
 {
+    if (b == bNexus) return 10;
+    if (b == bRnb || b == bAtmos) return 1000000;
+    if (b == bBeau || b == bBlend) return 500000;
+    if (b == bTriVar) return 5398250;
+    if (b >= bZen) return oldCat (b, c < 0 || c >= numCategories (b) ? 0 : c).size;
     if (b == bUniverse) return (int) fp::PER;
     if (b == bFactory) return (int) presets().size();
     if (b == bTrinity) return triIndex().count[(size_t) (c < 0 ? 0 : c >= kTriDepts ? kTriDepts - 1 : c)];
@@ -93,6 +117,74 @@ inline void generate (int bank, int role, int idx, float* out, std::string* name
         put (pF1Drive, o.vin * 0.3f); put (pLfoDepth, o.hum * 0.2f); put (pReverb, o.rv * 0.6f);
         put (pSubOn, bass || o.eng == 5 ? 1.f : 0.f); put (pVol, 0.65f);
         if (nameOut != nullptr) *nameOut = fp::nameOf (id);
+        return;
+    }
+    if (bank == bBlend)
+    {
+        generate (bUniverse, role, idx, out, nameOut);
+        out[pReverb] = clampParam (pReverb, out[pReverb] + 0.12f); out[pSpread] = clampParam (pSpread, out[pSpread] * 1.3f); out[pF1Cut] = clampParam (pF1Cut, out[pF1Cut] * 0.8f);
+        if (nameOut != nullptr) *nameOut += " x Tranq";
+        return;
+    }
+    if (bank == bTriVar)   // 25 authored bases per department x combinations of up to three modifiers
+    {
+        constexpr int N = more::kNumMods, P2 = N * (N - 1) / 2;
+        const auto& info = more::kBase[role * 25 + idx % 25];
+        int c = idx / 25, want[3] {}, n = 0;
+        if (c > 0)
+        {
+            --c;
+            if (c < N) want[n++] = c;
+            else if ((c -= N) < P2) { for (int a = 0; a < N - 1; ++a) { const int m = N - 1 - a; if (c < m) { want[n++] = a; want[n++] = a + 1 + c; break; } c -= m; } }
+            else { c -= P2; for (int a = 0; a < N - 2 && n == 0; ++a) for (int b = a + 1; b < N - 1; ++b) { const int m = N - 1 - b; if (c < m) { want[n++] = a; want[n++] = b; want[n++] = b + 1 + c; break; } c -= m; } }
+        }
+        int row = 0;
+        for (int i = 0; i < kTriCount; ++i) if (std::string (kTri[i].name) == info.name) { row = i; break; }
+        for (int i = 0; i < kNumParams; ++i) out[i] = i > pReverb ? kSpecs[i].def : clampParam (i, kTri[row].v[i]);
+        std::string label = info.name; int used[3] { -1, -1, -1 };
+        static constexpr int target[7] = { pF1Cut, pF1Res, pF1Env, pAtk, pDec, pSus, pRel };
+        for (int k = 0; k < n; ++k)
+        {
+            int m = want[k];
+            for (int t = 0; t < N && (info.skip[m] == '1' || m == used[0] || m == used[1]); ++t) m = (m + 1) % N;
+            used[k] = m;
+            for (int j = 0; j < 7; ++j) out[target[j]] = clampParam (target[j], out[target[j]] * more::kMods[m].mul[j] + more::kMods[m].add[j]);
+            label += (k == 0 ? " - " : " + "); label += more::kMods[m].name;
+        }
+        if (nameOut != nullptr) *nameOut = label;
+        return;
+    }
+    if (bank >= bRnb)   // deterministic pick inside the old family's parameter ranges
+    {
+        const auto& f = moreFam (bank, role);
+        Rng g ((uint32_t) (bank * 100003 + role * 1009 + idx * 7 + 1));
+        float v[10];
+        for (int i = 0; i < 10; ++i) v[i] = g.r (f.r[2 * i], f.r[2 * i + 1]);
+        auto put = [&] (int p, float x) { out[p] = clampParam (p, x); };
+        put (pF1Cut, 150.f * std::pow (110.f, v[0])); put (pF1Res, v[1]); put (pAtk, 0.005f + v[2] * 2.f); put (pDec, 0.05f + v[3] * 3.f);
+        put (pSus, v[4]); put (pRel, 0.05f + v[5] * 4.f); put (pF1Env, v[6]); put (pSubOn, v[7] > 0.05f ? 1.f : 0.f);
+        put (pReverb, v[9] * 0.6f); put (pWave, (float) f.wave); put (pVol, 0.65f);
+        if (nameOut == nullptr) return;
+        const auto* words = bank == bRnb ? more::kRnbWords : bank == bAtmos ? more::kAtmosWords : more::kBeauWords;
+        *nameOut = std::string (words[idx % 576]) + " " + f.suffix;
+        if (idx >= (bank == bBeau ? 1728 : 576)) *nameOut += " #" + std::to_string (idx);
+        return;
+    }
+    if (bank >= bNexus)   // old names; sound built by this engine from the category's role
+    {
+        static constexpr int nr[9] = { 2, 1, 0, 3, 4, 6, 6, 7, 1 };
+        const int flavour = bank == bTranq ? bTranquillity : bank == bSpc ? bSpace : bank == bPalace ? bFantasy : bZensphere;
+        generate (flavour, bank == bNexus ? nr[role] : oldCat (bank, role).role, idx + (bank * 1009 + role) * 101, out, nullptr);
+        if (nameOut == nullptr) return;
+        if (bank == bPalace) *nameOut = std::string (oldCat (bank, role).prefix) + " " + old::kPalaceName[(idx * 1237 + role * 311) % 2000];
+        else if (bank != bNexus) *nameOut = std::string (oldCat (bank, role).name) + " #" + std::to_string (idx);
+        else
+        {
+            static const char* pad[10] = { "Dream Pad", "Ethereal Strings", "Future Pad", "Glass Heaven", "Lush Ambient", "Metallic Pad", "Mystic Atmosphere", "Neo Dream", "Space Pad", "Trance Pad" };
+            static const char* a[10] = { "Neon", "Glass", "Cosmic", "Velvet", "Chrome", "Lunar", "Ember", "Hyper", "Crystal", "Night" };
+            static const char* z[10] = { "Rush", "Bite", "Drive", "Pulse", "Voyage", "Edge", "Bloom", "Signal", "Wave", "Drop" };
+            *nameOut = role == 2 ? std::string (pad[idx]) : std::string (a[(role * 3 + idx) % 10]) + " " + kNexus[role] + " " + z[(idx * 7 + role) % 10];
+        }
         return;
     }
     Rng g ((uint32_t) (bank * 100003 + role * 1009 + idx * 7 + 1));
