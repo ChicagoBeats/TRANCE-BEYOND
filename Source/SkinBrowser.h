@@ -13,13 +13,19 @@ public:
     void paint (juce::Graphics& g) override
     {
         g.fillAll (juce::Colour (0xff0a0b2e));
-        header (g, { 0, 0, split() - 4, rowH() }, juce::String (tr::bankName (bank)) + "  >");
+        header (g, { 0, 0, split() - 4, rowH() }, "All categories (" + juce::String ((int) all().size()) + ")");
         header (g, { split(), 0, getWidth() - split(), rowH() }, "Presets " + juce::String (top + 1) + "-"
                 + juce::String (juce::jmin (top + kRows, total())) + " of " + juce::String (total()) + "   (search)");
         for (int i = 0; i < kRows; ++i)
         {
             const int y = rowH() * (i + 1), c = catTop + i, n = top + i;
-            if (c < tr::numCategories (bank)) row (g, { 0, y, split() - 4, rowH() }, tr::categoryName (bank, c), c == cat);
+            if (c < (int) all().size())
+            {
+                const auto r = all()[(size_t) c];
+                const auto bankShort = juce::String (tr::bankName (r.bank)).upToFirstOccurrenceOf (" (", false, false);
+                row (g, { 0, y, split() - 4, rowH() }, (r.bank == tr::bFactory ? bankShort : bankShort + " / " + juce::String (tr::categoryName (r.bank, r.cat)))
+                     + " (" + juce::String (tr::count (r.bank, r.cat)) + ")", r.bank == bank && r.cat == cat);
+            }
             if (n < total()) row (g, { split(), y, getWidth() - split(), rowH() }, juce::String (tr::presetName ({ bank, cat, n })),
                                   ! proc.currentIsUser() && proc.currentRef() == tr::Ref { bank, cat, n });
         }
@@ -39,10 +45,10 @@ public:
         if (i < 0)
         {
             if (right) { if (onLibrary) onLibrary(); return; }
-            bank = (bank + 1) % tr::kNumBanks; cat = catTop = top = 0;
+            return;
         }
         else if (i < kRows && right) { if (top + i < total()) proc.loadRef ({ bank, cat, top + i }); }
-        else if (i < kRows && catTop + i < tr::numCategories (bank)) { cat = catTop + i; top = 0; }
+        else if (i < kRows && catTop + i < (int) all().size()) { bank = all()[(size_t) (catTop + i)].bank; cat = all()[(size_t) (catTop + i)].cat; top = 0; }
         repaint();
     }
     void mouseWheelMove (const juce::MouseEvent& e, const juce::MouseWheelDetails& w) override
@@ -52,13 +58,23 @@ public:
 
 private:
     static constexpr int kRows = 10;
+    static const std::vector<tr::Ref>& all()     // every category of every bank, in bank order
+    {
+        static const std::vector<tr::Ref> v = [] {
+            std::vector<tr::Ref> a;
+            for (int b = 0; b < tr::kNumBanks; ++b)
+                for (int c = 0; c < tr::numCategories (b); ++c) a.push_back ({ b, c, 0 });
+            return a;
+        }();
+        return v;
+    }
     int rowH() const { return juce::jmax (1, getHeight() / (kRows + 2)); }
-    int split() const { return getWidth() * 38 / 100; }
+    int split() const { return getWidth() * 48 / 100; }
     int total() const { return tr::count (bank, cat); }
     void scroll (bool right, int d)
     {
         if (right) top = juce::jlimit (0, juce::jmax (0, total() - kRows), top + d);
-        else catTop = juce::jlimit (0, juce::jmax (0, tr::numCategories (bank) - kRows), catTop + d);
+        else catTop = juce::jlimit (0, juce::jmax (0, (int) all().size() - kRows), catTop + d);
         repaint();
     }
     void follow()     // show the page that holds the active preset: 1-10, 11-20, ...
@@ -67,7 +83,8 @@ private:
         const auto r = proc.currentRef();
         bank = r.bank; cat = r.cat;
         top = r.idx / kRows * kRows;
-        catTop = r.cat / kRows * kRows;
+        for (int i = 0; i < (int) all().size(); ++i)
+            if (all()[(size_t) i].bank == bank && all()[(size_t) i].cat == cat) catTop = i / kRows * kRows;
     }
     void changeListenerCallback (juce::ChangeBroadcaster*) override { follow(); repaint(); }
     void header (juce::Graphics& g, juce::Rectangle<int> r, const juce::String& t)
