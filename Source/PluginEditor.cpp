@@ -151,7 +151,7 @@ namespace
     struct ArtButton { int skin; float x, y; int action; };
     const ArtButton kArtButtons[] = {
         {0,776,607,3},{0,977,607,1},{0,1015,607,2},
-        {1,1207,56,0},{1,1273,56,1},{1,1333,56,2},{1,91,57,4},
+        {1,1207,56,0},{1,1273,56,1},{1,1333,56,2},{1,91,57,4}, {1,1101,714,5},
         {2,1100,46,3},{2,1347,46,0},{2,1425,46,1},{2,1477,46,2},
         {3,1196,47,3},{3,1397,47,1},{3,1469,47,2},{3,1558,47,0},
         {4,1130,103,3},{4,395,50,4},
@@ -320,7 +320,16 @@ void TranceEditor::buildSkin()
         auto* h = artButtons.add (new HitArea());
         const int a = b.action;
         h->onClick = [this, a] { if (a == 0) proc.randomPreset(); else if (a == 1) proc.undo(); else if (a == 2) proc.redo();
-                                 else if (a == 3) toggleBrowser(); else toggleFavorite(); };
+                                 else if (a == 3) toggleBrowser(); else if (a == 4) toggleFavorite();
+                                 else
+                                 {
+                                     PopupMenu m;
+                                     auto* p = proc.apvts.getParameter ("poly");
+                                     for (int v : { 1, 4, 8, 16, 32 })
+                                         m.addItem (String (v), true, roundToInt (p->convertFrom0to1 (p->getValue())) == v,
+                                                    [this, p, v] { p->setValueNotifyingHost (p->convertTo0to1 ((float) v)); repaint(); });
+                                     m.showMenuAsync (PopupMenu::Options());
+                                 } };
         addAndMakeVisible (h);
     }
 
@@ -379,7 +388,8 @@ void TranceEditor::resized()
     for (int i = 0, j = 0; i < juce::numElementsInArray (kArtButtons); ++i)
         if (kArtButtons[i].skin == skinIndex && j < artButtons.size())
             artButtons[j++]->setBounds (scaled (kArtButtons[i].x - 24.f, kArtButtons[i].y - 22.f, 48.f, 44.f));
-    skinBrowser.setBounds (scaled (424.f, 178.f, 834.f, 468.f));
+    skinBrowser.setTransform (juce::AffineTransform::scale (s).translated (0.f, (float) barHeight()));
+    skinBrowser.setBounds (424, 102, SkinBrowser::kW, SkinBrowser::kH);
     browser.setBounds (skinArea().reduced (jmax (10, getWidth() / 60)));
     layoutBar();
 }
@@ -547,10 +557,19 @@ void TranceEditor::paint (Graphics& g)
         g.setColour (Colour (0xff6fb7d8)); g.setFont (Font (jmax (9.f, 14.f * s)));
         g.drawText ("Quality, voices and size: use the bar above", q.reduced (4), Justification::centredLeft);
     }
+
+    if (skinIndex == 1)       // live value over the painted Polyphony box
+    {
+        const auto r = scaled (1064.f, 699.f, 54.f, 30.f);
+        g.setColour (Colour (0xff0a1226)); g.fillRect (r);
+        g.setColour (Colours::white); g.setFont ((float) r.getHeight() * 0.7f);
+        g.drawText (String (roundToInt (proc.apvts.getRawParameterValue ("poly")->load())), r, Justification::centred, false);
+    }
 }
 
 void TranceEditor::mouseDown (const MouseEvent& e)
 {
+    if (dynamic_cast<TextEditor*> (e.eventComponent) != nullptr || e.eventComponent->findParentComponentOfClass<TextEditor>() != nullptr) return;
     grabKeyboardFocus();
     if (e.eventComponent != this) return;
     if (e.y < barHeight())
@@ -609,7 +628,8 @@ bool TranceEditor::keyPressed (const KeyPress& k)
 
 bool TranceEditor::keyStateChanged (bool)
 {
-    if (ModifierKeys::currentModifiers.isCommandDown() || ModifierKeys::currentModifiers.isAltDown() || browser.isVisible()) 
+    if (ModifierKeys::currentModifiers.isCommandDown() || ModifierKeys::currentModifiers.isAltDown() || browser.isVisible()
+        || dynamic_cast<TextEditor*> (Component::getCurrentlyFocusedComponent()) != nullptr)
     {
         // release anything that is still sounding, but never start new notes while a shortcut / the library is in use
         for (int k = 0; k < kNumKeyMap; ++k)

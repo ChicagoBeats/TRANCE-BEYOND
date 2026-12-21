@@ -63,6 +63,36 @@ struct UserLibrary
         juce::StringArray a; a.addLines (favFile().loadFileAsString()); a.removeEmptyStrings(); a.removeDuplicates (false); return a;
     }
     static bool isFavorite (const juce::String& id) { return favorites().contains (id); }
+
+    // history: most recent first, at most 100 ids
+    static juce::File histFile() { return root().getChildFile ("history.txt"); }
+    static juce::StringArray history() { juce::StringArray a; a.addLines (histFile().loadFileAsString()); a.removeEmptyStrings(); return a; }
+    static void pushHistory (const juce::String& id)
+    {
+        auto a = history(); a.removeString (id); a.insert (0, id);
+        while (a.size() > 100) a.remove (a.size() - 1);
+        histFile().replaceWithText (a.joinIntoString ("\n"));
+    }
+    // bookmark folders: one line per entry, "folder<TAB>id" (empty id = empty folder)
+    static juce::File bmFile() { return root().getChildFile ("bookmarks.txt"); }
+    static juce::StringArray bmLines() { juce::StringArray a; a.addLines (bmFile().loadFileAsString()); a.removeEmptyStrings(); return a; }
+    static void bmSave (const juce::StringArray& a) { bmFile().replaceWithText (a.joinIntoString ("\n")); }
+    static juce::String bmFolderOf (const juce::String& line) { return line.upToFirstOccurrenceOf ("\t", false, false); }
+    static juce::StringArray bookmarkFolders() { juce::StringArray f; for (auto& l : bmLines()) f.addIfNotAlreadyThere (bmFolderOf (l)); return f; }
+    static juce::StringArray bookmarkIds (const juce::String& folder)
+    {
+        juce::StringArray r;
+        for (auto& l : bmLines()) if (bmFolderOf (l) == folder) { const auto id = l.fromFirstOccurrenceOf ("\t", false, false); if (id.isNotEmpty()) r.add (id); }
+        return r;
+    }
+    static void addFolder (const juce::String& f) { if (f.isEmpty() || bookmarkFolders().contains (f)) return; auto a = bmLines(); a.add (f + "\t"); bmSave (a); }
+    static void addBookmark (const juce::String& f, const juce::String& id)
+    {
+        addFolder (f); auto a = bmLines(); const auto line = f + "\t" + id;
+        if (! a.contains (line)) { a.add (line); bmSave (a); }
+    }
+    static void removeBookmark (const juce::String& f, const juce::String& id) { auto a = bmLines(); a.removeString (f + "\t" + id); bmSave (a); }
+    static void removeFolder (const juce::String& f) { auto a = bmLines(); for (int i = a.size(); --i >= 0;) if (bmFolderOf (a[i]) == f) a.remove (i); bmSave (a); }
     static void setFavorite (const juce::String& id, bool on)
     {
         auto a = favorites(); a.removeString (id); if (on) a.add (id);

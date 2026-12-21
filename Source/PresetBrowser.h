@@ -4,6 +4,8 @@
 #include <juce_audio_utils/juce_audio_utils.h>
 #include "PluginProcessor.h"
 #include "UserLibrary.h"
+#include <algorithm>
+#include <vector>
 
 class PresetBrowser : public juce::Component, private juce::ChangeListener, private juce::TextEditor::Listener
 {
@@ -15,22 +17,32 @@ public:
         configure (sources, srcModel, "Sources");
         configure (cats, catModel, "Categories");
         configure (presets, preModel, "Presets");
-        srcModel.n = [this] { return (int) kNumSources; };
+        srcModel.n = [this] { return numSources(); };
         srcModel.paint = [this] (juce::Graphics& g, int r, int w, int h, bool sel) { paintRow (g, w, h, sel, sourceName (r), {}, false, false); };
-        srcModel.sel = [this] (int r) { if (updating || r < 0) return; srcSel = r; catSel = 0; rebuild(); };
+        srcModel.sel = [this] (int r) { if (updating || r < 0) return; srcSel = r; catSel = 0; showingSimilar = false; rebuild(); };
+        srcModel.click = [this] (int r, const juce::MouseEvent& e)
+        {
+            if (r < kFolder0 || r - kFolder0 >= folders.size() || ! e.mods.isPopupMenu()) return;
+            const auto f = folders[r - kFolder0];
+            juce::PopupMenu m; m.addItem (1, "Delete folder \"" + f + "\"");
+            juce::Component::SafePointer<PresetBrowser> safe (this);
+            m.showMenuAsync (juce::PopupMenu::Options(), [safe, f] (int id) { if (safe == nullptr || id != 1) return; tr::UserLibrary::removeFolder (f); safe->srcSel = kMine; safe->rebuild(); });
+        };
         catModel.n = [this] { return numCats(); };
         catModel.paint = [this] (juce::Graphics& g, int r, int w, int h, bool sel) { paintRow (g, w, h, sel, catName (r), {}, false, false); };
-        catModel.sel = [this] (int r) { if (updating || r < 0) return; catSel = r; rebuild(); };
+        catModel.sel = [this] (int r) { if (updating || r < 0) return; catSel = r; showingSimilar = false; rebuild(); };
         preModel.n = [this] { return (int) entries.size(); };
         preModel.paint = [this] (juce::Graphics& g, int r, int w, int h, bool sel)
         {
             if (r < 0 || r >= (int) entries.size()) return;
             const auto& e = entries[(size_t) r];
-            paintRow (g, w, h, sel, e.name, e.sub, true, tr::UserLibrary::isFavorite (e.id), e.id == proc.currentId());
+            const auto tg = tagOf (e);
+            paintRow (g, w, h, sel, (tg.isEmpty() ? juce::String() : tagCode (tg) + "  ") + e.name, e.sub, true, tr::UserLibrary::isFavorite (e.id), e.id == proc.currentId());
         };
         preModel.sel = [this] (int r) { if (! updating && r >= 0 && r < (int) entries.size()) load (entries[(size_t) r]); };
         preModel.click = [this] (int r, const juce::MouseEvent& e)
         {
+            if (r >= 0 && r < (int) entries.size() && e.mods.isPopupMenu()) { rowMenu (r); return; }
             if (r < 0 || r >= (int) entries.size() || e.x >= 30) return;
             const auto& en = entries[(size_t) r];
             tr::UserLibrary::setFavorite (en.id, ! tr::UserLibrary::isFavorite (en.id));
@@ -44,6 +56,10 @@ public:
         search.setFont (juce::Font (15.f));
         search.addListener (this);
         addAndMakeVisible (search);
+        for (int i = 0; i < 10; ++i) tagBox.addItem (i == 0 ? juce::String ("All types") : juce::String (tagWord (i)), i + 1);
+        tagBox.setSelectedId (1, juce::dontSendNotification);
+        tagBox.onChange = [this] { tagSel = tagBox.getSelectedId() - 1; rebuild(); };
+        addAndMakeVisible (tagBox);
 
         auto btn = [this] (juce::TextButton& b, const char* t, std::function<void()> f)
         {
@@ -58,6 +74,9 @@ public:
         btn (deleteBtn, "Delete",      [this] { askDelete(); });
         btn (importBtn, "Import...",   [this] { doImport(); });
         btn (exportBtn, "Export...",   [this] { doExport(); });
+        btn (bmBtn,     "Bookmark current...", [this] { bookmarkCurrentMenu(); });
+        btn (folderBtn, "New folder...", [this] { askNewFolder ({}); });
+        btn (audBtn,    "Audition",    [this] { audition(); });
         proc.presetBroadcaster.addChangeListener (this);
     }
     ~PresetBrowser() override { proc.presetBroadcaster.removeChangeListener (this); search.removeListener (this); }
@@ -90,6 +109,7 @@ public:
         auto head = r.removeFromTop (36);
         closeBtn.setBounds (head.removeFromRight (90).reduced (0, 2));
         head.removeFromRight (8);
+        tagBox.setBounds (head.removeFromRight (120).reduced (0, 2)); head.removeFromRight (8);
         search.setBounds (head.removeFromRight (juce::jmin (320, head.getWidth() - 270)).reduced (0, 2));
         r.removeFromTop (8);
         auto foot = r.removeFromBottom (36);
@@ -98,7 +118,10 @@ public:
         saveBtn.setBounds (foot.removeFromLeft (110).reduced (0, 3)); foot.removeFromLeft (8);
         deleteBtn.setBounds (foot.removeFromLeft (80).reduced (0, 3)); foot.removeFromLeft (8);
         importBtn.setBounds (foot.removeFromLeft (100).reduced (0, 3)); foot.removeFromLeft (8);
-        exportBtn.setBounds (foot.removeFromLeft (100).reduced (0, 3));
+        exportBtn.setBounds (foot.removeFromLeft (100).reduced (0, 3)); foot.removeFromLeft (8);
+        bmBtn.setBounds (foot.removeFromLeft (170).reduced (0, 3)); foot.removeFromLeft (8);
+        folderBtn.setBounds (foot.removeFromLeft (120).reduced (0, 3)); foot.removeFromLeft (8);
+        audBtn.setBounds (foot.removeFromLeft (90).reduced (0, 3));
         const int w = r.getWidth();
         sources.setBounds (r.removeFromLeft (w * 22 / 100)); r.removeFromLeft (8);
         cats.setBounds (r.removeFromLeft (w * 26 / 100));    r.removeFromLeft (8);
@@ -124,7 +147,8 @@ private:
         void listBoxItemClicked (int row, const juce::MouseEvent& e) override { if (click) click (row, e); }
     };
     struct Entry { juce::String name, sub, id; bool user = false; tr::Ref ref; };
-    static constexpr int kFavorites = tr::kNumBanks, kMine = tr::kNumBanks + 1, kNumSources = tr::kNumBanks + 2;
+    static constexpr int kFavorites = tr::kNumBanks, kMine = tr::kNumBanks + 1, kHistory = tr::kNumBanks + 2, kFolder0 = tr::kNumBanks + 3;
+    int numSources() const { return kFolder0 + folders.size(); }
 
     void configure (juce::ListBox& lb, Model& m, const char* name)
     {
@@ -133,10 +157,12 @@ private:
         lb.setColour (juce::ListBox::outlineColourId, juce::Colour (0xff2a3558)); lb.setOutlineThickness (1);
         addAndMakeVisible (lb);
     }
-    static juce::String sourceName (int r)
+    juce::String sourceName (int r) const
     {
         if (r == kFavorites) return juce::String (juce::CharPointer_UTF8 ("\xE2\x98\x85")) + "  Favorites";
         if (r == kMine) return "My Presets";
+        if (r == kHistory) return "History (last 100)";
+        if (r >= kFolder0 && r - kFolder0 < folders.size()) return juce::String (juce::CharPointer_UTF8 ("\xE2\x96\xB8")) + "  " + folders[r - kFolder0];
         return tr::bankName (r);
     }
     int numCats() const { return srcSel < tr::kNumBanks ? tr::numCategories (srcSel) : 1; }
@@ -176,6 +202,7 @@ private:
     void rebuild()
     {
         entries.clear();
+        folders = tr::UserLibrary::bookmarkFolders();
         const auto q = search.getText().trim().toLowerCase();
         if (q.isNotEmpty())
         {
@@ -186,6 +213,11 @@ private:
                         if (juce::String (tr::presetName ({ b, c, i })).toLowerCase().contains (q)) entries.push_back (makeRefEntry ({ b, c, i }));
             rowsText = juce::String ((int) entries.size()) + (entries.size() >= 500 ? "+ matches (showing first 500)" : " matches");
         }
+        else if (showingSimilar)
+        {
+            entries = similarEntries;
+            rowsText = juce::String ((int) entries.size()) + " sounds most like \"" + similarName + "\"  (pick a source to go back)";
+        }
         else if (srcSel < tr::kNumBanks)
         {
             catSel = juce::jlimit (0, numCats() - 1, catSel);
@@ -193,6 +225,16 @@ private:
             const int from = cur.bank == srcSel && cur.cat == catSel ? cur.idx / 1000 * 1000 : 0;
             for (int i = from; i < juce::jmin (from + 1000, tr::count (srcSel, catSel)); ++i) entries.push_back (makeRefEntry ({ srcSel, catSel, i }));
             rowsText = juce::String ((int) entries.size()) + " presets here, " + juce::String (tr::bankTotal (srcSel)) + " in " + tr::bankName (srcSel);
+        }
+        else if (srcSel == kHistory)
+        {
+            for (const auto& id : tr::UserLibrary::history()) pushId (id);
+            rowsText = juce::String ((int) entries.size()) + " recently loaded presets";
+        }
+        else if (srcSel >= kFolder0 && srcSel - kFolder0 < folders.size())
+        {
+            for (const auto& id : tr::UserLibrary::bookmarkIds (folders[srcSel - kFolder0])) pushId (id);
+            rowsText = juce::String ((int) entries.size()) + " bookmarks  (right-click a preset > Add to bookmarks)";
         }
         else if (srcSel == kFavorites)
         {
@@ -208,6 +250,12 @@ private:
         {
             for (const auto& n : tr::UserLibrary::names()) entries.push_back (makeUserEntry (n));
             rowsText = juce::String ((int) entries.size()) + " saved presets in " + tr::UserLibrary::presetsDir().getFullPathName();
+        }
+        if (tagSel > 0)
+        {
+            const juce::String want (tagWord (tagSel));
+            entries.erase (std::remove_if (entries.begin(), entries.end(), [&] (const Entry& e) { return tagOf (e) != want; }), entries.end());
+            rowsText += "   [" + want + " only: " + juce::String ((int) entries.size()) + "]";
         }
         updating = true;
         sources.updateContent(); cats.updateContent(); presets.updateContent();
@@ -247,6 +295,151 @@ private:
             if (! found && srcSel != kFavorites) { followCurrent(); rebuild(); return; }
         }
         updating = true; selectCurrentRow(); updating = false; presets.repaint();
+    }
+
+    // ---- type tags (like NEXUS prefixes: BA, LD, PD ...), taken from the bank / category / preset name ----
+    static const char* tagWord (int i) { static const char* t[] = { "All", "Bass", "Lead", "Pad", "Pluck", "Keys", "Arp", "Seq", "Bells", "FX" }; return t[i < 0 || i > 9 ? 0 : i]; }
+    static juce::String tagCode (const juce::String& t)
+    {
+        if (t == "Bass") return "BA"; if (t == "Lead") return "LD"; if (t == "Pad") return "PD"; if (t == "Pluck") return "PL";
+        if (t == "Keys") return "KY"; if (t == "Arp") return "ARP"; if (t == "Seq") return "SEQ"; if (t == "Bells") return "BL";
+        return "FX";
+    }
+    static juce::String tagOf (const Entry& e)
+    {
+        const auto s = (e.sub + " " + e.name).toLowerCase();
+        if (s.contains ("arp")) return "Arp";
+        if (s.contains ("seq")) return "Seq";
+        if (s.contains ("bass")) return "Bass";
+        if (s.contains ("lead")) return "Lead";
+        if (s.contains ("pad") || s.contains ("choir") || s.contains ("strings")) return "Pad";
+        if (s.contains ("pluck")) return "Pluck";
+        if (s.contains ("key") || s.contains ("piano") || s.contains ("organ")) return "Keys";
+        if (s.contains ("bell") || s.contains ("chime") || s.contains ("mallet")) return "Bells";
+        if (s.contains ("fx") || s.contains ("texture") || s.contains ("atmos") || s.contains ("drone") || s.contains ("swell") || s.contains ("riser")) return "FX";
+        return {};
+    }
+    void pushId (const juce::String& id)
+    {
+        tr::Ref r;
+        if (id.startsWith ("u:")) { if (tr::UserLibrary::exists (id.substring (2))) entries.push_back (makeUserEntry (id.substring (2))); }
+        else if (tr::parseRef (id.toStdString(), r)) entries.push_back (makeRefEntry (r));
+    }
+
+    // ---- right-click menu, bookmarks, find similar, audition ----
+    void rowMenu (int r)
+    {
+        const auto en = entries[(size_t) r];
+        folders = tr::UserLibrary::bookmarkFolders();
+        juce::PopupMenu m, bm;
+        for (int i = 0; i < folders.size(); ++i) bm.addItem (100 + i, folders[i]);
+        if (folders.size() > 0) bm.addSeparator();
+        bm.addItem (99, "New folder...");
+        m.addSubMenu ("Add to bookmarks", bm);
+        m.addItem (1, "Find similar sounds", ! en.user);
+        if (srcSel >= kFolder0) m.addItem (3, "Remove from this folder");
+        if (en.user) m.addItem (4, "Rename...");
+        juce::Component::SafePointer<PresetBrowser> safe (this);
+        m.showMenuAsync (juce::PopupMenu::Options(), [safe, en] (int id)
+        {
+            if (safe == nullptr || id == 0) return;
+            if (id >= 100) { const int i = id - 100; if (i < safe->folders.size()) { tr::UserLibrary::addBookmark (safe->folders[i], en.id); safe->rowsText = "Bookmarked in \"" + safe->folders[i] + "\""; safe->repaint(); } }
+            else if (id == 99) safe->askNewFolder (en.id);
+            else if (id == 1) safe->findSimilar (en);
+            else if (id == 3 && safe->srcSel - kFolder0 < safe->folders.size()) { tr::UserLibrary::removeBookmark (safe->folders[safe->srcSel - kFolder0], en.id); safe->rebuild(); }
+            else if (id == 4) safe->askRename (en.name);
+        });
+    }
+
+    void bookmarkCurrentMenu()
+    {
+        folders = tr::UserLibrary::bookmarkFolders();
+        juce::PopupMenu m;
+        for (int i = 0; i < folders.size(); ++i) m.addItem (100 + i, folders[i]);
+        if (folders.size() > 0) m.addSeparator();
+        m.addItem (99, "New folder...");
+        const auto id = proc.currentId();
+        juce::Component::SafePointer<PresetBrowser> safe (this);
+        m.showMenuAsync (juce::PopupMenu::Options(), [safe, id] (int pick)
+        {
+            if (safe == nullptr || pick == 0) return;
+            if (pick == 99) safe->askNewFolder (id);
+            else if (pick - 100 < safe->folders.size()) { tr::UserLibrary::addBookmark (safe->folders[pick - 100], id); safe->rowsText = "Bookmarked in \"" + safe->folders[pick - 100] + "\""; safe->rebuild(); }
+        });
+    }
+
+    void askNewFolder (const juce::String& idToAdd)
+    {
+        auto* w = new juce::AlertWindow ("New bookmark folder", "Folder name:", juce::MessageBoxIconType::NoIcon, this);
+        w->addTextEditor ("name", "Favorites 1");
+        w->addButton ("Create", 1, juce::KeyPress (juce::KeyPress::returnKey));
+        w->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
+        juce::Component::SafePointer<PresetBrowser> safe (this);
+        w->enterModalState (true, juce::ModalCallbackFunction::create ([safe, w, idToAdd] (int r)
+        {
+            if (r != 1 || safe == nullptr) return;
+            const auto name = w->getTextEditorContents ("name").trim().replaceCharacter ('\t', ' ');
+            if (name.isEmpty()) return;
+            if (idToAdd.isNotEmpty()) tr::UserLibrary::addBookmark (name, idToAdd); else tr::UserLibrary::addFolder (name);
+            safe->folders = tr::UserLibrary::bookmarkFolders();
+            const int i = safe->folders.indexOf (name);
+            if (i >= 0) { safe->srcSel = kFolder0 + i; safe->catSel = 0; safe->showingSimilar = false; safe->search.clear(); }
+            safe->rebuild();
+        }), true);
+    }
+
+    void askRename (const juce::String& oldName)
+    {
+        auto* w = new juce::AlertWindow ("Rename preset", "New name:", juce::MessageBoxIconType::NoIcon, this);
+        w->addTextEditor ("name", oldName);
+        w->addButton ("Rename", 1, juce::KeyPress (juce::KeyPress::returnKey));
+        w->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
+        juce::Component::SafePointer<PresetBrowser> safe (this);
+        w->enterModalState (true, juce::ModalCallbackFunction::create ([safe, w, oldName] (int r)
+        {
+            if (r != 1 || safe == nullptr) return;
+            const auto nn = w->getTextEditorContents ("name").trim();
+            if (nn.isEmpty() || nn == oldName) return;
+            float v[tr::kNumParams];
+            if (tr::UserLibrary::loadByName (oldName, v) && tr::UserLibrary::save (nn, v))
+            {
+                tr::UserLibrary::remove (oldName);
+                if (tr::UserLibrary::isFavorite ("u:" + oldName)) { tr::UserLibrary::setFavorite ("u:" + oldName, false); tr::UserLibrary::setFavorite ("u:" + nn, true); }
+                safe->rebuild();
+            }
+        }), true);
+    }
+
+    // the 100 presets in the same category whose settings are closest to this one (first 4000 of the category)
+    void findSimilar (const Entry& en)
+    {
+        float base[tr::kNumParams]; tr::presetValues (en.ref, base);
+        struct S { float d; int idx; };
+        std::vector<S> v;
+        const int n = juce::jmin (tr::count (en.ref.bank, en.ref.cat), 4000);
+        for (int i = 0; i < n; ++i)
+        {
+            float a[tr::kNumParams]; tr::presetValues ({ en.ref.bank, en.ref.cat, i }, a);
+            float d = 0.f;
+            for (int p = 0; p < tr::pArpOn; ++p)
+            {
+                if (p == tr::pQuality) continue;
+                const float range = tr::kSpecs[p].hi - tr::kSpecs[p].lo;
+                if (range > 0.f) { const float x = (a[p] - base[p]) / range; d += x * x; }
+            }
+            v.push_back ({ d, i });
+        }
+        std::sort (v.begin(), v.end(), [] (const S& x, const S& y) { return x.d < y.d; });
+        similarEntries.clear();
+        for (const auto& s : v) { if (s.idx == en.ref.idx) continue; similarEntries.push_back (makeRefEntry ({ en.ref.bank, en.ref.cat, s.idx })); if (similarEntries.size() >= 100) break; }
+        similarName = en.name; showingSimilar = true; search.clear(); rebuild();
+    }
+
+    void audition()
+    {
+        for (int n : { 60, 64, 67 }) proc.keyboardState.noteOn (1, n, 0.8f);
+        juce::Component::SafePointer<PresetBrowser> safe (this);
+        juce::Timer::callAfterDelay (1500, [safe] { if (safe != nullptr) for (int n : { 60, 64, 67 }) safe->proc.keyboardState.noteOff (1, n, 0.f); });
     }
 
     void toggleCurrentFavorite()
@@ -314,7 +507,13 @@ private:
     Model srcModel, catModel, preModel;
     juce::ListBox sources, cats, presets;
     juce::TextEditor search;
-    juce::TextButton closeBtn, favBtn, saveBtn, deleteBtn, importBtn, exportBtn;
+    juce::TextButton closeBtn, favBtn, saveBtn, deleteBtn, importBtn, exportBtn, bmBtn, folderBtn, audBtn;
+    juce::ComboBox tagBox;
+    juce::StringArray folders;
+    std::vector<Entry> similarEntries;
+    juce::String similarName;
+    bool showingSimilar = false;
+    int tagSel = 0;
     std::unique_ptr<juce::FileChooser> chooser;
     std::vector<Entry> entries;
     int srcSel = 0, catSel = 0;

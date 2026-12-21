@@ -4,6 +4,8 @@
 #include <array>
 #include "TranceEngine.h"
 #include "Banks.h"
+#include "Perform.h"
+#include "Macros.h"
 
 class TranceProcessor : public juce::AudioProcessor, private juce::AsyncUpdater
 {
@@ -57,6 +59,15 @@ public:
     bool canUndo() const { return ! undoStack.empty(); }
     bool canRedo() const { return ! redoStack.empty(); }
 
+    // ---- blend: one-shot sampler + macro field (message thread) ----
+    bool loadSample (const juce::File& f);
+    void clearSample();
+    void auditionStart() { keyboardState.noteOn (1, 60, 0.8f); }
+    void auditionStop()  { keyboardState.allNotesOff (1); }
+    std::vector<float> sampleThumb;            // 400 normalised peaks for drawing
+    juce::String sampleName, samplePath;
+    std::atomic<float> liveX { 0.5f }, liveY { 0.5f };   // where the macro field point really is (moves while WANDER runs)
+
     // ---- performance controls ----
     void setHold (bool on);
     bool isHold() const { return hold.load(); }
@@ -89,6 +100,14 @@ private:
     tr::Quality quality = tr::qualityFor (1);
     juce::Reverb reverb;
     tr::FxRack fx;
+    tr::MacroFx mfx;
+    float wanderT = 0.f; int blockN = 0;
+    std::vector<std::shared_ptr<const tr::Sample>> retired;   // old samples stay alive so the audio thread never frees memory
+    void updateMacros (const float* v);
+public:
+    tr::Performer performer;
+private:
+    void renderSpan (float* L, float* R, int n);
     float lastBend = 0.f;
 public:
     std::atomic<float> wheelBend { 0.f }, wheelMod { 0.f };

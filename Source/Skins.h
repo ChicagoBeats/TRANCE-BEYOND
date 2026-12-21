@@ -19,7 +19,7 @@ struct Skin {
 inline constexpr Knob k1Knobs[] = {{"f1drive",82.0f,271.0f,24.0f},{"lfoDepth",1127.0f,390.0f,22.0f},{"lfoRate",1210.0f,390.0f,22.0f},{"reverb",1051.f,199.f,22.f},{"dlyFeed",1318.f,281.f,22.f}};
 inline constexpr Fader k1Faders[] = {{"atk",73.0f,466.0f,588.0f,16.0f},{"dec",133.0f,466.0f,588.0f,16.0f},{"sus",191.0f,466.0f,588.0f,16.0f},{"rel",250.0f,466.0f,588.0f,16.0f},{"f1env",613.0f,466.0f,588.0f,16.0f},{"vol",395.0f,153.0f,297.0f,16.0f},{"f1cut",483.0f,153.0f,297.0f,16.0f},{"f1res",540.0f,153.0f,297.0f,16.0f},{"detune",1085.0f,470.0f,596.0f,16.0f},{"f2cut",1227.0f,470.0f,596.0f,16.0f},{"rvSize",1111.f,170.f,325.f,16.f},{"rvWidth",1172.f,170.f,325.f,16.f},{"chMix",1085.f,460.f,610.f,16.f}};
 inline constexpr Toggle k1Toggles[] = {{"",0.f,0.f,0.f}};
-inline constexpr Knob k2Knobs[] = {{"f1env",271.0f,232.0f,30.0f},{"f1cut",143.0f,347.0f,30.0f},{"f1res",287.0f,347.0f,28.0f},{"atk",92.0f,619.0f,28.0f},{"dec",178.0f,619.0f,28.0f},{"sus",264.0f,619.0f,28.0f},{"rel",350.0f,619.0f,28.0f},{"f2cut",1540.0f,232.0f,32.0f},{"f2res",1403.0f,343.0f,30.0f},{"vol",1536.0f,808.0f,40.0f},{"vol",1563.0f,55.0f,28.0f},{"pan",249.f,523.f,34.f},{"f1drive",1544.f,345.f,30.f},{"dlyTime",1372.f,488.f,28.f},{"dlyFeed",1471.f,488.f,28.f},{"dlyMix",1569.f,488.f,28.f},{"rvSize",1472.f,620.f,28.f},{"reverb",1569.f,620.f,28.f}};
+inline constexpr Knob k2Knobs[] = {{"f1env",271.0f,232.0f,30.0f},{"f1cut",143.0f,347.0f,30.0f},{"f1res",287.0f,347.0f,28.0f},{"atk",92.0f,619.0f,28.0f},{"dec",178.0f,619.0f,28.0f},{"sus",264.0f,619.0f,28.0f},{"rel",350.0f,619.0f,28.0f},{"f2cut",1540.0f,232.0f,32.0f},{"f2res",1403.0f,343.0f,30.0f},{"vol",1536.0f,808.0f,40.0f},{"vol",1563.0f,55.0f,28.0f},{"pan",249.f,523.f,34.f},{"f1drive",1544.f,345.f,30.f},{"dlyTime",1372.f,488.f,28.f},{"dlyFeed",1471.f,488.f,28.f},{"dlyMix",1569.f,488.f,28.f},{"rvSize",1472.f,620.f,28.f},{"reverb",1569.f,620.f,28.f},{"glide",1266.f,714.f,16.f}};
 inline constexpr Fader k2Faders[] = {{"",0.f,0.f,0.f,0.f}};
 inline constexpr Toggle k2Toggles[] = {{"f1On",124.0f,228.0f,18.0f},{"f2On",1391.0f,228.0f,18.0f}};
 inline constexpr Knob k3Knobs[] = {{"vol",563.0f,210.0f,38.0f},{"fine",1109.0f,210.0f,38.0f},{"subOct",1109.0f,320.0f,38.0f},{"f1res",370.0f,490.0f,38.0f},{"f1cut",370.0f,590.0f,38.0f},{"lfoRate",1303.0f,490.0f,38.0f},{"lfoDepth",1303.0f,590.0f,38.0f},{"spread",563.f,323.f,36.f},{"reverb",241.f,211.f,52.f},{"rvSize",135.f,312.f,34.f},{"rvWidth",358.f,312.f,34.f},{"chMix",1413.f,211.f,52.f},{"chWidth",1317.f,312.f,34.f},{"chRate",1538.f,312.f,34.f},{"phMix",127.f,492.f,30.f},{"phFreq",127.f,585.f,30.f},{"phFeed",127.f,679.f,30.f},{"dlyMix",1544.f,492.f,30.f},{"dlyTime",1544.f,585.f,30.f},{"dlyFeed",1544.f,679.f,30.f}};
@@ -40,7 +40,7 @@ inline constexpr Skin kSkins[] = {
     {0.0f,0.0f,0.0f,0.0f}, 0,
     {0.0f,0.0f,0.0f,0.0f},
     {455.0f,678.0f,1195.0f,207.0f}, 35 },
-  { "Browser", k2Knobs, 18, k2Faders, 0, k2Toggles, 2,
+  { "Browser", k2Knobs, 19, k2Faders, 0, k2Toggles, 2,
     {405.0f,57.0f,36.0f,36.0f}, {460.0f,57.0f,36.0f,36.0f},
     {140.0f,38.0f,235.0f,38.0f}, 0,
     {0.0f,0.0f,0.0f,0.0f},

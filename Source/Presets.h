@@ -16,7 +16,12 @@ enum ParamIndex { pVol, pAtk, pDec, pSus, pRel, pF1Cut, pF1Res, pF1Drive, pF1Env
                   pFine, pDetune, pSpread, pLfoRate, pLfoDepth, pUnison, pSubOct, pWave, pQuality,
                   pSubOn, pF1On, pF2On, pReverb,
                   pChMix, pChRate, pChWidth, pPhMix, pPhFreq, pPhFeed, pDlyMix, pDlyTime, pDlyFeed, pRvSize, pRvWidth, pPan,
-                  pChOn, pPhOn, pDlyOn, pRvOn, kNumParams };
+                  pChOn, pPhOn, pDlyOn, pRvOn,
+                  pDist, pCrush, pRing, pTrem, pAutoPan, pFlange,
+                  // performance settings: presets never change these
+                  pArpOn, pArpHold, pArpRate, pArpPat, pArpOct, pArpGate, pBpm, pSeqOn, pMono, pGlide, pPoly,
+                  // blend: sampler + macro field (presets never change these either)
+                  pSmpMix, pSmpTune, pSmpLoop, pMacroOn, pFieldX, pFieldY, pWander, kNumParams };
 
 struct ParamSpec { const char* id; const char* name; ParamKind kind; float lo, hi, def, skew; };
 
@@ -61,6 +66,30 @@ inline constexpr ParamSpec kSpecs[kNumParams] = {
     { "phOn", "phOn", kBool, 0.f, 1.f, 1.f, 1.f },
     { "dlyOn", "dlyOn", kBool, 0.f, 1.f, 1.f, 1.f },
     { "rvOn", "rvOn", kBool, 0.f, 1.f, 1.f, 1.f },
+    { "dist", "Distortion", kFloat, 0.f, 1.f, 0.f, 1.f },
+    { "crush", "Bitcrusher", kFloat, 0.f, 1.f, 0.f, 1.f },
+    { "ring", "Ring Mod", kFloat, 0.f, 1.f, 0.f, 1.f },
+    { "trem", "Tremolo", kFloat, 0.f, 1.f, 0.f, 1.f },
+    { "autoPan", "Auto Pan", kFloat, 0.f, 1.f, 0.f, 1.f },
+    { "flange", "Flanger", kFloat, 0.f, 1.f, 0.f, 1.f },
+    { "arpOn", "Arp On", kBool, 0.0f, 1.0f, 0.0f, 1.f },
+    { "arpHold", "Arp Hold", kBool, 0.0f, 1.0f, 0.0f, 1.f },
+    { "arpRate", "Arp Rate", kInt, 0.0f, 3.0f, 2.0f, 1.f },
+    { "arpPat", "Arp Pattern", kInt, 0.0f, 4.0f, 0.0f, 1.f },
+    { "arpOct", "Arp Octaves", kInt, 1.0f, 3.0f, 1.0f, 1.f },
+    { "arpGate", "Arp Gate", kFloat, 0.1f, 1.0f, 0.6f, 1.f },
+    { "bpm", "Tempo", kFloat, 40.0f, 220.0f, 120.0f, 1.f },
+    { "seqOn", "Sequencer Run", kBool, 0.0f, 1.0f, 0.0f, 1.f },
+    { "mono", "Mono Mode", kInt, 0.0f, 2.0f, 0.0f, 1.f },
+    { "glide", "Glide", kFloat, 0.0f, 1.0f, 0.0f, 1.f },
+    { "poly", "Polyphony", kInt, 1.0f, 32.0f, 32.0f, 1.f },
+    { "smpMix", "Sample Blend", kFloat, 0.f, 1.f, 0.f, 1.f },
+    { "smpTune", "Sample Pitch", kFloat, -12.f, 12.f, 0.f, 1.f },
+    { "smpLoop", "Sample Loop", kBool, 0.f, 1.f, 0.f, 1.f },
+    { "macroOn", "Macro Field On", kBool, 0.f, 1.f, 0.f, 1.f },
+    { "fieldX", "Field X", kFloat, 0.f, 1.f, 0.5f, 1.f },
+    { "fieldY", "Field Y", kFloat, 0.f, 1.f, 0.5f, 1.f },
+    { "wander", "Field Wander", kBool, 0.f, 1.f, 0.f, 1.f },
 };
 
 inline float clampParam (int i, float v)
@@ -84,7 +113,9 @@ inline Params makeParams (const float* raw)
     p.unison = (int) std::lround (v[pUnison]);
     p.wave   = (int) std::lround (v[pWave]);
     p.subOct = (int) std::lround (v[pSubOct]);
+    p.mono = (int) std::lround (v[pMono]); p.poly = (int) std::lround (v[pPoly]); p.glide = v[pGlide];
     p.subOn = v[pSubOn] > 0.5f; p.f1On = v[pF1On] > 0.5f; p.f2On = v[pF2On] > 0.5f;
+    p.sampleMix = v[pSmpMix]; p.sampleTune = v[pSmpTune]; p.sampleLoop = v[pSmpLoop] > 0.5f;
     return p;
 }
 inline Quality makeQuality (const float* raw) { return qualityFor ((int) std::lround (clampParam (pQuality, raw[pQuality]))); }
