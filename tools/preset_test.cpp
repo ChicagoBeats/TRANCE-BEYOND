@@ -42,7 +42,10 @@ int main()
     // ---- 1. parameter table ----------------------------------------------------------------
     const char* expect[tr::kNumParams] = { "vol","atk","dec","sus","rel","f1cut","f1res","f1drive","f1env","f2cut","f2res",
                                            "fine","detune","spread","lfoRate","lfoDepth","unison","subOct","wave","quality","subOn","f1On","f2On","reverb",
-                                           "chMix","chRate","chWidth","phMix","phFreq","phFeed","dlyMix","dlyTime","dlyFeed","rvSize","rvWidth","pan","chOn","phOn","dlyOn","rvOn" };
+                                           "chMix","chRate","chWidth","phMix","phFreq","phFeed","dlyMix","dlyTime","dlyFeed","rvSize","rvWidth","pan","chOn","phOn","dlyOn","rvOn",
+                                           "dist","crush","ring","trem","autoPan","flange",
+                                           "arpOn","arpHold","arpRate","arpPat","arpOct","arpGate","bpm","seqOn","mono","glide","poly",
+                                           "smpMix","smpTune","smpLoop","macroOn","fieldX","fieldY","wander" };
     std::set<std::string> ids;
     for (int i = 0; i < tr::kNumParams; ++i)
     {
